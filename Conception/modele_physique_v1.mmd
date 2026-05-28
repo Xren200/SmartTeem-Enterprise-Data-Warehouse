@@ -8,7 +8,7 @@ erDiagram
         VARCHAR(10) ROOM_TYP
         SMALLINT ROOM_DAY_RATE
         DATE CRTN_DT
-        INTEGER EXEC_ID
+        INTEGER EXEC_ID FK
     }
     
     R_MEDC {
@@ -18,7 +18,7 @@ erDiagram
         VARCHAR(100) MEDC_COND
         VARCHAR(100) MEDC_CATG
         VARCHAR(100) MANF_BRND
-        INTEGER EXEC_ID
+        INTEGER EXEC_ID FK
     }
     
     R_PART {
@@ -34,7 +34,7 @@ erDiagram
         VARCHAR(100) DOSG_DSC
         INTEGER CONS_ID FK
         TIMESTAMP(0) TRET_CRTN_DTTM
-        INTEGER EXEC_ID
+        INTEGER EXEC_ID FK
     }
 
     O_INDV {
@@ -48,7 +48,7 @@ erDiagram
         VARCHAR(100) BIRT_CITY
         VARCHAR(100) BIRT_CNTR
         VARCHAR(15) SOCL_NUM
-        INTEGER EXEC_ID
+        INTEGER EXEC_ID FK
     }
 
     O_STFF {
@@ -56,7 +56,7 @@ erDiagram
         TIMESTAMP(0) WORK_STRT_DTTM
         TIMESTAMP(0) WORK_END_DTTM
         VARCHAR(100) WORK_END_RESN
-        INTEGER EXEC_ID
+        INTEGER EXEC_ID FK
     }
 
     O_TELP {
@@ -65,7 +65,7 @@ erDiagram
         VARCHAR(5) CNTR_IND
         VARCHAR(20) TELP_NUM
         TIMESTAMP(0) END_VALD_DTTM
-        INTEGER EXEC_ID
+        INTEGER EXEC_ID FK
     }
 
     O_ADDR {
@@ -78,7 +78,7 @@ erDiagram
         VARCHAR(100) CITY_NAME
         VARCHAR(100) CNTR_NAME
         TIMESTAMP(0) END_VALD_DTTM
-        INTEGER EXEC_ID
+        INTEGER EXEC_ID FK
     }
 
     O_CONS {
@@ -95,7 +95,7 @@ erDiagram
         BYTEINT DIBT_IND
         INTEGER TRET_ID FK
         BYTEINT HOSP_IND
-        INTEGER EXEC_ID
+        INTEGER EXEC_ID FK
     }
 
     O_HOSP {
@@ -106,7 +106,7 @@ erDiagram
         TIMESTAMP(0) HOSP_END_DTTM
         TIMESTAMP(0) HOSP_FINL_RATE
         INTEGER STFF_ID FK
-        INTEGER EXEC_ID
+        INTEGER EXEC_ID FK
     }
 
     T_SUIV_RUN {
@@ -137,3 +137,4 @@ erDiagram
     O_CONS ||--o{ O_HOSP : "Entraine"
     R_ROOM ||--o{ O_HOSP : "Localise"
     T_SUIV_RUN ||--o{ T_SUIV_TRMT : "Gere"
+
