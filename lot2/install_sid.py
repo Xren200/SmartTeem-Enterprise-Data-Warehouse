@@ -8,7 +8,7 @@ load_dotenv()
 
 # Configuration du Logging
 logging.basicConfig(
-    filename='lot2/logs/install_sid.log',
+    filename='logs/install_sid.log',
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
@@ -26,12 +26,14 @@ def execute_sql_file(cursor, file_path, base_name):
 
             if base_name in ['STG', 'WRK']:
                 logging.info(f"Database {base_name} detected (volatile): forced recreation.")
-                # Snowflake allows executing multiple commands separated by ';'
-                cursor.execute_many(sql_script)
+                statements = [s.strip() for s in sql_script.split(';') if s.strip()]
+                for statement in statements:
+                    cursor.execute(statement)
             else:
                 logging.info(f"Database {base_name} detected (consistent): conditional creation.")
-                # SQL contains IF NOT EXISTS
-                cursor.execute_many(sql_script)
+                statements = [s.strip() for s in sql_script.split(';') if s.strip()]
+                for statement in statements:
+                    cursor.execute(statement)
 
         logging.info(f"Script {file_path} executed successfully in {base_name}.")
     except Exception as e:
