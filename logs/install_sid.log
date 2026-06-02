@@ -1,0 +1,26 @@
+2026-06-02 11:09:37,902 - INFO - --- Début de l'installation du SID ---
+2026-06-02 11:09:37,903 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.14.3, Platform: Windows-11-10.0.26200-SP0
+2026-06-02 11:09:37,903 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-02 11:09:43,221 - CRITICAL - Erreur critique lors de l'exécution: 290404 (08001): None: 404 Not Found: post MA68275.snowflakecomputing.com:443/session/v1/login-request
+2026-06-02 11:12:12,777 - INFO - --- Début de l'installation du SID ---
+2026-06-02 11:12:12,780 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.14.3, Platform: Windows-11-10.0.26200-SP0
+2026-06-02 11:12:12,781 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-02 11:12:16,817 - CRITICAL - Erreur critique lors de l'exécution: 290404 (08001): None: 404 Not Found: post MA68275.snowflakecomputing.com:443/session/v1/login-request
+2026-06-02 11:14:09,326 - INFO - --- Début de l'installation du SID ---
+2026-06-02 11:14:09,327 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.14.3, Platform: Windows-11-10.0.26200-SP0
+2026-06-02 11:14:09,327 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-02 11:14:15,026 - CRITICAL - Erreur critique lors de l'exécution: 290404 (08001): None: 404 Not Found: post JX87667.snowflakecomputing.com:443/session/v1/login-request
+2026-06-02 11:18:05,950 - INFO - --- Début de l'installation du SID ---
+2026-06-02 11:18:05,951 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.14.3, Platform: Windows-11-10.0.26200-SP0
+2026-06-02 11:18:05,951 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-02 11:18:11,115 - INFO - Connexion établie avec succès.
+2026-06-02 11:18:11,367 - INFO - Connexion Snowflake fermée.
+2026-06-02 11:33:15,757 - INFO - --- Début de l'installation du SID ---
+2026-06-02 11:33:15,757 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.10, Platform: Windows-11-10.0.26200-SP0
+2026-06-02 11:33:15,757 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-02 11:33:18,489 - CRITICAL - Erreur critique lors de l'exécution: 290404 (08001): None: 404 Not Found: post JX87667.snowflakecomputing.com:443/session/v1/login-request
+2026-06-02 11:38:29,688 - INFO - --- Début de l'installation du SID ---
+2026-06-02 11:38:29,688 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.10, Platform: Windows-11-10.0.26200-SP0
+2026-06-02 11:38:29,689 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-02 11:38:31,847 - INFO - Connexion établie avec succès.
+2026-06-02 11:38:31,939 - INFO - Connexion Snowflake fermée.
