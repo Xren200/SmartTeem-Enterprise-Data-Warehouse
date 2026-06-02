@@ -1,148 +1,147 @@
-# Projet SMART TEEM
+# SMART TEEM Project
 
 ## TD 1
-# Notes TD 1 - Projet SMART_TEEM
+# TD 1 Notes - SMART_TEEM Project
 
-## Vue d'ensemble
+## Overview
 
-Projet de gestion et d'ingestion de données pour un système de traitement centralisé avec intégration de sources multiples.
+Data management and ingestion project for a centralized processing system with multiple source integration.
 
 ---
 
-## 1. Sources de données et interfaces
+## 1. Data Sources and Interfaces
 
-On doit gérer une grande hétérogénité de données avec des fichiers de type différent comme par exemple :
-- Fichiers texte (txt)
-- Fichiers XML
-- Fichiers JSON
-- Fichiers PDF
+We need to handle highly heterogeneous data from files of different types, such as:
+- Text files (txt)
+- XML files
+- JSON files
+- PDF files
 - Images
 - etc.
 
-### Contrat d'interface
-Pour chaque source/type de données, un document contractuel doit être établi:
-- **Application source**: Qui envoie les sources
-- **Responsabilité**: Fournir un contrat d'interface décrivant exhaustivement les sources de données transmises
-On donne un exemple de contrat d'interface
+### Interface Contract
+For each data source/type, a contractual document must be established:
+- **Source application**: Who sends the data
+- **Responsibility**: Provide an interface contract exhaustively describing the transmitted data sources
 
 ---
 
-### 2. Paramètres fondamentaux des données
+### 2. Fundamental Data Parameters
 
-### Périmètre
-Le système doit gérer deux types de périmètre :
+### Scope
+The system must handle two types of scope:
 
-1. **Paramètre intégral (historique complet)** : `full` (écrase)
-   - Recharge toutes les données 
-   
-2. **Delta (différence entre deux versions)**
-   - Identifie les changements incrémentaux
+1. **Full perimeter (complete history)**: `full` (overwrites)
+   - Reloads all data
 
-### Format de normalisation
-Chaque source doit specifier:
-- Format de nommage des fichiers
-- Contenu du fichier
-- Type de données
+2. **Delta (difference between two versions)**
+   - Identifies incremental changes
 
----
-
-### 3. Ce que l'on doit préciser lors de l'ingestion des données dans le contrat dinterface 
-
-- Clés étrangères 
-- Date correspondant aux données
-Au jour jour J, ici on s'occupe de la transmission des données du jour J-1.
-
-- Format des dates et des horaires (Fuseau horaire utile si l'application source et cible ont des fuseaux différents)
-
--Fréquence de transmission (par jour, par semaine, par mois, ou planifiée pour une certaine data)
+### Normalization Format
+Each source must specify:
+- File naming convention
+- File content
+- Data types
 
 ---
 
-## 4. APIs et structures de contenu
+### 3. What Must Be Specified in the Interface Contract During Data Ingestion
 
-### Pour les APIs (source qui fournit des APIs)
-- **Swagger/OpenAPI**: Fournie par la source
-- Fonctions et structures du contenu disponibles
-- Extraction des données nécessaires
+- Foreign keys
+- Date corresponding to the data
+  On day J, we handle the transmission of data from day J-1.
 
-### Contrat d'interface
-- **Document capital à exiger**
-- Spécifie la responsabilité entre parties
+- Date and time formats (timezone is useful if the source and target applications are in different timezones)
 
----
-
-## 5. Ingestion et stockage des données
-
-### Ingestion (`ingest`) + espace tampon (staging)
-Processus annuel et remplacement qui recueille :
-- Données brutes chaque jour
-- **Espace ODS** (Operational Data Store): Historise les données
-  - Permet de définir une durée de stockage des données
-  - **Exemple**: 6 ans pour données personnelles selon secteur
-  - Décision d'archivage si affichage limité
-
-### Archivage des données source
-- Décision à prendre si la source est accessible ultérieurement
-- Important à évaluer pour déterminer l'archivage long terme
-
-### Historisation en base ou serveur source
-**Option 1**: Fichiers plats archivés dans un espace précis
-**Option 2**: Stockage en base de données
-
-### Validation et contrôle d'interface
-Quand un contrat d'interface est reçu avec données:
-1. **Contrôle automatique** ou **vérification progressive** (ligne/champs)
-2. Chercher si:
-   - L'écart respecte le contrat
-   - Décider si le fichier est en erreur
-   - Ou si le contrat n'est pas à jour
-
-3. **Clarté et précision**: Quand donnée transmise = telle version de tel contrat d'interface
-   - Acté, clair et précis lors transmission
+- Transmission frequency (daily, weekly, monthly, or scheduled for a specific date)
 
 ---
 
-## 6. Règles de transformation et nettoyage
+## 4. APIs and Content Structures
 
-### Rareté des données finalisées avant contrat
-Rare que toutes les données source soient finalisées avant que le contrat d'interface soit fait.
-- **Évolution sur champs**: Contrat d'interface sujet à changements
+### For APIs (sources that provide APIs)
+- **Swagger/OpenAPI**: Provided by the source
+- Available functions and content structures
+- Extraction of required data
 
-### ODS et ingestion - Travail de transformation
-Les transformations des données brutes vont avoir lieu en médaillon:
-- Architecture: Données en médaillon
-- **Nettoyage des sources**: Remise en état
-- **Contrôle de qualité**: Rapport produits sur qualité
-  - Transmise dans l'espace travail (règles de gestion pour ce contrôle)
-
-### Mapping technique (Excel ou autre)
-Document qui décrit les règles de transformation appliquées:
-- **Calcul**: Transformation booléens (0, 1)
-- **Création de clés**: Code devise, ville transformés en entités/clés créées
-  - **Uniformisation**: Entités tiers appelées "part" ou "partie"
-  - Personnel/patients (individus) uniformisés dans le référentiel tiers
-  - **Clé uniformisée**: Dans le système propagé
-  - **Surrogate key**: Clés traitées à partir de clés existantes
+### Interface Contract
+- **Critical document to require**
+- Specifies responsibilities between parties
 
 ---
 
-## 7. Exemples de mappings
+## 5. Data Ingestion and Storage
 
-### Exemple 1 : Table des personnes fonctionnelles
+### Ingestion (`ingest`) + Staging Buffer
+Annual process and replacement that collects:
+- Raw data each day
+- **ODS space** (Operational Data Store): Historizes data
+  - Allows defining a data retention period
+  - **Example**: 6 years for personal data depending on the sector
+  - Archiving decision if display is limited
 
-| ID_PERS | FONC   |
+### Source Data Archiving
+- Decision to be made if the source is accessible later
+- Important to evaluate for long-term archiving
+
+### Historization in Database or Source Server
+**Option 1**: Flat files archived in a specific space
+**Option 2**: Storage in a database
+
+### Interface Validation and Control
+When an interface contract is received with data:
+1. **Automatic control** or **progressive verification** (row/field level)
+2. Check whether:
+   - The discrepancy complies with the contract
+   - Decide if the file is in error
+   - Or if the contract is outdated
+
+3. **Clarity and precision**: When transmitted data = a specific version of a specific interface contract
+   - Acknowledged, clear and precise at the time of transmission
+
+---
+
+## 6. Transformation and Cleaning Rules
+
+### Rarity of Finalized Data Before Contract
+It is rare for all source data to be finalized before the interface contract is established.
+- **Field evolution**: Interface contract subject to changes
+
+### ODS and Ingestion - Transformation Work
+Raw data transformations will occur in a medallion architecture:
+- Architecture: Medallion data layers
+- **Source cleaning**: Restoration to proper state
+- **Quality control**: Quality reports generated
+  - Transmitted to the work space (business rules for this control)
+
+### Technical Mapping (Excel or other)
+Document describing the transformation rules applied:
+- **Calculation**: Boolean transformations (0, 1)
+- **Key creation**: Currency codes, cities transformed into entities/created keys
+  - **Standardization**: Third-party entities called "part" or "party"
+  - Staff/patients (individuals) standardized in the third-party repository
+  - **Standardized key**: Propagated throughout the system
+  - **Surrogate key**: Keys processed from existing keys
+
+---
+
+## 7. Mapping Examples
+
+### Example 1: Functional Staff Table
+
+| ID_PERS | FUNC   |
 |---------|--------|
 | 1       | MED    |
 | 2       | INF    |
 
-### Exemple 2 : Table des patients
+### Example 2: Patient Table
 
-| ID_PATIENT | FONC    |
+| ID_PATIENT | FUNC    |
 |------------|---------|
 | 1          | PATIENT |
 | 2          | PATIENT |
 
-### Exemple 3 : Table de transmodification
+### Example 3: Cross-reference Table
 
 | PART | SRC_1 | SRC_2 |
 |------|-------|-------|
@@ -151,113 +150,113 @@ Document qui décrit les règles de transformation appliquées:
 | 3    | 1     | PAT   |
 | 4    | 2     | PAT   |
 
-### Processus de chargement
+### Loading Process
 
-1. **Append** (ajouter): Insérer les données en cible
-2. **Update** (mettre à jour): 
-   - Mettre à jour dans une table cible (adresses client stockées en base)
-   - Notion de confirmer (justificatif) si confirmé
-   - Flag mis à jour + mise à jour ligne pour mettre le flag à 1
-   - Envoi de l'adresse confirmée
+1. **Append**: Insert data into the target
+2. **Update**:
+   - Update in a target table (customer addresses stored in database)
+   - Notion of confirmation (proof) if confirmed
+   - Flag updated + row updated to set the flag to 1
+   - Send the confirmed address
 
-3. **Delete + Insert** (vider + recharger):
-   - Vide la table cible
-   - Charge avec les données source (si paramètre données en source == full)
-   - Historique/analyse données passées non nécessaires
-   - Empêchée car référentiel ville n'existera plus
-
----
-
-## 9. Options d'historisation des adresses clients
-
-### Option 1 : Mise à jour simple de l'adresse (sans historisation)
-Analyse chaque jour l'adresse sans date de validité.
-- Problème: Pas d'historique des changements
-- Analyse sur les lieux, villes (car adresses perdues)
-
-| ID_CLI | ID_ADDR | DT_CRNT | DT_DEB | DT_FIN |
-|--------|---------|---------|--------|---------|
-| 1      | 1       | 02/2024 | 02/2024| 12/9999 |
-| 1      | 2       | 01/2025 | X      | X       |
-
-**Option 1**: Mise à jour de l'adresse sans date de validité (pas historisé les adresses; à chq fois analyse l'addr de ce client, fausse l'analyse sur les lieux, villes) car addr perdue
-
-### Option 2 : Historisation avec dates de validité
-Garder l'adresse 1 avec ses dates pour analyse.
-
-| ID_CLI | ID_ADDR | DT_CRNT | DT_DEB | DT_FIN |
-|--------|---------|---------|--------|---------|
-| 1      | 1       | 02/2024 | 02/2024| 12/9999 |
-| 1      | 1       | 02/2024 | 02/2024| 01/2025 |
-| 1      | 2       | 01/2025 | 01/2025| 12/9999 |
-
-**Tous les choix faits doivent être écrits**
+3. **Delete + Insert** (truncate + reload):
+   - Empties the target table
+   - Loads with source data (if data perimeter in source == full)
+   - Past data history/analysis not required
+   - Prevented because the city reference will no longer exist
 
 ---
 
-## 10. Couches technologiques du SOCLE
+## 9. Customer Address Historization Options
 
-### Staging + Travail + SOCLE
-En parallèle:
-- **Tables techniques TCH** (métadonnées et suivi des alimentations)
-- Colonne **EXEC-ID** (créées dans les tables techniques et propagées dans chaque ligne du socle)
-- Programmation pour alimenter cette ligne
-- À quelle heure il s'est lancé, s'est terminé
-- Investigation du SOCLE (en cas de souci)
+### Option 1: Simple Address Update (without historization)
+Analyzes the address each day without a validity date.
+- Issue: No history of changes
+- Analysis on locations, cities (since addresses are lost)
 
-### Composition du SOCLE
+| ID_CLI | ID_ADDR | DT_CRNT | DT_START | DT_END  |
+|--------|---------|---------|----------|---------|
+| 1      | 1       | 02/2024 | 02/2024  | 12/9999 |
+| 1      | 2       | 01/2025 | X        | X       |
 
-#### Couche Synthèse
-- Données de granularité fine
-- Synthèse pour exposer des tables agrégées selon les différents besoins
+**Option 1**: Address update without validity date (addresses not historized; each time the client's address is analyzed, it distorts location/city analysis since the address is lost)
 
-#### Staging + Travail + SOCLE
-- **Travail**: Staging + Travail + Technique
-- **SOCLE créées**: Alimentations d'une journée + boucle
+### Option 2: Historization with Validity Dates
+Keep address 1 with its dates for analysis.
 
-#### Mécanisme Airflow
-- Ingérer fichiers et alimenter table Staging
-- **Boucle**: Chargement d'une journée du staging au socle pour chaque jour
+| ID_CLI | ID_ADDR | DT_CRNT | DT_START | DT_END  |
+|--------|---------|---------|----------|---------|
+| 1      | 1       | 02/2024 | 02/2024  | 12/9999 |
+| 1      | 1       | 02/2024 | 02/2024  | 01/2025 |
+| 1      | 2       | 01/2025 | 01/2025  | 12/9999 |
 
-### Détails Airflow
-- **LOT 1**: Module + Installer l'entrepôt
-- **LOT 2**: (snowflake : essai gratuit 30 jours peu importe le choix de stockage) Travail, Staging, Technique et SOCLE créées
-  - Alimentation d'une journée + boucle
-  - Mécanisme Airflow pour ingérer fichiers et alimenter table Staging
-
-- **LOT 3**: (airflow) Alimenter les tables SOCLE
-- **LOT 4**: Indicateurs à représenter (voir Moodle) sur PowerBI (desktop + connecteur airflow / export csv)
+**All decisions made must be documented**
 
 ---
 
-## 11. Résumé des opérations Merge et Historisation
+## 10. Technological Layers of the DATA WAREHOUSE
 
-### Merge (fusionner)
-- **(update + insert)** ou **delete** (référentiel envoyé en full et on veut l'uniquement l'état du full en base)
-- **Supprimé** si existe en cible et pas en source
-- **Paramètre de données** = delta
-  - Données en source sont présents en cible : update
-  - sinon; insert (ajouter une ligne)
+### Staging + Work + DATA WAREHOUSE
+In parallel:
+- **Technical tables TCH** (metadata and feed tracking)
+- **EXEC_ID column** (created in technical tables and propagated in each row of the data warehouse)
+- Scheduling to populate this row
+- Start time, end time
+- Data warehouse investigation (in case of issues)
 
-### Merge-histo (historisé)
-- **Paramètre delta et historique important** pour nos études (pas d'écrasement)
-- On ajoute la notion de période de validité
+### Data Warehouse Composition
 
-### Exemple avec données réelles
+#### Synthesis Layer
+- Fine-grained data
+- Synthesis to expose aggregated tables according to different needs
 
-| ID_CLI | ID_ADDR | DT_CRNT | DT_DEB | DT_FIN |
-|--------|---------|---------|--------|---------|
-| 1      | 1       | 02/2024 | 02/2024| 12/9999 |
-| 1      | 2       | 01/2025 | X      | X       |
+#### Staging + Work + DATA WAREHOUSE
+- **Work**: Staging + Work + Technical
+- **DATA WAREHOUSE created**: One day's feeds + loop
 
-**Option 1**: Mise à jour de l'adresse sans date de validité
-- Pas historisé les adresses
-- À chaque fois analyse l'adresse de ce client
-- Fausse l'analyse sur les lieux, villes car adresses perdues
+#### Airflow Mechanism
+- Ingest files and populate the Staging table
+- **Loop**: Load one day from staging to data warehouse for each day
 
+### Airflow Details
+- **LOT 1**: Module + Install the data warehouse
+- **LOT 2**: (Snowflake: 30-day free trial regardless of storage choice) Work, Staging, Technical and DATA WAREHOUSE created
+  - One day's feed + loop
+  - Airflow mechanism to ingest files and populate the Staging table
 
+- **LOT 3**: (Airflow) Populate the DATA WAREHOUSE tables
+- **LOT 4**: Indicators to display (see Moodle) on PowerBI (desktop + Airflow connector / CSV export)
 
-## Getting started
+---
+
+## 11. Summary of Merge and Historization Operations
+
+### Merge
+- **(update + insert)** or **delete** (reference sent in full and we want only the full state in the database)
+- **Deleted** if exists in target but not in source
+- **Data perimeter** = delta
+  - Data in source present in target: update
+  - Otherwise: insert (add a row)
+
+### Merge-histo (historized)
+- **Delta perimeter and history important** for our studies (no overwriting)
+- We add the notion of a validity period
+
+### Example with Real Data
+
+| ID_CLI | ID_ADDR | DT_CRNT | DT_START | DT_END  |
+|--------|---------|---------|----------|---------|
+| 1      | 1       | 02/2024 | 02/2024  | 12/9999 |
+| 1      | 2       | 01/2025 | X        | X       |
+
+**Option 1**: Address update without validity date
+- Addresses not historized
+- Each time the client's address is analyzed
+- Distorts location/city analysis since addresses are lost
+
+---
+
+## Getting Started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.
 
@@ -334,7 +333,7 @@ If you have ideas for releases in the future, it is a good idea to list them in 
 ## Contributing
 State if you are open to contributions and what your requirements are for accepting them.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables they need to set. Make these steps explicit. These instructions could also be useful to your future self.
 
 You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
 
