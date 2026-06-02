@@ -8,10 +8,22 @@ load_dotenv()
 
 # Configuration du Logging
 logging.basicConfig(
-    filename='lot2/install_sid.log',
+    filename='lot2/logs/install_sid.log',
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
+
+def execute_sql_file(cursor, file_path, base_name):
+    """Exécute un fichier SQL complet pour une base donnée."""
+    try:
+        cursor.execute(f"USE DATABASE {base_name};")
+        with open(file_path, 'r') as f:
+            sql_script = f.read()
+            # Snowflake permet d'exécuter plusieurs commandes séparées par ';'
+            cursor.execute_many(sql_script) 
+        logging.info(f"Script {file_path} exécuté avec succès dans {base_name}.")
+    except Exception as e:
+        logging.error(f"Erreur lors de l'exécution de {file_path}: {e}")
 
 def install_sid():
     logging.info("--- Début de l'installation du SID ---")    
@@ -28,7 +40,11 @@ def install_sid():
         cursor = conn.cursor()
         logging.info("Connexion établie avec succès.")
 
-        # Liste des bases de données à créer
+        #===================================================================
+        #---------------------------create data bases-----------------------
+        #===================================================================
+
+        # List of data bases to create if they don't exist
         bases = ['STG', 'TCH', 'WRK', 'SOC']
         
         for db in bases:
@@ -41,6 +57,23 @@ def install_sid():
 
         logging.info("--- Installation des bases terminée avec succès ---")
         
+        #===================================================================
+        #---------------------------create tables----------------------------
+        #===================================================================
+
+        # Mapping entre bases et fichiers
+        schema_files = {
+            'STG': 'sql/STG_tables.sql',
+            'TCH': 'sql/TCH_tables.sql',
+            'WRK': 'sql/WRK_tables.sql',
+            'SOC': 'sql/SOC_tables.sql'
+        }
+        for base, path in schema_files.items():
+            if os.path.exists(path):
+                execute_sql_file(cursor, path, base)
+            else:
+                logging.warning(f"Fichier {path} introuvable.")
+        # tables of STG
 
 
 
