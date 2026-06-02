@@ -1,5 +1,19 @@
 # Lot 2: Data Ingestion and Data Warehouse Loading (Part 1)
 
+## structure of the folder
+lot2/
+├── install_sid.py           # Orchestrateur principal|
+├── logs/
+│   ├── install_sid.log      
+├── .env                     # Secrets
+├── sql/
+│   ├── STG_tables.sql       # Script SQL pour STG
+│   ├── TCH_tables.sql       # Script SQL pour TCH
+│   ├── WRK_tables.sql       # Script SQL pour WRK
+│   └── SOC_tables.sql       # Script SQL pour SOC
+|
+└── lot2.md                  # for documentation purposes
+
 ## Lot 2.1 - SID Installation
 This phase prepares the Snowflake environment and installs the SID once during deployment.
 
@@ -49,8 +63,10 @@ SNOWFLAKE_ROLE=SYSADMIN
 - Table creation scripts.
 - `install_sid.py` script to run the installation.
 
+
 ## Lot 2.2 - Data Ingestion
 This phase loads source files into STG tables.
+note: we may have to create a sperate folder for this step 
 
 ### Objectives
 - Develop scripts to populate staging tables (`STG`).

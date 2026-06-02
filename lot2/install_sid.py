@@ -14,19 +14,32 @@ logging.basicConfig(
 )
 
 def execute_sql_file(cursor, file_path, base_name):
-    """Exécute un fichier SQL complet pour une base donnée."""
+    """Execute a complete SQL file for a single database.
+        differenciated logic : 
+        - STG/WRK : DROP + CREATE (systemic recreation)
+        - SOC/TCH : CREATE IF NOT EXISTS (Preservation)
+    """
     try:
         cursor.execute(f"USE DATABASE {base_name};")
         with open(file_path, 'r') as f:
             sql_script = f.read()
-            # Snowflake permet d'exécuter plusieurs commandes séparées par ';'
-            cursor.execute_many(sql_script) 
-        logging.info(f"Script {file_path} exécuté avec succès dans {base_name}.")
+
+            if base_name in ['STG', 'WRK']:
+                logging.info(f"Database {base_name} detected (volatile): forced recreation.")
+                # Snowflake allows executing multiple commands separated by ';'
+                cursor.execute_many(sql_script)
+            else:
+                logging.info(f"Database {base_name} detected (consistent): conditional creation.")
+                # SQL contains IF NOT EXISTS
+                cursor.execute_many(sql_script)
+
+        logging.info(f"Script {file_path} executed successfully in {base_name}.")
     except Exception as e:
-        logging.error(f"Erreur lors de l'exécution de {file_path}: {e}")
+        logging.error(f"Error executing {file_path}: {e}")
+
 
 def install_sid():
-    logging.info("--- Début de l'installation du SID ---")    
+    logging.info("--- Start of SID installation ---")
     conn = None
     try:
         # Connexion à Snowflake avec les variables d'environnement
@@ -38,7 +51,7 @@ def install_sid():
             role=os.getenv('SNOWFLAKE_ROLE')
         )
         cursor = conn.cursor()
-        logging.info("Connexion établie avec succès.")
+        logging.info("Connection established successfully.")
 
         #===================================================================
         #---------------------------create data bases-----------------------
@@ -51,11 +64,11 @@ def install_sid():
             try:
                 # Création conditionnelle (Idempotence)
                 cursor.execute(f"CREATE DATABASE IF NOT EXISTS {db};")
-                logging.info(f"Base '{db}' vérifiée/créée.")
+                logging.info(f"Database '{db}' verified/created.")
             except Exception as e:
-                logging.error(f"Erreur sur la base {db}: {e}")
+                logging.error(f"Error on database {db}: {e}")
 
-        logging.info("--- Installation des bases terminée avec succès ---")
+        logging.info("--- Database installation completed successfully ---")
         
         #===================================================================
         #---------------------------create tables----------------------------
@@ -70,22 +83,23 @@ def install_sid():
         }
         for base, path in schema_files.items():
             if os.path.exists(path):
+
                 execute_sql_file(cursor, path, base)
             else:
-                logging.warning(f"Fichier {path} introuvable.")
+                logging.warning(f"File {path} not found.")
         # tables of STG
 
 
 
 
     except Exception as e:
-        logging.critical(f"Erreur critique lors de l'exécution: {e}")
+        logging.critical(f"Critical error during execution: {e}")
     
     finally:
         if conn:
             cursor.close()
             conn.close()
-            logging.info("Connexion Snowflake fermée.")
+            logging.info("Snowflake connection closed.")
 
 if __name__ == "__main__":
     install_sid()
