@@ -15,3 +15,13 @@
 2026-06-02 11:18:05,951 - INFO - Connecting to GLOBAL Snowflake domain
 2026-06-02 11:18:11,115 - INFO - Connexion établie avec succès.
 2026-06-02 11:18:11,367 - INFO - Connexion Snowflake fermée.
+2026-06-02 11:26:44,994 - INFO - --- Début de l'installation du SID ---
+2026-06-02 11:26:44,996 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.14.3, Platform: Windows-11-10.0.26200-SP0
+2026-06-02 11:26:44,997 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-02 11:26:53,895 - INFO - Connexion établie avec succès.
+2026-06-02 11:26:54,277 - INFO - Base 'STG' vérifiée/créée.
+2026-06-02 11:26:54,516 - INFO - Base 'TCH' vérifiée/créée.
+2026-06-02 11:26:54,762 - INFO - Base 'WRK' vérifiée/créée.
+2026-06-02 11:26:55,395 - INFO - Base 'SOC' vérifiée/créée.
+2026-06-02 11:26:55,395 - INFO - --- Installation des bases terminée avec succès ---
+2026-06-02 11:26:55,702 - INFO - Connexion Snowflake fermée.

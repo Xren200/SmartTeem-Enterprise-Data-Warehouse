@@ -8,7 +8,7 @@ load_dotenv()
 
 # Configuration du Logging
 logging.basicConfig(
-    filename='install_sid.log',
+    filename='lot2/install_sid.log',
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
@@ -30,7 +30,7 @@ def install_sid():
 
         # Liste des bases de données à créer
         bases = ['STG', 'TCH', 'WRK', 'SOC']
-        '''
+        
         for db in bases:
             try:
                 # Création conditionnelle (Idempotence)
@@ -40,7 +40,11 @@ def install_sid():
                 logging.error(f"Erreur sur la base {db}: {e}")
 
         logging.info("--- Installation des bases terminée avec succès ---")
-        '''
+        
+
+
+
+
     except Exception as e:
         logging.critical(f"Erreur critique lors de l'exécution: {e}")
     
