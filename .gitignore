@@ -1,0 +1,22 @@
+# --- Identifiants et secrets ---
+.env
+
+# --- Environnement virtuel Python ---
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+
+# --- Logs ---
+#*.log
+
+# --- Fichiers système ---
+.DS_Store
+.vscode/
+.idea/
+
+# --- Données temporaires ou locales ---
+#data/
+#*.csv
+#*.xlsx
