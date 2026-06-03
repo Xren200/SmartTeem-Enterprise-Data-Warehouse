@@ -2,7 +2,8 @@
 
 ## structure of the folder
 lot2/
-├── install_sid.py           # Orchestrateur principal|
+├── install_sid.py           # Orchestrateur principal
+├── ingest_stg.py            # ingest data into STG tables (lot2.2)
 ├── logs/
 │   ├── install_sid.log      
 ├── .env                     # Secrets
@@ -94,22 +95,14 @@ It contains one folder per day, named `BDD_HOSPITAL_YYYYMMDD`, each containing 7
 
 ### ⚠️ Known issues & fixes applied
 
-#### 1. Warehouse name
-The `.env` variable `SNOWFLAKE_WAREHOUSE` must match the **exact** warehouse name in your Snowflake account.
-To check your warehouse name, run in a Snowflake worksheet:
-```sql
-SHOW WAREHOUSES;
-```
-In our case the correct value was `COMPUTE_WH`, not the default placeholder `PROJET_SID_WH`.
-
-#### 2. Column name mismatches in HOSPITALISATION files
+#### 1. Column name mismatches in HOSPITALISATION files
 The source files for `HOSPITALISATION` use different column names than the STG table:
 - `ID_CONSULT_HOSPI` in the file → `ID_CONSULT` in the table
 - `NO_CHAMBRE_HOSPI` in the file → `NO_CHAMBRE` in the table
 
 This is handled automatically by the script via a `column_renames` mapping before insertion.
 
-#### 3. Idempotency warning
+#### 2. Idempotency warning
 - **Full tables** (CHAMBRE, PERSONNEL, MEDICAMENT): safe to rerun, the table is truncated before each insert.
 - **Delta tables** (PATIENT, CONSULTATION, TRAITEMENT, HOSPITALISATION): rerunning will insert duplicates. Before a full reload, manually truncate these tables in Snowflake:
 ```sql
@@ -118,6 +111,7 @@ TRUNCATE TABLE STG.PUBLIC.CONSULTATION;
 TRUNCATE TABLE STG.PUBLIC.TRAITEMENT;
 TRUNCATE TABLE STG.PUBLIC.HOSPITALISATION;
 ```
+This is not the expected behavior for the delta tables, we are not supposed to add duplicates. We didn't have the time to fix it this week.
 
 ### Running the script
 ```bash
@@ -128,6 +122,15 @@ cat logs/ingest_stg.log
 ### Expected behavior
 All 7 tables across all 12 daily folders should load with no errors.
 Actions are logged in `logs/ingest_stg.log`.
+
+
+
+
+## TODO: not finished
+* fix idempotency for DELTA files in STG (lot 2.2)
+* the rest: lot 2.3
+
+
 
 ## Lot 2.3 - Data Warehouse Loading (Part 1)
 This phase transforms loaded data and populates the data warehouse tables.

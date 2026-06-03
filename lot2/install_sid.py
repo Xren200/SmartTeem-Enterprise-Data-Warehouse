@@ -89,8 +89,6 @@ def install_sid():
                 execute_sql_file(cursor, path, base)
             else:
                 logging.warning(f"File {path} not found.")
-        # tables of STG
-
 
 
 
