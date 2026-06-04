@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: stg
+    database: STG
+    schema: PUBLIC
+    tables:
+      - name: traitement
+        description: "Source staging table for treatment records"
+        columns:
+          - name: ID_TRAITEMENT
+            description: "Treatment identifier"
+          - name: CD_MEDICAMENT
+            description: "Medication code"
+          - name: CATG_MEDICAMENT
+            description: "Medication category"
+          - name: MARQUE_FABRI
+            description: "Manufacturer brand"
+          - name: QTE_MEDICAMENT
+            description: "Medication quantity"
+          - name: DSC_POSOLOGIE
+            description: "Dosage description"
+          - name: ID_CONSULT
+            description: "Consultation identifier"
+          - name: TS_CREATION_TRAITEMENT
+            description: "Treatment creation timestamp"

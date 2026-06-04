@@ -1,0 +1,44 @@
+version: 2
+
+sources:
+  - name: stg
+    database: STG
+    schema: PUBLIC
+    tables:
+      - name: patient
+        description: "Source staging table for patient master data"
+        columns:
+          - name: ID_PATIENT
+            description: "Patient identifier"
+          - name: NOM_PATIENT
+            description: "Patient last name"
+          - name: PRENOM_PATIENT
+            description: "Patient first name"
+          - name: DT_NAISS
+            description: "Date of birth"
+          - name: VILLE_NAISS
+            description: "Birth city"
+          - name: PAYS_NAISS
+            description: "Birth country"
+          - name: NUM_SECU
+            description: "Social security number"
+          - name: IND_PAYS_NUM_TELP
+            description: "Phone country dialing prefix"
+          - name: NUM_TELEPHONE
+            description: "Patient phone number"
+          - name: NUM_VOIE
+            description: "Street number"
+          - name: DSC_VOIE
+            description: "Street description"
+          - name: CMPL_VOIE
+            description: "Address complement"
+          - name: CD_POSTAL
+            description: "Postal code"
+          - name: VILLE
+            description: "City"
+          - name: PAYS
+            description: "Country"
+          - name: TS_CREATION_PATIENT
+            description: "Patient creation timestamp"
+          - name: TS_MAJ_PATIENT
+            description: "Patient update timestamp"

@@ -1,0 +1,7 @@
+version: 2
+
+# This file is intentionally left minimal because STG source definitions
+# are split across one YAML file per table in dbt/models/stg/.
+#
+# The source name is still "stg" for all tables, but each table is defined
+# in its own YAML file for better organization and easier maintenance.

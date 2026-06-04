@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: stg
+    database: STG
+    schema: PUBLIC
+    tables:
+      - name: medicament
+        description: "Source staging table for medication master data"
+        columns:
+          - name: CD_MEDICAMENT
+            description: "Medication code"
+          - name: NOM_MEDICAMENT
+            description: "Medication name"
+          - name: CONDIT_MEDICAMENT
+            description: "Medication packaging description"
+          - name: CATG_MEDICAMENT
+            description: "Medication category"
+          - name: MARQUE_FABRI
+            description: "Manufacturer brand"

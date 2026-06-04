@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: r_room
+    description: "SOC dimension table for rooms built from STG.CHAMBRE"
+    columns:
+      - name: ROOM_NUM
+        description: "Room identifier"
+      - name: ROOM_NAME
+        description: "Room label"
+      - name: FLOR_NUM
+        description: "Floor number"
+      - name: BULD_NAME
+        description: "Building name"
+      - name: ROOM_TYP
+        description: "Room type"
+      - name: ROOM_DAY_RATE
+        description: "Daily rate"
+      - name: CRTN_DT
+        description: "Creation date"
+      - name: EXEC_ID
+        description: "Execution UUID for load tracing"
+      - name: INSERTED_AT
+        description: "Load timestamp"

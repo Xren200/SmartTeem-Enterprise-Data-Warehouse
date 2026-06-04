@@ -1,0 +1,36 @@
+version: 2
+
+sources:
+  - name: stg
+    database: STG
+    schema: PUBLIC
+    tables:
+      - name: consultation
+        description: "Source staging table for consultations"
+        columns:
+          - name: ID_CONSULT
+            description: "Consultation identifier"
+          - name: ID_PERSONNEL
+            description: "Personnel identifier"
+          - name: ID_PATIENT
+            description: "Patient identifier"
+          - name: TS_DEBUT_CONSULT
+            description: "Consultation start timestamp"
+          - name: TS_FIN_CONSULT
+            description: "Consultation end timestamp"
+          - name: POIDS_PATIENT
+            description: "Patient weight"
+          - name: TEMP_PATIENT
+            description: "Patient temperature"
+          - name: UNIT_TEMP
+            description: "Temperature unit"
+          - name: TENSION_PATIENT
+            description: "Patient blood pressure"
+          - name: DSC_PATHO
+            description: "Pathology description"
+          - name: INDIC_DIABETE
+            description: "Diabetes indicator"
+          - name: ID_TRAITEMENT
+            description: "Treatment identifier"
+          - name: INDIC_HOSPI
+            description: "Hospitalization indicator"

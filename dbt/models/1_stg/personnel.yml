@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: stg
+    database: STG
+    schema: PUBLIC
+    tables:
+      - name: personnel
+        description: "Source staging table for hospital staff"
+        columns:
+          - name: ID_PERSONNEL
+            description: "Personnel identifier"
+          - name: NOM_PERSONNEL
+            description: "Personnel last name"
+          - name: PRENOM_PERSONNEL
+            description: "Personnel first name"
+          - name: FONCTION_PERSONNEL
+            description: "Personnel function"
+          - name: TS_DEBUT_ACTIVITE
+            description: "Start of activity timestamp"
+          - name: TS_FIN_ACTIVITE
+            description: "End of activity timestamp"
+          - name: RAISON_FIN_ACTIVITE
+            description: "Reason for activity end"
+          - name: TS_CREATION_PERSONNEL
+            description: "Personnel creation timestamp"
+          - name: TS_MAJ_PERSONNEL
+            description: "Personnel update timestamp"
+          - name: CD_STATUT_PERSONNEL
+            description: "Personnel status code"

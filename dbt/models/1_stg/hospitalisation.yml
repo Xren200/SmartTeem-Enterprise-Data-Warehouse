@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: stg
+    database: STG
+    schema: PUBLIC
+    tables:
+      - name: hospitalisation
+        description: "Source staging table for hospitalizations"
+        columns:
+          - name: ID_HOSPI
+            description: "Hospitalization identifier"
+          - name: ID_CONSULT
+            description: "Consultation identifier"
+          - name: NO_CHAMBRE
+            description: "Room number"
+          - name: TS_DEBUT_HOSPI
+            description: "Hospitalization start timestamp"
+          - name: TS_FIN_HOSPI
+            description: "Hospitalization end timestamp"
+          - name: COUT_HOSPI
+            description: "Hospitalization cost"
+          - name: ID_PERSONNEL_RESP
+            description: "Responsible personnel identifier"
