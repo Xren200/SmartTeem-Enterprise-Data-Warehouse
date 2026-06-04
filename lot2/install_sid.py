@@ -3,12 +3,20 @@ import logging
 import snowflake.connector
 from dotenv import load_dotenv
 
-# Charger les variables du fichier .env
-load_dotenv()
+# Determine the directory containing the current script
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Configuration du Logging
+# Load environment variables from .env file (looking at project root or lot2/)
+load_dotenv(os.path.join(SCRIPT_DIR, '..', '.env'))
+load_dotenv(os.path.join(SCRIPT_DIR, '.env'))
+
+# Ensure the log directory exists
+LOG_DIR = os.path.join(SCRIPT_DIR, 'logs')
+os.makedirs(LOG_DIR, exist_ok=True)
+
+# Logging configuration using absolute path
 logging.basicConfig(
-    filename='logs/install_sid.log',
+    filename=os.path.join(LOG_DIR, 'install_sid.log'),
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
@@ -21,7 +29,7 @@ def execute_sql_file(cursor, file_path, base_name):
     """
     try:
         cursor.execute(f"USE DATABASE {base_name};")
-        with open(file_path, 'r') as f:
+        with open(file_path, 'r', encoding='utf-8-sig') as f:
             sql_script = f.read()
 
             if base_name in ['STG', 'WRK']:
@@ -36,12 +44,15 @@ def execute_sql_file(cursor, file_path, base_name):
                     cursor.execute(statement)
 
         logging.info(f"Script {file_path} executed successfully in {base_name}.")
+        print(f"SQL file {os.path.basename(file_path)} executed successfully in {base_name}.")
     except Exception as e:
         logging.error(f"Error executing {file_path}: {e}")
+        print(f"Error executing {os.path.basename(file_path)}: {e}")
 
 
 def install_sid():
     logging.info("--- Start of SID installation ---")
+    print("\n--- Début de l'installation du SID ---")
     conn = None
     try:
         # Connexion à Snowflake avec les variables d'environnement
@@ -54,6 +65,7 @@ def install_sid():
         )
         cursor = conn.cursor()
         logging.info("Connection established successfully.")
+        print("Connexion établie avec succès.")
 
         #===================================================================
         #---------------------------create data bases-----------------------
@@ -67,39 +79,42 @@ def install_sid():
                 # Création conditionnelle (Idempotence)
                 cursor.execute(f"CREATE DATABASE IF NOT EXISTS {db};")
                 logging.info(f"Database '{db}' verified/created.")
+                print(f"Base '{db}' vérifiée/créée.")
             except Exception as e:
                 logging.error(f"Error on database {db}: {e}")
+                print(f"Erreur sur la base {db}: {e}")
 
         logging.info("--- Database installation completed successfully ---")
+        print("Installation des bases terminée avec succès.")
         
         #===================================================================
         #---------------------------create tables----------------------------
         #===================================================================
 
-        # Mapping entre bases et fichiers
+        # Mapping between databases and files (Dynamic absolute paths)
         schema_files = {
-            'STG': 'sql/STG_tables.sql',
-            'TCH': 'sql/TCH_tables.sql',
-            'WRK': 'sql/WRK_tables.sql',
-            'SOC': 'sql/SOC_tables.sql'
+            'STG': os.path.join(SCRIPT_DIR, 'sql', 'STG_tables.sql'),
+            'TCH': os.path.join(SCRIPT_DIR, 'sql', 'TCH_tables.sql'),
+            'WRK': os.path.join(SCRIPT_DIR, 'sql', 'WRK_tables.sql'),
+            'SOC': os.path.join(SCRIPT_DIR, 'sql', 'SOC_tables.sql')
         }
         for base, path in schema_files.items():
             if os.path.exists(path):
-
                 execute_sql_file(cursor, path, base)
             else:
                 logging.warning(f"File {path} not found.")
-
-
+                print(f"WARNING: File {path} not found.")
 
     except Exception as e:
         logging.critical(f"Critical error during execution: {e}")
+        print(f"CRITICAL ERROR: {e}")
     
     finally:
         if conn:
             cursor.close()
             conn.close()
             logging.info("Snowflake connection closed.")
+            print("Connexion Snowflake fermée.")
 
 if __name__ == "__main__":
     install_sid()
