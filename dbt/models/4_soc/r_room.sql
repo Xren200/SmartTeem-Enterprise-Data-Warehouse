@@ -25,6 +25,6 @@ select
     TYPE_CHAMBRE as ROOM_TYP,
     PRIX_JOUR as ROOM_DAY_RATE,
     DT_CREATION as CRTN_DT,
-    UUID_STRING() as EXEC_ID,
+    '{{ invocation_id }}' as EXEC_ID,
     current_timestamp() as INSERTED_AT
 from source_chambre
