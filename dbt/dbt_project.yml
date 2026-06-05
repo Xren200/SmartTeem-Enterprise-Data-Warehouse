@@ -10,27 +10,27 @@ macro-paths: ["macros"]
 target-path: "target"
 clean-targets: ["target", "dbt_modules"]
 
+on-run-end:
+  - "{{ finalize_audit() }}"
+
 models:
   smart_teem_dbt:
-    +database: SOC
     +schema: PUBLIC
     1_stg:
+      +database: STG
       +materialized: view
     2_wrk:
+      +database: WRK
       +materialized: table
-      +meta:
-        operation_perimeter: full
       +pre-hook:  "{{ log_execution_start() }}"
       +post-hook: "{{ log_execution_end() }}"
     3_tch:
+      +database: TCH
       +materialized: table
-      +meta:
-        operation_perimeter: full
       +pre-hook:  "{{ log_execution_start() }}"
       +post-hook: "{{ log_execution_end() }}"
     4_soc:
-      +materialized: table
-      +meta:
-        operation_perimeter: full
+      +database: SOC
+      +materialized: incremental
       +pre-hook:  "{{ log_execution_start() }}"
       +post-hook: "{{ log_execution_end() }}"
