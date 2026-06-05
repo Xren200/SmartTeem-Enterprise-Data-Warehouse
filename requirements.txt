@@ -1,0 +1,16 @@
+# Python dependencies for SMART_TEEM
+# Install with: python -m pip install -r requirements.txt
+
+# Snowflake connectivity (install_sid.py, ingest_stg.py)
+snowflake-connector-python>=3.0.0
+snowflake-connector-python[pandas]
+
+# Data manipulation (ingest_stg.py)
+pandas>=2.0.0
+
+# Environment variables (.env loading)
+python-dotenv>=1.0.0
+
+# dbt transformations (dbt/)
+dbt-core>=1.5.0
+dbt-snowflake>=1.5.0

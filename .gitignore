@@ -9,13 +9,21 @@ __pycache__/
 *.py[cod]
 
 # --- Logs ---
-#*.log
+# lot2/logs/ and dbt/logs/ are intentionally tracked as run evidence
 
 
 # --- Fichiers système ---
 .DS_Store
 .vscode/
 .idea/
+
+# --- dbt build artifacts ---
+dbt/target/
+dbt/dbt_packages/
+dbt/.user.yml
+
+# --- Claude AI session data ---
+.claude/
 
 # --- Données temporaires ou locales ---
 #data/

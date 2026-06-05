@@ -2,10 +2,10 @@ name: smart_teem_dbt
 version: '1.0'
 config-version: 2
 profile: smart_teem
-source-paths: ["models"]
+model-paths: ["models"]
 analysis-paths: ["analysis"]
 test-paths: ["tests"]
-data-paths: ["data"]
+seed-paths: ["data"]
 macro-paths: ["macros"]
 target-path: "target"
 clean-targets: ["target", "dbt_modules"]
@@ -18,7 +18,19 @@ models:
       +materialized: view
     2_wrk:
       +materialized: table
+      +meta:
+        operation_perimeter: full
+      +pre-hook:  "{{ log_execution_start() }}"
+      +post-hook: "{{ log_execution_end() }}"
     3_tch:
       +materialized: table
+      +meta:
+        operation_perimeter: full
+      +pre-hook:  "{{ log_execution_start() }}"
+      +post-hook: "{{ log_execution_end() }}"
     4_soc:
       +materialized: table
+      +meta:
+        operation_perimeter: full
+      +pre-hook:  "{{ log_execution_start() }}"
+      +post-hook: "{{ log_execution_end() }}"

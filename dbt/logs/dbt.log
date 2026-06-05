@@ -1,0 +1,2029 @@
+[0m11:11:27.955358 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C69CF311C0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C69BC2A750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C69BC2AF60>]}
+
+
+============================== 11:11:27.955358 | e1d4fa99-d71f-4593-bdc9-8415bfd2d64b ==============================
+[0m11:11:27.955358 [info ] [MainThread]: Running with dbt=1.11.11
+[0m11:11:27.955358 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt compile --models 4_soc.r_room', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\LAJNEF\\Documents\\P26\\NF26\\SMART_TEEM\\dbt\\logs'}
+[0m11:11:27.955358 [warn ] [MainThread]: [[33mWARNING[0m]: Deprecated functionality
+Usage of `--models`, `--model`, and `-m` is deprecated in favor of `--select` or
+`-s`.
+[0m11:11:27.955358 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': 'e1d4fa99-d71f-4593-bdc9-8415bfd2d64b', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C69B040BC0>]}
+[0m11:11:29.785130 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m11:11:29.785130 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m11:11:29.788257 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m11:11:29.923412 [warn ] [MainThread]: [[33mWARNING[0m][CustomTopLevelKeyDeprecation]: Deprecated functionality
+Unexpected top-level key data-paths in file
+`C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\dbt_project.yml`
+[0m11:11:29.939274 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': 'e1d4fa99-d71f-4593-bdc9-8415bfd2d64b', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C69CF8E5A0>]}
+[0m11:11:29.942827 [warn ] [MainThread]: [[33mWARNING[0m]: Deprecated functionality
+The `source-paths` config has been renamed to `model-paths`. Please update your
+`dbt_project.yml` configuration to reflect this change.
+[0m11:11:29.942827 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': 'e1d4fa99-d71f-4593-bdc9-8415bfd2d64b', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C69E052FF0>]}
+[0m11:11:29.942827 [warn ] [MainThread]: [[33mWARNING[0m]: Deprecated functionality
+The `data-paths` config has been renamed to `seed-paths`. Please update your
+`dbt_project.yml` configuration to reflect this change.
+[0m11:11:29.947022 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': 'e1d4fa99-d71f-4593-bdc9-8415bfd2d64b', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C69DAF1B80>]}
+[0m11:11:30.256844 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'e1d4fa99-d71f-4593-bdc9-8415bfd2d64b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C69CF30DD0>]}
+[0m11:11:30.343205 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'e1d4fa99-d71f-4593-bdc9-8415bfd2d64b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C6989E8CE0>]}
+[0m11:11:30.343205 [info ] [MainThread]: Registered adapter: snowflake=1.11.5
+[0m11:11:30.685175 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m11:11:30.685175 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m11:11:30.685175 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'e1d4fa99-d71f-4593-bdc9-8415bfd2d64b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C69E3937A0>]}
+[0m11:11:32.291988 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.smart_teem_dbt.1_stg
+- models.smart_teem_dbt.3_tch
+- models.smart_teem_dbt.2_wrk
+[0m11:11:32.295066 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'e1d4fa99-d71f-4593-bdc9-8415bfd2d64b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C69E977A40>]}
+[0m11:11:32.383355 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m11:11:32.422334 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m11:11:32.437168 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'e1d4fa99-d71f-4593-bdc9-8415bfd2d64b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C69E94C6E0>]}
+[0m11:11:32.439180 [info ] [MainThread]: Found 1 model, 7 sources, 539 macros
+[0m11:11:32.439180 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'e1d4fa99-d71f-4593-bdc9-8415bfd2d64b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C69B6DB0B0>]}
+[0m11:11:32.441191 [info ] [MainThread]: 
+[0m11:11:32.443203 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m11:11:32.443203 [info ] [MainThread]: 
+[0m11:11:32.445214 [debug] [MainThread]: Acquiring new snowflake connection 'master'
+[0m11:11:32.458549 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC_PUBLIC_PUBLIC'
+[0m11:11:32.668405 [debug] [ThreadPool]: Using snowflake connection "list_SOC_PUBLIC_PUBLIC"
+[0m11:11:32.668405 [debug] [ThreadPool]: On list_SOC_PUBLIC_PUBLIC: show objects in SOC.PUBLIC_PUBLIC
+    limit 10000
+    
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC_PUBLIC_PUBLIC"} */;
+[0m11:11:32.668405 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m11:11:34.857546 [debug] [ThreadPool]: Snowflake adapter: Snowflake query id: 01c4d7c7-0001-d014-0002-89ea000520de
+[0m11:11:34.857546 [debug] [ThreadPool]: Snowflake adapter: Snowflake error: 002043 (02000): SQL compilation error:
+Object does not exist, or operation cannot be performed.
+[0m11:11:34.857546 [debug] [ThreadPool]: Snowflake adapter: Error running SQL: macro list_relations_without_caching
+[0m11:11:34.865186 [debug] [ThreadPool]: Snowflake adapter: Rolling back transaction.
+[0m11:11:34.865186 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'e1d4fa99-d71f-4593-bdc9-8415bfd2d64b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C69E3FF590>]}
+[0m11:11:34.880960 [debug] [Thread-2 (]: Began running node model.smart_teem_dbt.r_room
+[0m11:11:34.880960 [debug] [Thread-2 (]: Acquiring new snowflake connection 'model.smart_teem_dbt.r_room'
+[0m11:11:34.880960 [debug] [Thread-2 (]: Began compiling node model.smart_teem_dbt.r_room
+[0m11:11:34.896762 [debug] [Thread-2 (]: Writing injected SQL for node "model.smart_teem_dbt.r_room"
+[0m11:11:34.896762 [debug] [Thread-2 (]: Began executing node model.smart_teem_dbt.r_room
+[0m11:11:34.896762 [debug] [Thread-2 (]: Finished running node model.smart_teem_dbt.r_room
+[0m11:11:34.896762 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m11:11:34.896762 [debug] [MainThread]: Connection 'list_SOC_PUBLIC_PUBLIC' was left open.
+[0m11:11:34.896762 [debug] [MainThread]: On list_SOC_PUBLIC_PUBLIC: Close
+[0m11:11:35.130053 [debug] [MainThread]: Connection 'model.smart_teem_dbt.r_room' was properly closed.
+[0m11:11:35.132065 [debug] [MainThread]: Command end result
+[0m11:11:35.169568 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m11:11:35.171582 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m11:11:35.179620 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\run_results.json
+[0m11:11:35.181631 [info ] [MainThread]: Compiled node 'r_room' is:
+-- Transform STG.PUBLIC.CHAMBRE into SOC.PUBLIC.R_ROOM.
+
+
+
+with source_chambre as (
+    select
+        NO_CHAMBRE,
+        NOM_CHAMBRE,
+        NO_ETAGE,
+        NOM_BATIMENT,
+        TYPE_CHAMBRE,
+        PRIX_JOUR,
+        DT_CREATION
+    from STG.PUBLIC.chambre
+)
+
+select
+    NO_CHAMBRE as ROOM_NUM,
+    NOM_CHAMBRE as ROOM_NAME,
+    NO_ETAGE as FLOR_NUM,
+    NOM_BATIMENT as BULD_NAME,
+    TYPE_CHAMBRE as ROOM_TYP,
+    PRIX_JOUR as ROOM_DAY_RATE,
+    DT_CREATION as CRTN_DT,
+    UUID_STRING() as EXEC_ID,
+    current_timestamp() as INSERTED_AT
+from source_chambre
+[0m11:11:35.181631 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- ModelParamUsageDeprecation: 1 occurrence
+- CustomTopLevelKeyDeprecation: 2 occurrences
+- ConfigSourcePathDeprecation: 1 occurrence
+- ConfigDataPathDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m11:11:35.184825 [debug] [MainThread]: Command `dbt compile` succeeded at 11:11:35.184825 after 7.61 seconds
+[0m11:11:35.185378 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C69B4D9AC0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C69B5777A0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C69B574230>]}
+[0m11:11:35.185886 [debug] [MainThread]: Flushing usage events
+[0m11:11:36.459361 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m11:16:05.742177 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C1C5642600>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C1C615A510>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C1C6159340>]}
+
+
+============================== 11:16:05.748149 | 8326284a-5d00-4163-98ac-974e9803abcb ==============================
+[0m11:16:05.748149 [info ] [MainThread]: Running with dbt=1.11.11
+[0m11:16:05.750159 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt run --select 4_soc.r_room', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\LAJNEF\\Documents\\P26\\NF26\\SMART_TEEM\\dbt\\logs'}
+[0m11:16:06.105936 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m11:16:06.105936 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m11:16:06.105936 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m11:16:06.266645 [warn ] [MainThread]: [[33mWARNING[0m][CustomTopLevelKeyDeprecation]: Deprecated functionality
+Unexpected top-level key data-paths in file
+`C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\dbt_project.yml`
+[0m11:16:06.270675 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '8326284a-5d00-4163-98ac-974e9803abcb', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C1C8BC8500>]}
+[0m11:16:06.271153 [warn ] [MainThread]: [[33mWARNING[0m]: Deprecated functionality
+The `source-paths` config has been renamed to `model-paths`. Please update your
+`dbt_project.yml` configuration to reflect this change.
+[0m11:16:06.271153 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '8326284a-5d00-4163-98ac-974e9803abcb', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C1C8CEE7B0>]}
+[0m11:16:06.271153 [warn ] [MainThread]: [[33mWARNING[0m]: Deprecated functionality
+The `data-paths` config has been renamed to `seed-paths`. Please update your
+`dbt_project.yml` configuration to reflect this change.
+[0m11:16:06.278989 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '8326284a-5d00-4163-98ac-974e9803abcb', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C1C8C67980>]}
+[0m11:16:06.441530 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '8326284a-5d00-4163-98ac-974e9803abcb', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C1C870D430>]}
+[0m11:16:06.520528 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '8326284a-5d00-4163-98ac-974e9803abcb', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C1C8C0F680>]}
+[0m11:16:06.522537 [info ] [MainThread]: Registered adapter: snowflake=1.11.5
+[0m11:16:06.871360 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m11:16:07.017247 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m11:16:07.017247 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m11:16:07.017247 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m11:16:07.023275 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.smart_teem_dbt.2_wrk
+- models.smart_teem_dbt.1_stg
+- models.smart_teem_dbt.3_tch
+[0m11:16:07.063072 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '8326284a-5d00-4163-98ac-974e9803abcb', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C1C8B8F770>]}
+[0m11:16:07.153184 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m11:16:07.155194 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m11:16:07.167000 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '8326284a-5d00-4163-98ac-974e9803abcb', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C1C8FE94C0>]}
+[0m11:16:07.169037 [info ] [MainThread]: Found 1 model, 7 sources, 539 macros
+[0m11:16:07.169037 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '8326284a-5d00-4163-98ac-974e9803abcb', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C1C8C66C00>]}
+[0m11:16:07.169037 [info ] [MainThread]: 
+[0m11:16:07.169037 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m11:16:07.169037 [info ] [MainThread]: 
+[0m11:16:07.169037 [debug] [MainThread]: Acquiring new snowflake connection 'master'
+[0m11:16:07.169037 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC'
+[0m11:16:07.267256 [debug] [ThreadPool]: Using snowflake connection "list_SOC"
+[0m11:16:07.267256 [debug] [ThreadPool]: On list_SOC: show terse schemas in database SOC
+    limit 10000
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC"} */
+[0m11:16:07.267256 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m11:16:08.767093 [debug] [ThreadPool]: SQL status: SUCCESS 2 in 1.501 seconds
+[0m11:16:08.767093 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_SOC, now create_SOC_PUBLIC_PUBLIC)
+[0m11:16:08.767093 [debug] [ThreadPool]: Creating schema "database: "SOC"
+schema: "PUBLIC_PUBLIC"
+"
+[0m11:16:08.776531 [debug] [ThreadPool]: Using snowflake connection "create_SOC_PUBLIC_PUBLIC"
+[0m11:16:08.776531 [debug] [ThreadPool]: On create_SOC_PUBLIC_PUBLIC: create schema if not exists SOC.PUBLIC_PUBLIC
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "create_SOC_PUBLIC_PUBLIC"} */
+[0m11:16:09.156619 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.376 seconds
+[0m11:16:09.160640 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC_PUBLIC_PUBLIC'
+[0m11:16:09.164523 [debug] [ThreadPool]: Using snowflake connection "list_SOC_PUBLIC_PUBLIC"
+[0m11:16:09.164523 [debug] [ThreadPool]: On list_SOC_PUBLIC_PUBLIC: show objects in SOC.PUBLIC_PUBLIC
+    limit 10000
+    
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC_PUBLIC_PUBLIC"} */;
+[0m11:16:09.180543 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m11:16:10.177147 [debug] [ThreadPool]: SQL status: SUCCESS 0 in 0.997 seconds
+[0m11:16:10.180190 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '8326284a-5d00-4163-98ac-974e9803abcb', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C1CA6C0350>]}
+[0m11:16:10.183780 [debug] [Thread-2 (]: Began running node model.smart_teem_dbt.r_room
+[0m11:16:10.183780 [info ] [Thread-2 (]: 1 of 1 START sql table model PUBLIC_PUBLIC.r_room .............................. [RUN]
+[0m11:16:10.187397 [debug] [Thread-2 (]: Acquiring new snowflake connection 'model.smart_teem_dbt.r_room'
+[0m11:16:10.188191 [debug] [Thread-2 (]: Began compiling node model.smart_teem_dbt.r_room
+[0m11:16:10.198372 [debug] [Thread-2 (]: Writing injected SQL for node "model.smart_teem_dbt.r_room"
+[0m11:16:10.200974 [debug] [Thread-2 (]: Began executing node model.smart_teem_dbt.r_room
+[0m11:16:10.227545 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m11:16:10.227545 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: INSERT INTO TCH.PUBLIC.EXECUTION_LOG
+      (EXEC_ID, MODEL_NAME, STARTED_AT, STATUS, MATERIALIZATION_TYPE, ROW_COUNT_BEFORE)
+  VALUES (
+      '8326284a-5d00-4163-98ac-974e9803abcb',
+      'r_room',
+      current_timestamp(),
+      'STARTED',
+      'table',
+      0
+  )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m11:16:10.227545 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m11:16:10.691925 [debug] [Thread-2 (]: Snowflake adapter: Snowflake query id: 01c4d7cc-0001-d014-0002-89ea000520e6
+[0m11:16:10.691925 [debug] [Thread-2 (]: Snowflake adapter: Snowflake error: 000904 (42000): SQL compilation error: error line 2 at position 48
+invalid identifier 'MATERIALIZATION_TYPE'
+[0m11:16:10.734965 [debug] [Thread-2 (]: Database Error in model r_room (models\4_soc\r_room.sql)
+  000904 (42000): SQL compilation error: error line 2 at position 48
+  invalid identifier 'MATERIALIZATION_TYPE'
+[0m11:16:10.738994 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '8326284a-5d00-4163-98ac-974e9803abcb', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C1CA6E0050>]}
+[0m11:16:10.741008 [error] [Thread-2 (]: 1 of 1 ERROR creating sql table model PUBLIC_PUBLIC.r_room ..................... [[31mERROR[0m in 0.55s]
+[0m11:16:10.743020 [debug] [Thread-2 (]: Finished running node model.smart_teem_dbt.r_room
+[0m11:16:10.743020 [debug] [Thread-5 (]: Marking all children of 'model.smart_teem_dbt.r_room' to be skipped because of status 'error'.  Reason: Database Error in model r_room (models\4_soc\r_room.sql)
+  000904 (42000): SQL compilation error: error line 2 at position 48
+  invalid identifier 'MATERIALIZATION_TYPE'.
+[0m11:16:10.747041 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m11:16:10.747041 [debug] [MainThread]: Connection 'create_SOC_PUBLIC_PUBLIC' was left open.
+[0m11:16:10.747041 [debug] [MainThread]: On create_SOC_PUBLIC_PUBLIC: Close
+[0m11:16:10.893828 [debug] [MainThread]: Connection 'list_SOC_PUBLIC_PUBLIC' was left open.
+[0m11:16:10.895840 [debug] [MainThread]: On list_SOC_PUBLIC_PUBLIC: Close
+[0m11:16:11.091334 [debug] [MainThread]: Connection 'model.smart_teem_dbt.r_room' was left open.
+[0m11:16:11.091334 [debug] [MainThread]: On model.smart_teem_dbt.r_room: Close
+[0m11:16:11.303567 [info ] [MainThread]: 
+[0m11:16:11.303567 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 4.13 seconds (4.13s).
+[0m11:16:11.303567 [debug] [MainThread]: Command end result
+[0m11:16:11.345034 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m11:16:11.347037 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m11:16:11.355652 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\run_results.json
+[0m11:16:11.355652 [info ] [MainThread]: 
+[0m11:16:11.355652 [info ] [MainThread]: [31mCompleted with 1 error, 0 partial successes, and 0 warnings:[0m
+[0m11:16:11.355652 [info ] [MainThread]: 
+[0m11:16:11.355652 [error] [MainThread]: [31mFailure in model r_room (models\4_soc\r_room.sql)[0m
+[0m11:16:11.361688 [error] [MainThread]:   Database Error in model r_room (models\4_soc\r_room.sql)
+  000904 (42000): SQL compilation error: error line 2 at position 48
+  invalid identifier 'MATERIALIZATION_TYPE'
+[0m11:16:11.361688 [info ] [MainThread]: 
+[0m11:16:11.361688 [info ] [MainThread]:   compiled code at target\compiled\smart_teem_dbt\models\4_soc\r_room.sql
+[0m11:16:11.361688 [info ] [MainThread]: 
+[0m11:16:11.361688 [info ] [MainThread]: Done. PASS=0 WARN=0 ERROR=1 SKIP=0 NO-OP=0 TOTAL=1
+[0m11:16:11.361688 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- CustomTopLevelKeyDeprecation: 2 occurrences
+- ConfigSourcePathDeprecation: 1 occurrence
+- ConfigDataPathDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m11:16:11.366052 [debug] [MainThread]: Command `dbt run` failed at 11:16:11.366052 after 5.96 seconds
+[0m11:16:11.366052 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C1C5F84740>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C1C949B380>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001C1C5A700E0>]}
+[0m11:16:11.366052 [debug] [MainThread]: Flushing usage events
+[0m11:16:12.530688 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m11:19:51.682810 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015F0950D1F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015F0950D160>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015F0950D220>]}
+
+
+============================== 11:19:51.688524 | 0d51c01e-7719-4538-9991-24873d2b5496 ==============================
+[0m11:19:51.688524 [info ] [MainThread]: Running with dbt=1.11.11
+[0m11:19:51.688524 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'indirect_selection': 'eager', 'invocation_command': 'dbt run --select 4_soc.r_room', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\LAJNEF\\Documents\\P26\\NF26\\SMART_TEEM\\dbt\\logs'}
+[0m11:19:52.042027 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m11:19:52.042027 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m11:19:52.042027 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m11:19:52.183173 [warn ] [MainThread]: [[33mWARNING[0m][CustomTopLevelKeyDeprecation]: Deprecated functionality
+Unexpected top-level key data-paths in file
+`C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\dbt_project.yml`
+[0m11:19:52.185182 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '0d51c01e-7719-4538-9991-24873d2b5496', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015F0AD7B8C0>]}
+[0m11:19:52.185182 [warn ] [MainThread]: [[33mWARNING[0m]: Deprecated functionality
+The `source-paths` config has been renamed to `model-paths`. Please update your
+`dbt_project.yml` configuration to reflect this change.
+[0m11:19:52.185182 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '0d51c01e-7719-4538-9991-24873d2b5496', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015F0C0BE270>]}
+[0m11:19:52.185182 [warn ] [MainThread]: [[33mWARNING[0m]: Deprecated functionality
+The `data-paths` config has been renamed to `seed-paths`. Please update your
+`dbt_project.yml` configuration to reflect this change.
+[0m11:19:52.192795 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '0d51c01e-7719-4538-9991-24873d2b5496', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015F0C0BEB40>]}
+[0m11:19:52.343254 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '0d51c01e-7719-4538-9991-24873d2b5496', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015F0C0E0B30>]}
+[0m11:19:52.422775 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '0d51c01e-7719-4538-9991-24873d2b5496', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015F0BCDDD30>]}
+[0m11:19:52.422775 [info ] [MainThread]: Registered adapter: snowflake=1.11.5
+[0m11:19:52.757127 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m11:19:52.915714 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 1 files added, 0 files changed.
+[0m11:19:52.915714 [debug] [MainThread]: Partial parsing: added file: smart_teem_dbt://macros\generate_schema_name.sql
+[0m11:19:52.915714 [info ] [MainThread]: Unable to do partial parsing because change detected to override macro. Starting full parse.
+[0m11:19:54.417976 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.smart_teem_dbt.1_stg
+- models.smart_teem_dbt.3_tch
+- models.smart_teem_dbt.2_wrk
+[0m11:19:54.417976 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '0d51c01e-7719-4538-9991-24873d2b5496', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015F0C701490>]}
+[0m11:19:54.513715 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m11:19:54.513715 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m11:19:54.513715 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '0d51c01e-7719-4538-9991-24873d2b5496', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015F0C1CD1C0>]}
+[0m11:19:54.529813 [info ] [MainThread]: Found 1 model, 7 sources, 540 macros
+[0m11:19:54.529813 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '0d51c01e-7719-4538-9991-24873d2b5496', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015F08E89880>]}
+[0m11:19:54.529813 [info ] [MainThread]: 
+[0m11:19:54.529813 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m11:19:54.529813 [info ] [MainThread]: 
+[0m11:19:54.529813 [debug] [MainThread]: Acquiring new snowflake connection 'master'
+[0m11:19:54.536494 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC'
+[0m11:19:54.622632 [debug] [ThreadPool]: Using snowflake connection "list_SOC"
+[0m11:19:54.622632 [debug] [ThreadPool]: On list_SOC: show terse schemas in database SOC
+    limit 10000
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC"} */
+[0m11:19:54.622632 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m11:19:56.076410 [debug] [ThreadPool]: SQL status: SUCCESS 3 in 1.453 seconds
+[0m11:19:56.083335 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC_PUBLIC'
+[0m11:19:56.088366 [debug] [ThreadPool]: Using snowflake connection "list_SOC_PUBLIC"
+[0m11:19:56.088366 [debug] [ThreadPool]: On list_SOC_PUBLIC: show objects in SOC.PUBLIC
+    limit 10000
+    
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC_PUBLIC"} */;
+[0m11:19:56.088366 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m11:19:56.688417 [debug] [ThreadPool]: SQL status: SUCCESS 10 in 0.589 seconds
+[0m11:19:56.694453 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '0d51c01e-7719-4538-9991-24873d2b5496', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015F0C1B20C0>]}
+[0m11:19:56.695627 [debug] [Thread-2 (]: Began running node model.smart_teem_dbt.r_room
+[0m11:19:56.695627 [info ] [Thread-2 (]: 1 of 1 START sql table model PUBLIC.r_room ..................................... [RUN]
+[0m11:19:56.695627 [debug] [Thread-2 (]: Acquiring new snowflake connection 'model.smart_teem_dbt.r_room'
+[0m11:19:56.695627 [debug] [Thread-2 (]: Began compiling node model.smart_teem_dbt.r_room
+[0m11:19:56.711200 [debug] [Thread-2 (]: Writing injected SQL for node "model.smart_teem_dbt.r_room"
+[0m11:19:56.713031 [debug] [Thread-2 (]: Began executing node model.smart_teem_dbt.r_room
+[0m11:19:56.735218 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m11:19:56.735218 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m11:19:56.737223 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m11:19:58.830866 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 2.103 seconds
+[0m11:19:58.842098 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m11:19:58.842098 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: INSERT INTO TCH.PUBLIC.EXECUTION_LOG
+      (EXEC_ID, MODEL_NAME, STARTED_AT, STATUS, MATERIALIZATION_TYPE, ROW_COUNT_BEFORE)
+  VALUES (
+      '0d51c01e-7719-4538-9991-24873d2b5496',
+      'r_room',
+      current_timestamp(),
+      'STARTED',
+      'table',
+      0
+  )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m11:19:59.045735 [debug] [Thread-2 (]: Snowflake adapter: Snowflake query id: 01c4d7cf-0001-cfff-0002-89ea0005110a
+[0m11:19:59.045735 [debug] [Thread-2 (]: Snowflake adapter: Snowflake error: 000904 (42000): SQL compilation error: error line 2 at position 48
+invalid identifier 'MATERIALIZATION_TYPE'
+[0m11:19:59.051777 [debug] [Thread-2 (]: Database Error in model r_room (models\4_soc\r_room.sql)
+  000904 (42000): SQL compilation error: error line 2 at position 48
+  invalid identifier 'MATERIALIZATION_TYPE'
+[0m11:19:59.053290 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '0d51c01e-7719-4538-9991-24873d2b5496', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015F0DC3B560>]}
+[0m11:19:59.055306 [error] [Thread-2 (]: 1 of 1 ERROR creating sql table model PUBLIC.r_room ............................ [[31mERROR[0m in 2.36s]
+[0m11:19:59.057319 [debug] [Thread-2 (]: Finished running node model.smart_teem_dbt.r_room
+[0m11:19:59.058331 [debug] [Thread-5 (]: Marking all children of 'model.smart_teem_dbt.r_room' to be skipped because of status 'error'.  Reason: Database Error in model r_room (models\4_soc\r_room.sql)
+  000904 (42000): SQL compilation error: error line 2 at position 48
+  invalid identifier 'MATERIALIZATION_TYPE'.
+[0m11:19:59.060343 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m11:19:59.060343 [debug] [MainThread]: Connection 'list_SOC' was left open.
+[0m11:19:59.062353 [debug] [MainThread]: On list_SOC: Close
+[0m11:19:59.147307 [debug] [MainThread]: Connection 'list_SOC_PUBLIC' was left open.
+[0m11:19:59.147307 [debug] [MainThread]: On list_SOC_PUBLIC: Close
+[0m11:19:59.248788 [debug] [MainThread]: Connection 'model.smart_teem_dbt.r_room' was left open.
+[0m11:19:59.248788 [debug] [MainThread]: On model.smart_teem_dbt.r_room: Close
+[0m11:19:59.303204 [info ] [MainThread]: 
+[0m11:19:59.303204 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 4.77 seconds (4.77s).
+[0m11:19:59.303204 [debug] [MainThread]: Command end result
+[0m11:19:59.381516 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m11:19:59.381516 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m11:19:59.389185 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\run_results.json
+[0m11:19:59.389185 [info ] [MainThread]: 
+[0m11:19:59.389185 [info ] [MainThread]: [31mCompleted with 1 error, 0 partial successes, and 0 warnings:[0m
+[0m11:19:59.389185 [info ] [MainThread]: 
+[0m11:19:59.389185 [error] [MainThread]: [31mFailure in model r_room (models\4_soc\r_room.sql)[0m
+[0m11:19:59.389185 [error] [MainThread]:   Database Error in model r_room (models\4_soc\r_room.sql)
+  000904 (42000): SQL compilation error: error line 2 at position 48
+  invalid identifier 'MATERIALIZATION_TYPE'
+[0m11:19:59.389185 [info ] [MainThread]: 
+[0m11:19:59.389185 [info ] [MainThread]:   compiled code at target\compiled\smart_teem_dbt\models\4_soc\r_room.sql
+[0m11:19:59.389185 [info ] [MainThread]: 
+[0m11:19:59.389185 [info ] [MainThread]: Done. PASS=0 WARN=0 ERROR=1 SKIP=0 NO-OP=0 TOTAL=1
+[0m11:19:59.402908 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- CustomTopLevelKeyDeprecation: 2 occurrences
+- ConfigSourcePathDeprecation: 1 occurrence
+- ConfigDataPathDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m11:19:59.402908 [debug] [MainThread]: Command `dbt run` failed at 11:19:59.402908 after 7.98 seconds
+[0m11:19:59.402908 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015F08EA6480>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015F08E293D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000015F0950D100>]}
+[0m11:19:59.402908 [debug] [MainThread]: Flushing usage events
+[0m11:20:00.472096 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m11:22:19.653852 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FA3A454980>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FA3A454E00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FA3A454E30>]}
+
+
+============================== 11:22:19.653852 | b2a6e9d4-4e5b-4cac-8b8f-3fa19a0905ed ==============================
+[0m11:22:19.653852 [info ] [MainThread]: Running with dbt=1.11.11
+[0m11:22:19.660388 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'use_colors': 'True', 'invocation_command': 'dbt run-operation migrate_execution_log', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\LAJNEF\\Documents\\P26\\NF26\\SMART_TEEM\\dbt\\logs'}
+[0m11:22:20.019765 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m11:22:20.021774 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m11:22:20.021774 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m11:22:20.165806 [warn ] [MainThread]: [[33mWARNING[0m][CustomTopLevelKeyDeprecation]: Deprecated functionality
+Unexpected top-level key data-paths in file
+`C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\dbt_project.yml`
+[0m11:22:20.167263 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': 'b2a6e9d4-4e5b-4cac-8b8f-3fa19a0905ed', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FA3C910470>]}
+[0m11:22:20.171786 [warn ] [MainThread]: [[33mWARNING[0m]: Deprecated functionality
+The `source-paths` config has been renamed to `model-paths`. Please update your
+`dbt_project.yml` configuration to reflect this change.
+[0m11:22:20.175804 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': 'b2a6e9d4-4e5b-4cac-8b8f-3fa19a0905ed', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FA3C7DE270>]}
+[0m11:22:20.178183 [warn ] [MainThread]: [[33mWARNING[0m]: Deprecated functionality
+The `data-paths` config has been renamed to `seed-paths`. Please update your
+`dbt_project.yml` configuration to reflect this change.
+[0m11:22:20.178183 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': 'b2a6e9d4-4e5b-4cac-8b8f-3fa19a0905ed', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FA3CA754C0>]}
+[0m11:22:20.336597 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'b2a6e9d4-4e5b-4cac-8b8f-3fa19a0905ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FA3C9B4950>]}
+[0m11:22:20.415409 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'b2a6e9d4-4e5b-4cac-8b8f-3fa19a0905ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FA3C7DFE60>]}
+[0m11:22:20.415409 [info ] [MainThread]: Registered adapter: snowflake=1.11.5
+[0m11:22:20.761977 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m11:22:20.908831 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 1 files added, 0 files changed.
+[0m11:22:20.908831 [debug] [MainThread]: Partial parsing: added file: smart_teem_dbt://macros\migrate_execution_log.sql
+[0m11:22:20.992086 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.smart_teem_dbt.3_tch
+- models.smart_teem_dbt.2_wrk
+- models.smart_teem_dbt.1_stg
+[0m11:22:21.007894 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'b2a6e9d4-4e5b-4cac-8b8f-3fa19a0905ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FA3CA75370>]}
+[0m11:22:21.083021 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m11:22:21.100767 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m11:22:21.118508 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'b2a6e9d4-4e5b-4cac-8b8f-3fa19a0905ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FA3CD86A50>]}
+[0m11:22:21.118508 [info ] [MainThread]: Found 1 model, 7 sources, 541 macros
+[0m11:22:21.118508 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'b2a6e9d4-4e5b-4cac-8b8f-3fa19a0905ed', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FA39F3ADB0>]}
+[0m11:22:21.118508 [debug] [MainThread]: Acquiring new snowflake connection 'macro_migrate_execution_log'
+[0m11:22:21.205059 [debug] [MainThread]: Using snowflake connection "macro_migrate_execution_log"
+[0m11:22:21.205059 [debug] [MainThread]: On macro_migrate_execution_log: ALTER TABLE TCH.PUBLIC.EXECUTION_LOG ADD COLUMN IF NOT EXISTS MATERIALIZATION_TYPE VARCHAR(20)
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "macro_migrate_execution_log"} */
+[0m11:22:21.205059 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m11:22:22.403357 [debug] [MainThread]: SQL status: SUCCESS 1 in 1.193 seconds
+[0m11:22:22.405870 [info ] [MainThread]: [OK] ALTER TABLE TCH.PUBLIC.EXECUTION_LOG ADD COLUMN IF NOT EXISTS MATERIALIZATION_TYPE VARCHAR(20)
+[0m11:22:22.405870 [debug] [MainThread]: Using snowflake connection "macro_migrate_execution_log"
+[0m11:22:22.407884 [debug] [MainThread]: On macro_migrate_execution_log: ALTER TABLE TCH.PUBLIC.EXECUTION_LOG ADD COLUMN IF NOT EXISTS ROW_COUNT_BEFORE     INTEGER
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "macro_migrate_execution_log"} */
+[0m11:22:22.609589 [debug] [MainThread]: SQL status: SUCCESS 1 in 0.202 seconds
+[0m11:22:22.611602 [info ] [MainThread]: [OK] ALTER TABLE TCH.PUBLIC.EXECUTION_LOG ADD COLUMN IF NOT EXISTS ROW_COUNT_BEFORE     INTEGER
+[0m11:22:22.615623 [debug] [MainThread]: Using snowflake connection "macro_migrate_execution_log"
+[0m11:22:22.617636 [debug] [MainThread]: On macro_migrate_execution_log: ALTER TABLE TCH.PUBLIC.EXECUTION_LOG ADD COLUMN IF NOT EXISTS ROW_COUNT_AFTER      INTEGER
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "macro_migrate_execution_log"} */
+[0m11:22:22.925468 [debug] [MainThread]: SQL status: SUCCESS 1 in 0.308 seconds
+[0m11:22:22.929496 [info ] [MainThread]: [OK] ALTER TABLE TCH.PUBLIC.EXECUTION_LOG ADD COLUMN IF NOT EXISTS ROW_COUNT_AFTER      INTEGER
+[0m11:22:22.931253 [debug] [MainThread]: Using snowflake connection "macro_migrate_execution_log"
+[0m11:22:22.931253 [debug] [MainThread]: On macro_migrate_execution_log: ALTER TABLE TCH.PUBLIC.EXECUTION_LOG ADD COLUMN IF NOT EXISTS ROWS_ADDED           INTEGER
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "macro_migrate_execution_log"} */
+[0m11:22:23.121700 [debug] [MainThread]: SQL status: SUCCESS 1 in 0.189 seconds
+[0m11:22:23.123711 [info ] [MainThread]: [OK] ALTER TABLE TCH.PUBLIC.EXECUTION_LOG ADD COLUMN IF NOT EXISTS ROWS_ADDED           INTEGER
+[0m11:22:23.126222 [debug] [MainThread]: Using snowflake connection "macro_migrate_execution_log"
+[0m11:22:23.126222 [debug] [MainThread]: On macro_migrate_execution_log: ALTER TABLE TCH.PUBLIC.EXECUTION_LOG ADD COLUMN IF NOT EXISTS DUPLICATE_COUNT      INTEGER
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "macro_migrate_execution_log"} */
+[0m11:22:23.325851 [debug] [MainThread]: SQL status: SUCCESS 1 in 0.199 seconds
+[0m11:22:23.326863 [info ] [MainThread]: [OK] ALTER TABLE TCH.PUBLIC.EXECUTION_LOG ADD COLUMN IF NOT EXISTS DUPLICATE_COUNT      INTEGER
+[0m11:22:23.340441 [debug] [MainThread]: Wrote artifact RunResultsArtifact to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\run_results.json
+[0m11:22:23.340441 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- CustomTopLevelKeyDeprecation: 2 occurrences
+- ConfigSourcePathDeprecation: 1 occurrence
+- ConfigDataPathDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m11:22:23.344701 [debug] [MainThread]: Command `dbt run-operation` succeeded at 11:22:23.344701 after 4.04 seconds
+[0m11:22:23.344701 [debug] [MainThread]: Connection 'macro_migrate_execution_log' was left open.
+[0m11:22:23.344701 [debug] [MainThread]: On macro_migrate_execution_log: Close
+[0m11:22:23.428117 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FA39E553A0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FA3C910380>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FA3CAD5850>]}
+[0m11:22:23.428117 [debug] [MainThread]: Flushing usage events
+[0m11:22:24.441098 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m11:22:46.968827 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001406FB2B500>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000140732E9250>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000140732E8500>]}
+
+
+============================== 11:22:46.968827 | 19b882f9-5a22-4532-b0e4-f43129fc83b4 ==============================
+[0m11:22:46.968827 [info ] [MainThread]: Running with dbt=1.11.11
+[0m11:22:46.968827 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'invocation_command': 'dbt run --select 4_soc.r_room', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\LAJNEF\\Documents\\P26\\NF26\\SMART_TEEM\\dbt\\logs'}
+[0m11:22:47.319451 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m11:22:47.319451 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m11:22:47.319451 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m11:22:47.463342 [warn ] [MainThread]: [[33mWARNING[0m][CustomTopLevelKeyDeprecation]: Deprecated functionality
+Unexpected top-level key data-paths in file
+`C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\dbt_project.yml`
+[0m11:22:47.463342 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '19b882f9-5a22-4532-b0e4-f43129fc83b4', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014075BDE5A0>]}
+[0m11:22:47.463342 [warn ] [MainThread]: [[33mWARNING[0m]: Deprecated functionality
+The `source-paths` config has been renamed to `model-paths`. Please update your
+`dbt_project.yml` configuration to reflect this change.
+[0m11:22:47.463342 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '19b882f9-5a22-4532-b0e4-f43129fc83b4', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014075D8F7D0>]}
+[0m11:22:47.463342 [warn ] [MainThread]: [[33mWARNING[0m]: Deprecated functionality
+The `data-paths` config has been renamed to `seed-paths`. Please update your
+`dbt_project.yml` configuration to reflect this change.
+[0m11:22:47.463342 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '19b882f9-5a22-4532-b0e4-f43129fc83b4', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014075E72690>]}
+[0m11:22:47.621336 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '19b882f9-5a22-4532-b0e4-f43129fc83b4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014075A25190>]}
+[0m11:22:47.710310 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '19b882f9-5a22-4532-b0e4-f43129fc83b4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014075377770>]}
+[0m11:22:47.712313 [info ] [MainThread]: Registered adapter: snowflake=1.11.5
+[0m11:22:48.060620 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m11:22:48.205628 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m11:22:48.205628 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m11:22:48.205628 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m11:22:48.205628 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.smart_teem_dbt.2_wrk
+- models.smart_teem_dbt.3_tch
+- models.smart_teem_dbt.1_stg
+[0m11:22:48.252272 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '19b882f9-5a22-4532-b0e4-f43129fc83b4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014075F1F290>]}
+[0m11:22:48.342089 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m11:22:48.346111 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m11:22:48.350257 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '19b882f9-5a22-4532-b0e4-f43129fc83b4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014076169B80>]}
+[0m11:22:48.350257 [info ] [MainThread]: Found 1 model, 7 sources, 541 macros
+[0m11:22:48.350257 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '19b882f9-5a22-4532-b0e4-f43129fc83b4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000140763F6C00>]}
+[0m11:22:48.361305 [info ] [MainThread]: 
+[0m11:22:48.361305 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m11:22:48.361305 [info ] [MainThread]: 
+[0m11:22:48.361305 [debug] [MainThread]: Acquiring new snowflake connection 'master'
+[0m11:22:48.365240 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC'
+[0m11:22:48.444508 [debug] [ThreadPool]: Using snowflake connection "list_SOC"
+[0m11:22:48.444508 [debug] [ThreadPool]: On list_SOC: show terse schemas in database SOC
+    limit 10000
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC"} */
+[0m11:22:48.444508 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m11:22:49.541149 [debug] [ThreadPool]: SQL status: SUCCESS 3 in 1.088 seconds
+[0m11:22:49.548838 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC_PUBLIC'
+[0m11:22:49.564161 [debug] [ThreadPool]: Using snowflake connection "list_SOC_PUBLIC"
+[0m11:22:49.566171 [debug] [ThreadPool]: On list_SOC_PUBLIC: show objects in SOC.PUBLIC
+    limit 10000
+    
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC_PUBLIC"} */;
+[0m11:22:49.566171 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m11:22:49.947658 [debug] [ThreadPool]: SQL status: SUCCESS 10 in 0.386 seconds
+[0m11:22:49.947658 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '19b882f9-5a22-4532-b0e4-f43129fc83b4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014076616510>]}
+[0m11:22:49.963684 [debug] [Thread-2 (]: Began running node model.smart_teem_dbt.r_room
+[0m11:22:49.965765 [info ] [Thread-2 (]: 1 of 1 START sql table model PUBLIC.r_room ..................................... [RUN]
+[0m11:22:49.965765 [debug] [Thread-2 (]: Acquiring new snowflake connection 'model.smart_teem_dbt.r_room'
+[0m11:22:49.965765 [debug] [Thread-2 (]: Began compiling node model.smart_teem_dbt.r_room
+[0m11:22:49.965765 [debug] [Thread-2 (]: Writing injected SQL for node "model.smart_teem_dbt.r_room"
+[0m11:22:49.965765 [debug] [Thread-2 (]: Began executing node model.smart_teem_dbt.r_room
+[0m11:22:50.007617 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m11:22:50.007617 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m11:22:50.007617 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m11:22:51.589458 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 1.580 seconds
+[0m11:22:51.591473 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m11:22:51.593485 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: INSERT INTO TCH.PUBLIC.EXECUTION_LOG
+      (EXEC_ID, MODEL_NAME, STARTED_AT, STATUS, MATERIALIZATION_TYPE, ROW_COUNT_BEFORE)
+  VALUES (
+      '19b882f9-5a22-4532-b0e4-f43129fc83b4',
+      'r_room',
+      current_timestamp(),
+      'STARTED',
+      'table',
+      0
+  )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m11:22:52.614431 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 1.020 seconds
+[0m11:22:52.636264 [debug] [Thread-2 (]: Writing runtime sql for node "model.smart_teem_dbt.r_room"
+[0m11:22:52.641713 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m11:22:52.641713 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: create or replace transient table SOC.PUBLIC.r_room
+    
+    
+    
+    as (-- Transform STG.PUBLIC.CHAMBRE into SOC.PUBLIC.R_ROOM.
+
+
+
+with source_chambre as (
+    select
+        NO_CHAMBRE,
+        NOM_CHAMBRE,
+        NO_ETAGE,
+        NOM_BATIMENT,
+        TYPE_CHAMBRE,
+        PRIX_JOUR,
+        DT_CREATION
+    from STG.PUBLIC.chambre
+)
+
+select
+    NO_CHAMBRE as ROOM_NUM,
+    NOM_CHAMBRE as ROOM_NAME,
+    NO_ETAGE as FLOR_NUM,
+    NOM_BATIMENT as BULD_NAME,
+    TYPE_CHAMBRE as ROOM_TYP,
+    PRIX_JOUR as ROOM_DAY_RATE,
+    DT_CREATION as CRTN_DT,
+    UUID_STRING() as EXEC_ID,
+    current_timestamp() as INSERTED_AT
+from source_chambre
+    )
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */;
+[0m11:22:53.740076 [debug] [Thread-2 (]: SQL status: SUCCESS 787 in 1.097 seconds
+[0m11:22:53.746112 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m11:22:53.746112 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m11:22:54.045955 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.299 seconds
+[0m11:22:54.049989 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m11:22:54.052003 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: UPDATE TCH.PUBLIC.EXECUTION_LOG
+  SET
+      ENDED_AT        = current_timestamp(),
+      STATUS          = 'SUCCESS',
+      ROW_COUNT_AFTER = 787,
+      ROWS_ADDED      = CASE
+                          WHEN MATERIALIZATION_TYPE = 'incremental'
+                          THEN 787 - ROW_COUNT_BEFORE
+                          ELSE 787
+                        END
+  WHERE EXEC_ID    = '19b882f9-5a22-4532-b0e4-f43129fc83b4'
+    AND MODEL_NAME = 'r_room'
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m11:22:54.762757 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.710 seconds
+[0m11:22:54.770798 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m11:22:54.772808 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM (
+        SELECT ROOM_NUM
+        FROM SOC.PUBLIC.r_room
+        GROUP BY ROOM_NUM
+        HAVING COUNT(*) > 1
+      )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m11:22:55.069444 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.298 seconds
+[0m11:22:55.069444 [info ] [Thread-2 (]: [OK] No duplicates on ROOM_NUM in r_room
+[0m11:22:55.115598 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '19b882f9-5a22-4532-b0e4-f43129fc83b4', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014074BBC440>]}
+[0m11:22:55.115598 [info ] [Thread-2 (]: 1 of 1 OK created sql table model PUBLIC.r_room ................................ [[32mSUCCESS 787[0m in 5.15s]
+[0m11:22:55.115598 [debug] [Thread-2 (]: Finished running node model.smart_teem_dbt.r_room
+[0m11:22:55.115598 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m11:22:55.115598 [debug] [MainThread]: Connection 'list_SOC' was left open.
+[0m11:22:55.115598 [debug] [MainThread]: On list_SOC: Close
+[0m11:22:55.269807 [debug] [MainThread]: Connection 'list_SOC_PUBLIC' was left open.
+[0m11:22:55.269807 [debug] [MainThread]: On list_SOC_PUBLIC: Close
+[0m11:22:55.386266 [debug] [MainThread]: Connection 'model.smart_teem_dbt.r_room' was left open.
+[0m11:22:55.403212 [debug] [MainThread]: On model.smart_teem_dbt.r_room: Close
+[0m11:22:55.780530 [info ] [MainThread]: 
+[0m11:22:55.780530 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 7.42 seconds (7.42s).
+[0m11:22:55.780530 [debug] [MainThread]: Command end result
+[0m11:22:55.830865 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m11:22:55.830865 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m11:22:55.842168 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\run_results.json
+[0m11:22:55.842168 [info ] [MainThread]: 
+[0m11:22:55.842168 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m11:22:55.842168 [info ] [MainThread]: 
+[0m11:22:55.848129 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+[0m11:22:55.848129 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- CustomTopLevelKeyDeprecation: 2 occurrences
+- ConfigSourcePathDeprecation: 1 occurrence
+- ConfigDataPathDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m11:22:55.850320 [debug] [MainThread]: Command `dbt run` succeeded at 11:22:55.850320 after 9.11 seconds
+[0m11:22:55.850320 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001407656EBD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014072C86510>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014072C08E60>]}
+[0m11:22:55.850320 [debug] [MainThread]: Flushing usage events
+[0m11:22:57.008497 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m12:28:36.762712 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A5679927E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A56843A6F0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A56808ED80>]}
+
+
+============================== 12:28:36.768399 | 9489e218-5916-4cc9-b0b8-881f33e3d122 ==============================
+[0m12:28:36.768399 [info ] [MainThread]: Running with dbt=1.11.11
+[0m12:28:36.768399 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'False', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'invocation_command': 'dbt run --select r_room --no-partial-parse', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\LAJNEF\\Documents\\P26\\NF26\\SMART_TEEM\\dbt\\logs'}
+[0m12:28:37.159505 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m12:28:37.159505 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m12:28:37.159505 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m12:28:37.309012 [warn ] [MainThread]: [[33mWARNING[0m][CustomKeyInConfigDeprecation]: Deprecated functionality
+Custom key `+operation_perimeter` found in `config` at path
+`smart_teem_dbt.4_soc.+operation_perimeter` in file
+`C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\dbt_project.yml`. Custom
+config keys should move into the `config.meta`.
+[0m12:28:37.311023 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '9489e218-5916-4cc9-b0b8-881f33e3d122', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A56AC0BE90>]}
+[0m12:28:37.458736 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '9489e218-5916-4cc9-b0b8-881f33e3d122', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A56B072390>]}
+[0m12:28:37.546522 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '9489e218-5916-4cc9-b0b8-881f33e3d122', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A56AD92660>]}
+[0m12:28:37.548524 [info ] [MainThread]: Registered adapter: snowflake=1.11.5
+[0m12:28:37.894147 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m12:28:37.896155 [debug] [MainThread]: Partial parsing not enabled
+[0m12:28:39.457437 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.smart_teem_dbt.2_wrk
+- models.smart_teem_dbt.3_tch
+- models.smart_teem_dbt.1_stg
+[0m12:28:39.468746 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '9489e218-5916-4cc9-b0b8-881f33e3d122', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A56B783980>]}
+[0m12:28:39.547280 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m12:28:39.547280 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m12:28:39.563037 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '9489e218-5916-4cc9-b0b8-881f33e3d122', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A56B71ECF0>]}
+[0m12:28:39.563037 [info ] [MainThread]: Found 1 model, 7 sources, 540 macros
+[0m12:28:39.563037 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '9489e218-5916-4cc9-b0b8-881f33e3d122', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A56B58ACC0>]}
+[0m12:28:39.563037 [info ] [MainThread]: 
+[0m12:28:39.563037 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m12:28:39.578814 [info ] [MainThread]: 
+[0m12:28:39.578814 [debug] [MainThread]: Acquiring new snowflake connection 'master'
+[0m12:28:39.578814 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC'
+[0m12:28:39.667728 [debug] [ThreadPool]: Using snowflake connection "list_SOC"
+[0m12:28:39.667728 [debug] [ThreadPool]: On list_SOC: show terse schemas in database SOC
+    limit 10000
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC"} */
+[0m12:28:39.667728 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:28:40.985627 [debug] [ThreadPool]: SQL status: SUCCESS 3 in 1.317 seconds
+[0m12:28:40.987639 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC_PUBLIC'
+[0m12:28:41.006013 [debug] [ThreadPool]: Using snowflake connection "list_SOC_PUBLIC"
+[0m12:28:41.008023 [debug] [ThreadPool]: On list_SOC_PUBLIC: show objects in SOC.PUBLIC
+    limit 10000
+    
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC_PUBLIC"} */;
+[0m12:28:41.008023 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:28:41.496681 [debug] [ThreadPool]: SQL status: SUCCESS 10 in 0.490 seconds
+[0m12:28:41.504733 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '9489e218-5916-4cc9-b0b8-881f33e3d122', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A56B7827E0>]}
+[0m12:28:41.509363 [debug] [Thread-2 (]: Began running node model.smart_teem_dbt.r_room
+[0m12:28:41.509363 [info ] [Thread-2 (]: 1 of 1 START sql table model PUBLIC.r_room ..................................... [RUN]
+[0m12:28:41.511373 [debug] [Thread-2 (]: Acquiring new snowflake connection 'model.smart_teem_dbt.r_room'
+[0m12:28:41.511373 [debug] [Thread-2 (]: Began compiling node model.smart_teem_dbt.r_room
+[0m12:28:41.521414 [debug] [Thread-2 (]: Writing injected SQL for node "model.smart_teem_dbt.r_room"
+[0m12:28:41.523426 [debug] [Thread-2 (]: Began executing node model.smart_teem_dbt.r_room
+[0m12:28:41.547234 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:28:41.547234 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:28:41.547234 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m12:28:41.906644 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.359 seconds
+[0m12:28:41.908660 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:28:41.910674 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: INSERT INTO TCH.PUBLIC.EXECUTION_LOG
+      (EXEC_ID, MODEL_NAME, STARTED_AT, STATUS, MATERIALIZATION_TYPE, ROW_COUNT_BEFORE)
+  VALUES (
+      '9489e218-5916-4cc9-b0b8-881f33e3d122',
+      'r_room',
+      current_timestamp(),
+      'STARTED',
+      'full',
+      787
+  )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:28:42.419845 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.508 seconds
+[0m12:28:42.440940 [debug] [Thread-2 (]: Writing runtime sql for node "model.smart_teem_dbt.r_room"
+[0m12:28:42.442950 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:28:42.442950 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: create or replace transient table SOC.PUBLIC.r_room
+    
+    
+    
+    as (-- Transform STG.PUBLIC.CHAMBRE into SOC.PUBLIC.R_ROOM.
+
+
+
+with source_chambre as (
+    select
+        NO_CHAMBRE,
+        NOM_CHAMBRE,
+        NO_ETAGE,
+        NOM_BATIMENT,
+        TYPE_CHAMBRE,
+        PRIX_JOUR,
+        DT_CREATION
+    from STG.PUBLIC.chambre
+)
+
+select
+    NO_CHAMBRE as ROOM_NUM,
+    NOM_CHAMBRE as ROOM_NAME,
+    NO_ETAGE as FLOR_NUM,
+    NOM_BATIMENT as BULD_NAME,
+    TYPE_CHAMBRE as ROOM_TYP,
+    PRIX_JOUR as ROOM_DAY_RATE,
+    DT_CREATION as CRTN_DT,
+    UUID_STRING() as EXEC_ID,
+    current_timestamp() as INSERTED_AT
+from source_chambre
+    )
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */;
+[0m12:28:43.034798 [debug] [Thread-2 (]: SQL status: SUCCESS 787 in 0.567 seconds
+[0m12:28:43.038326 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:28:43.038326 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:28:43.236578 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.200 seconds
+[0m12:28:43.236578 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:28:43.236578 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: UPDATE TCH.PUBLIC.EXECUTION_LOG
+  SET
+      ENDED_AT        = current_timestamp(),
+      STATUS          = 'SUCCESS',
+      ROW_COUNT_AFTER = 787,
+      ROWS_ADDED      = 787
+  WHERE EXEC_ID    = '9489e218-5916-4cc9-b0b8-881f33e3d122'
+    AND MODEL_NAME = 'r_room'
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:28:43.930629 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.688 seconds
+[0m12:28:43.934662 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:28:43.934662 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM (
+        SELECT ROOM_NUM
+        FROM SOC.PUBLIC.r_room
+        GROUP BY ROOM_NUM
+        HAVING COUNT(*) > 1
+      )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:28:44.056803 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.121 seconds
+[0m12:28:44.086334 [info ] [Thread-2 (]: [OK] No duplicates on ROOM_NUM in r_room
+[0m12:28:44.122050 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '9489e218-5916-4cc9-b0b8-881f33e3d122', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A569D6C440>]}
+[0m12:28:44.122050 [info ] [Thread-2 (]: 1 of 1 OK created sql table model PUBLIC.r_room ................................ [[32mSUCCESS 787[0m in 2.61s]
+[0m12:28:44.129013 [debug] [Thread-2 (]: Finished running node model.smart_teem_dbt.r_room
+[0m12:28:44.129013 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m12:28:44.129013 [debug] [MainThread]: Connection 'list_SOC' was left open.
+[0m12:28:44.129013 [debug] [MainThread]: On list_SOC: Close
+[0m12:28:44.367732 [debug] [MainThread]: Connection 'list_SOC_PUBLIC' was left open.
+[0m12:28:44.367732 [debug] [MainThread]: On list_SOC_PUBLIC: Close
+[0m12:28:44.568753 [debug] [MainThread]: Connection 'model.smart_teem_dbt.r_room' was left open.
+[0m12:28:44.570765 [debug] [MainThread]: On model.smart_teem_dbt.r_room: Close
+[0m12:28:44.640156 [info ] [MainThread]: 
+[0m12:28:44.640156 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 5.06 seconds (5.06s).
+[0m12:28:44.647031 [debug] [MainThread]: Command end result
+[0m12:28:44.685522 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m12:28:44.688209 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m12:28:44.698912 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\run_results.json
+[0m12:28:44.698912 [info ] [MainThread]: 
+[0m12:28:44.698912 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m12:28:44.700919 [info ] [MainThread]: 
+[0m12:28:44.700919 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+[0m12:28:44.700919 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- CustomKeyInConfigDeprecation: 3 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m12:28:44.702926 [debug] [MainThread]: Command `dbt run` succeeded at 12:28:44.702926 after 8.28 seconds
+[0m12:28:44.702926 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A564D4BB30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A567E46630>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001A567E46240>]}
+[0m12:28:44.702926 [debug] [MainThread]: Flushing usage events
+[0m12:28:45.792163 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m12:30:27.033557 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D453790EC0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D4540D8D40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D453F13860>]}
+
+
+============================== 12:30:27.040116 | 4aa22d61-657f-4dfa-a5e7-625c906a7353 ==============================
+[0m12:30:27.040116 [info ] [MainThread]: Running with dbt=1.11.11
+[0m12:30:27.040116 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'False', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt run --select r_room --no-partial-parse', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\LAJNEF\\Documents\\P26\\NF26\\SMART_TEEM\\dbt\\logs'}
+[0m12:30:27.397901 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m12:30:27.397901 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m12:30:27.399914 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m12:30:27.730793 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '4aa22d61-657f-4dfa-a5e7-625c906a7353', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D456CBB410>]}
+[0m12:30:27.797741 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '4aa22d61-657f-4dfa-a5e7-625c906a7353', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D456ABAC90>]}
+[0m12:30:27.797741 [info ] [MainThread]: Registered adapter: snowflake=1.11.5
+[0m12:30:28.162792 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m12:30:28.162792 [debug] [MainThread]: Partial parsing not enabled
+[0m12:30:29.740646 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.smart_teem_dbt.3_tch
+- models.smart_teem_dbt.2_wrk
+- models.smart_teem_dbt.1_stg
+[0m12:30:29.756598 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '4aa22d61-657f-4dfa-a5e7-625c906a7353', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D45758B800>]}
+[0m12:30:29.847903 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m12:30:29.856892 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m12:30:29.864736 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '4aa22d61-657f-4dfa-a5e7-625c906a7353', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D4574B1AC0>]}
+[0m12:30:29.864736 [info ] [MainThread]: Found 1 model, 7 sources, 540 macros
+[0m12:30:29.864736 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '4aa22d61-657f-4dfa-a5e7-625c906a7353', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D456CBB110>]}
+[0m12:30:29.864736 [info ] [MainThread]: 
+[0m12:30:29.874511 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m12:30:29.874511 [info ] [MainThread]: 
+[0m12:30:29.874511 [debug] [MainThread]: Acquiring new snowflake connection 'master'
+[0m12:30:29.874511 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC'
+[0m12:30:29.962353 [debug] [ThreadPool]: Using snowflake connection "list_SOC"
+[0m12:30:29.962353 [debug] [ThreadPool]: On list_SOC: show terse schemas in database SOC
+    limit 10000
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC"} */
+[0m12:30:29.962353 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:30:31.887319 [debug] [ThreadPool]: SQL status: SUCCESS 3 in 1.919 seconds
+[0m12:30:31.892965 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC_PUBLIC'
+[0m12:30:31.908777 [debug] [ThreadPool]: Using snowflake connection "list_SOC_PUBLIC"
+[0m12:30:31.908777 [debug] [ThreadPool]: On list_SOC_PUBLIC: show objects in SOC.PUBLIC
+    limit 10000
+    
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC_PUBLIC"} */;
+[0m12:30:31.908777 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:30:34.240027 [debug] [ThreadPool]: SQL status: SUCCESS 10 in 2.331 seconds
+[0m12:30:34.247294 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '4aa22d61-657f-4dfa-a5e7-625c906a7353', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D4589FE9C0>]}
+[0m12:30:34.251420 [debug] [Thread-2 (]: Began running node model.smart_teem_dbt.r_room
+[0m12:30:34.251420 [info ] [Thread-2 (]: 1 of 1 START sql table model PUBLIC.r_room ..................................... [RUN]
+[0m12:30:34.253431 [debug] [Thread-2 (]: Acquiring new snowflake connection 'model.smart_teem_dbt.r_room'
+[0m12:30:34.253431 [debug] [Thread-2 (]: Began compiling node model.smart_teem_dbt.r_room
+[0m12:30:34.263480 [debug] [Thread-2 (]: Writing injected SQL for node "model.smart_teem_dbt.r_room"
+[0m12:30:34.265491 [debug] [Thread-2 (]: Began executing node model.smart_teem_dbt.r_room
+[0m12:30:34.289415 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:30:34.291427 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:30:34.291427 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m12:30:34.744779 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.458 seconds
+[0m12:30:34.751909 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:30:34.751909 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: INSERT INTO TCH.PUBLIC.EXECUTION_LOG
+      (EXEC_ID, MODEL_NAME, STARTED_AT, STATUS, MATERIALIZATION_TYPE, ROW_COUNT_BEFORE)
+  VALUES (
+      '4aa22d61-657f-4dfa-a5e7-625c906a7353',
+      'r_room',
+      current_timestamp(),
+      'STARTED',
+      'full',
+      787
+  )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:30:35.980463 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 1.226 seconds
+[0m12:30:36.002560 [debug] [Thread-2 (]: Writing runtime sql for node "model.smart_teem_dbt.r_room"
+[0m12:30:36.004313 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:30:36.004313 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: create or replace transient table SOC.PUBLIC.r_room
+    
+    
+    
+    as (-- Transform STG.PUBLIC.CHAMBRE into SOC.PUBLIC.R_ROOM.
+
+
+
+with source_chambre as (
+    select
+        NO_CHAMBRE,
+        NOM_CHAMBRE,
+        NO_ETAGE,
+        NOM_BATIMENT,
+        TYPE_CHAMBRE,
+        PRIX_JOUR,
+        DT_CREATION
+    from STG.PUBLIC.chambre
+)
+
+select
+    NO_CHAMBRE as ROOM_NUM,
+    NOM_CHAMBRE as ROOM_NAME,
+    NO_ETAGE as FLOR_NUM,
+    NOM_BATIMENT as BULD_NAME,
+    TYPE_CHAMBRE as ROOM_TYP,
+    PRIX_JOUR as ROOM_DAY_RATE,
+    DT_CREATION as CRTN_DT,
+    UUID_STRING() as EXEC_ID,
+    current_timestamp() as INSERTED_AT
+from source_chambre
+    )
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */;
+[0m12:30:36.697956 [debug] [Thread-2 (]: SQL status: SUCCESS 787 in 0.692 seconds
+[0m12:30:36.701980 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:30:36.701980 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:30:37.106787 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.404 seconds
+[0m12:30:37.110814 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:30:37.110814 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: UPDATE TCH.PUBLIC.EXECUTION_LOG
+  SET
+      ENDED_AT        = current_timestamp(),
+      STATUS          = 'SUCCESS',
+      ROW_COUNT_AFTER = 787,
+      ROWS_ADDED      = 787
+  WHERE EXEC_ID    = '4aa22d61-657f-4dfa-a5e7-625c906a7353'
+    AND MODEL_NAME = 'r_room'
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:30:37.521411 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.410 seconds
+[0m12:30:37.523423 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:30:37.525435 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM (
+        SELECT ROOM_NUM
+        FROM SOC.PUBLIC.r_room
+        GROUP BY ROOM_NUM
+        HAVING COUNT(*) > 1
+      )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:30:37.723085 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.197 seconds
+[0m12:30:37.725098 [info ] [Thread-2 (]: [OK] No duplicates on ROOM_NUM in r_room
+[0m12:30:37.774439 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '4aa22d61-657f-4dfa-a5e7-625c906a7353', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D455B7C980>]}
+[0m12:30:37.774439 [info ] [Thread-2 (]: 1 of 1 OK created sql table model PUBLIC.r_room ................................ [[32mSUCCESS 787[0m in 3.52s]
+[0m12:30:37.781439 [debug] [Thread-2 (]: Finished running node model.smart_teem_dbt.r_room
+[0m12:30:37.784353 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m12:30:37.784353 [debug] [MainThread]: Connection 'list_SOC' was left open.
+[0m12:30:37.784353 [debug] [MainThread]: On list_SOC: Close
+[0m12:30:37.926813 [debug] [MainThread]: Connection 'list_SOC_PUBLIC' was left open.
+[0m12:30:37.928831 [debug] [MainThread]: On list_SOC_PUBLIC: Close
+[0m12:30:38.133863 [debug] [MainThread]: Connection 'model.smart_teem_dbt.r_room' was left open.
+[0m12:30:38.133863 [debug] [MainThread]: On model.smart_teem_dbt.r_room: Close
+[0m12:30:38.337979 [info ] [MainThread]: 
+[0m12:30:38.341783 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 8.46 seconds (8.46s).
+[0m12:30:38.341783 [debug] [MainThread]: Command end result
+[0m12:30:38.376788 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m12:30:38.383131 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m12:30:38.386320 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\run_results.json
+[0m12:30:38.386320 [info ] [MainThread]: 
+[0m12:30:38.391602 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m12:30:38.392491 [info ] [MainThread]: 
+[0m12:30:38.393211 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+[0m12:30:38.393980 [debug] [MainThread]: Command `dbt run` succeeded at 12:30:38.393980 after 11.66 seconds
+[0m12:30:38.393980 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D454AD74D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D454AFE060>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D450B0FEF0>]}
+[0m12:30:38.395738 [debug] [MainThread]: Flushing usage events
+[0m12:30:39.556828 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m12:36:21.678535 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DA705E8A10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DA710ABFE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DA6CC88980>]}
+
+
+============================== 12:36:21.678535 | f2f9a159-6a19-4a76-bfd9-1494ff6021a1 ==============================
+[0m12:36:21.678535 [info ] [MainThread]: Running with dbt=1.11.11
+[0m12:36:21.678535 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'False', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt run --select r_room --no-partial-parse', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\LAJNEF\\Documents\\P26\\NF26\\SMART_TEEM\\dbt\\logs'}
+[0m12:36:22.066108 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m12:36:22.066108 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m12:36:22.066108 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m12:36:22.380751 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'f2f9a159-6a19-4a76-bfd9-1494ff6021a1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DA72AA4B00>]}
+[0m12:36:22.460014 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'f2f9a159-6a19-4a76-bfd9-1494ff6021a1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DA7350CB30>]}
+[0m12:36:22.460014 [info ] [MainThread]: Registered adapter: snowflake=1.11.5
+[0m12:36:22.829510 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m12:36:22.831512 [debug] [MainThread]: Partial parsing not enabled
+[0m12:36:23.994374 [info ] [MainThread]: [START] r_room | type=full | rows_before=0
+[0m12:36:23.994374 [info ] [MainThread]: [END]   r_room | type=full | rows_after=0 | rows_added=0
+[0m12:36:24.420209 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.smart_teem_dbt.2_wrk
+- models.smart_teem_dbt.3_tch
+- models.smart_teem_dbt.1_stg
+[0m12:36:24.437991 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'f2f9a159-6a19-4a76-bfd9-1494ff6021a1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DA73E941A0>]}
+[0m12:36:24.516288 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m12:36:24.532044 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m12:36:24.532044 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'f2f9a159-6a19-4a76-bfd9-1494ff6021a1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DA73DBE6C0>]}
+[0m12:36:24.532044 [info ] [MainThread]: Found 1 model, 7 sources, 540 macros
+[0m12:36:24.532044 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'f2f9a159-6a19-4a76-bfd9-1494ff6021a1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DA73D67920>]}
+[0m12:36:24.547991 [info ] [MainThread]: 
+[0m12:36:24.547991 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m12:36:24.547991 [info ] [MainThread]: 
+[0m12:36:24.547991 [debug] [MainThread]: Acquiring new snowflake connection 'master'
+[0m12:36:24.552801 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC'
+[0m12:36:24.637644 [debug] [ThreadPool]: Using snowflake connection "list_SOC"
+[0m12:36:24.637644 [debug] [ThreadPool]: On list_SOC: show terse schemas in database SOC
+    limit 10000
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC"} */
+[0m12:36:24.637644 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:36:25.777564 [debug] [ThreadPool]: SQL status: SUCCESS 3 in 1.139 seconds
+[0m12:36:25.786298 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC_PUBLIC'
+[0m12:36:25.800099 [debug] [ThreadPool]: Using snowflake connection "list_SOC_PUBLIC"
+[0m12:36:25.802109 [debug] [ThreadPool]: On list_SOC_PUBLIC: show objects in SOC.PUBLIC
+    limit 10000
+    
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC_PUBLIC"} */;
+[0m12:36:25.802109 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:36:27.010695 [debug] [ThreadPool]: SQL status: SUCCESS 10 in 1.209 seconds
+[0m12:36:27.018747 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'f2f9a159-6a19-4a76-bfd9-1494ff6021a1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DA750BC7A0>]}
+[0m12:36:27.032760 [debug] [Thread-2 (]: Began running node model.smart_teem_dbt.r_room
+[0m12:36:27.032760 [info ] [Thread-2 (]: 1 of 1 START sql table model PUBLIC.r_room ..................................... [RUN]
+[0m12:36:27.034771 [debug] [Thread-2 (]: Acquiring new snowflake connection 'model.smart_teem_dbt.r_room'
+[0m12:36:27.034771 [debug] [Thread-2 (]: Began compiling node model.smart_teem_dbt.r_room
+[0m12:36:27.043641 [debug] [Thread-2 (]: Writing injected SQL for node "model.smart_teem_dbt.r_room"
+[0m12:36:27.045653 [debug] [Thread-2 (]: Began executing node model.smart_teem_dbt.r_room
+[0m12:36:27.066265 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:36:27.068114 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:36:27.070124 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m12:36:27.472603 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.404 seconds
+[0m12:36:27.472603 [info ] [Thread-2 (]: [START] r_room | type=full | rows_before=787
+[0m12:36:27.478422 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:36:27.478422 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: INSERT INTO TCH.PUBLIC.EXECUTION_LOG
+      (EXEC_ID, MODEL_NAME, STARTED_AT, STATUS, MATERIALIZATION_TYPE, ROW_COUNT_BEFORE)
+  VALUES (
+      'f2f9a159-6a19-4a76-bfd9-1494ff6021a1',
+      'r_room',
+      current_timestamp(),
+      'STARTED',
+      'full',
+      787
+  )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:36:28.328918 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.861 seconds
+[0m12:36:28.363501 [debug] [Thread-2 (]: Writing runtime sql for node "model.smart_teem_dbt.r_room"
+[0m12:36:28.365514 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:36:28.365514 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: create or replace transient table SOC.PUBLIC.r_room
+    
+    
+    
+    as (-- Transform STG.PUBLIC.CHAMBRE into SOC.PUBLIC.R_ROOM.
+
+
+
+with source_chambre as (
+    select
+        NO_CHAMBRE,
+        NOM_CHAMBRE,
+        NO_ETAGE,
+        NOM_BATIMENT,
+        TYPE_CHAMBRE,
+        PRIX_JOUR,
+        DT_CREATION
+    from STG.PUBLIC.chambre
+)
+
+select
+    NO_CHAMBRE as ROOM_NUM,
+    NOM_CHAMBRE as ROOM_NAME,
+    NO_ETAGE as FLOR_NUM,
+    NOM_BATIMENT as BULD_NAME,
+    TYPE_CHAMBRE as ROOM_TYP,
+    PRIX_JOUR as ROOM_DAY_RATE,
+    DT_CREATION as CRTN_DT,
+    UUID_STRING() as EXEC_ID,
+    current_timestamp() as INSERTED_AT
+from source_chambre
+    )
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */;
+[0m12:36:29.058262 [debug] [Thread-2 (]: SQL status: SUCCESS 787 in 0.690 seconds
+[0m12:36:29.066607 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:36:29.068623 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:36:29.263515 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.195 seconds
+[0m12:36:29.267544 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:36:29.267544 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COALESCE(ROW_COUNT_BEFORE, 0) FROM TCH.PUBLIC.EXECUTION_LOG WHERE EXEC_ID = 'f2f9a159-6a19-4a76-bfd9-1494ff6021a1' AND MODEL_NAME = 'r_room'
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:36:29.469170 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.201 seconds
+[0m12:36:29.471190 [info ] [Thread-2 (]: [END]   r_room | type=full | rows_after=787 | rows_added=787
+[0m12:36:29.475217 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:36:29.475217 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: UPDATE TCH.PUBLIC.EXECUTION_LOG
+  SET
+      ENDED_AT        = current_timestamp(),
+      STATUS          = 'SUCCESS',
+      ROW_COUNT_AFTER = 787,
+      ROWS_ADDED      = 787
+  WHERE EXEC_ID    = 'f2f9a159-6a19-4a76-bfd9-1494ff6021a1'
+    AND MODEL_NAME = 'r_room'
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:36:29.775003 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.298 seconds
+[0m12:36:29.777018 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:36:29.779032 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM (
+        SELECT ROOM_NUM
+        FROM SOC.PUBLIC.r_room
+        GROUP BY ROOM_NUM
+        HAVING COUNT(*) > 1
+      )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:36:29.979502 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.200 seconds
+[0m12:36:29.981516 [info ] [Thread-2 (]: [OK] No duplicates on ROOM_NUM in r_room
+[0m12:36:30.027035 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'f2f9a159-6a19-4a76-bfd9-1494ff6021a1', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DA7529E870>]}
+[0m12:36:30.029046 [info ] [Thread-2 (]: 1 of 1 OK created sql table model PUBLIC.r_room ................................ [[32mSUCCESS 787[0m in 2.99s]
+[0m12:36:30.035481 [debug] [Thread-2 (]: Finished running node model.smart_teem_dbt.r_room
+[0m12:36:30.037490 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m12:36:30.037490 [debug] [MainThread]: Connection 'list_SOC' was left open.
+[0m12:36:30.037490 [debug] [MainThread]: On list_SOC: Close
+[0m12:36:30.291923 [debug] [MainThread]: Connection 'list_SOC_PUBLIC' was left open.
+[0m12:36:30.293810 [debug] [MainThread]: On list_SOC_PUBLIC: Close
+[0m12:36:30.494119 [debug] [MainThread]: Connection 'model.smart_teem_dbt.r_room' was left open.
+[0m12:36:30.494119 [debug] [MainThread]: On model.smart_teem_dbt.r_room: Close
+[0m12:36:30.592177 [info ] [MainThread]: 
+[0m12:36:30.592177 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 6.04 seconds (6.04s).
+[0m12:36:30.598870 [debug] [MainThread]: Command end result
+[0m12:36:30.641949 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m12:36:30.643959 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m12:36:30.647180 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\run_results.json
+[0m12:36:30.647180 [info ] [MainThread]: 
+[0m12:36:30.647180 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m12:36:30.655513 [info ] [MainThread]: 
+[0m12:36:30.655513 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+[0m12:36:30.655513 [debug] [MainThread]: Command `dbt run` succeeded at 12:36:30.655513 after 9.33 seconds
+[0m12:36:30.655513 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DA6D487E00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DA70F9E8A0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001DA70F9EB40>]}
+[0m12:36:30.655513 [debug] [MainThread]: Flushing usage events
+[0m12:36:31.720704 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m12:42:11.343316 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220A9E6D070>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220A739BB90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220AAA09FD0>]}
+
+
+============================== 12:42:11.349475 | f4c6da46-cea6-4d9c-a15f-d1629c20eb00 ==============================
+[0m12:42:11.349475 [info ] [MainThread]: Running with dbt=1.11.11
+[0m12:42:11.349475 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'False', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt run --select r_room --no-partial-parse', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\LAJNEF\\Documents\\P26\\NF26\\SMART_TEEM\\dbt\\logs'}
+[0m12:42:11.719869 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m12:42:11.719869 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m12:42:11.719869 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m12:42:12.025565 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'f4c6da46-cea6-4d9c-a15f-d1629c20eb00', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220AD4F55B0>]}
+[0m12:42:12.105942 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'f4c6da46-cea6-4d9c-a15f-d1629c20eb00', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220AC31FBF0>]}
+[0m12:42:12.105942 [info ] [MainThread]: Registered adapter: snowflake=1.11.5
+[0m12:42:12.451815 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m12:42:12.453581 [debug] [MainThread]: Partial parsing not enabled
+[0m12:42:13.606701 [info ] [MainThread]: [START] r_room | type=full | rows_before=0
+[0m12:42:13.614865 [info ] [MainThread]: [END]   r_room | type=full | rows_after=0 | rows_added=0
+[0m12:42:14.032015 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.smart_teem_dbt.3_tch
+- models.smart_teem_dbt.2_wrk
+- models.smart_teem_dbt.1_stg
+[0m12:42:14.048711 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'f4c6da46-cea6-4d9c-a15f-d1629c20eb00', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220ADD745C0>]}
+[0m12:42:14.137299 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m12:42:14.140848 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m12:42:14.154039 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'f4c6da46-cea6-4d9c-a15f-d1629c20eb00', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220ADCCA0C0>]}
+[0m12:42:14.154039 [info ] [MainThread]: Found 1 model, 7 sources, 540 macros
+[0m12:42:14.154039 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'f4c6da46-cea6-4d9c-a15f-d1629c20eb00', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220ACA80620>]}
+[0m12:42:14.154039 [info ] [MainThread]: 
+[0m12:42:14.157803 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m12:42:14.157803 [info ] [MainThread]: 
+[0m12:42:14.157803 [debug] [MainThread]: Acquiring new snowflake connection 'master'
+[0m12:42:14.159811 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC'
+[0m12:42:14.248781 [debug] [ThreadPool]: Using snowflake connection "list_SOC"
+[0m12:42:14.248781 [debug] [ThreadPool]: On list_SOC: show terse schemas in database SOC
+    limit 10000
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC"} */
+[0m12:42:14.248781 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:42:16.302695 [debug] [ThreadPool]: SQL status: SUCCESS 3 in 2.052 seconds
+[0m12:42:16.304706 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC_PUBLIC'
+[0m12:42:16.309442 [debug] [ThreadPool]: Using snowflake connection "list_SOC_PUBLIC"
+[0m12:42:16.309442 [debug] [ThreadPool]: On list_SOC_PUBLIC: show objects in SOC.PUBLIC
+    limit 10000
+    
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC_PUBLIC"} */;
+[0m12:42:16.309442 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:42:17.322576 [debug] [ThreadPool]: SQL status: SUCCESS 10 in 1.001 seconds
+[0m12:42:17.328680 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'f4c6da46-cea6-4d9c-a15f-d1629c20eb00', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220ADB52450>]}
+[0m12:42:17.328680 [debug] [Thread-2 (]: Began running node model.smart_teem_dbt.r_room
+[0m12:42:17.328680 [info ] [Thread-2 (]: 1 of 1 START sql table model PUBLIC.r_room ..................................... [RUN]
+[0m12:42:17.336739 [debug] [Thread-2 (]: Acquiring new snowflake connection 'model.smart_teem_dbt.r_room'
+[0m12:42:17.337081 [debug] [Thread-2 (]: Began compiling node model.smart_teem_dbt.r_room
+[0m12:42:17.347213 [debug] [Thread-2 (]: Writing injected SQL for node "model.smart_teem_dbt.r_room"
+[0m12:42:17.349222 [debug] [Thread-2 (]: Began executing node model.smart_teem_dbt.r_room
+[0m12:42:17.371083 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:42:17.373088 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:42:17.373088 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m12:42:17.731626 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.360 seconds
+[0m12:42:17.731626 [info ] [Thread-2 (]: [START] r_room | type=full | rows_before=787
+[0m12:42:17.731626 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:42:17.731626 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: INSERT INTO TCH.PUBLIC.EXECUTION_LOG
+      (EXEC_ID, MODEL_NAME, STARTED_AT, STATUS, MATERIALIZATION_TYPE, ROW_COUNT_BEFORE)
+  VALUES (
+      'f4c6da46-cea6-4d9c-a15f-d1629c20eb00',
+      'r_room',
+      current_timestamp(),
+      'STARTED',
+      'full',
+      787
+  )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:42:18.655206 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.916 seconds
+[0m12:42:18.679024 [debug] [Thread-2 (]: Writing runtime sql for node "model.smart_teem_dbt.r_room"
+[0m12:42:18.681036 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:42:18.681036 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: create or replace transient table SOC.PUBLIC.r_room
+    
+    
+    
+    as (-- Transform STG.PUBLIC.CHAMBRE into SOC.PUBLIC.R_ROOM.
+
+
+
+with source_chambre as (
+    select
+        NO_CHAMBRE,
+        NOM_CHAMBRE,
+        NO_ETAGE,
+        NOM_BATIMENT,
+        TYPE_CHAMBRE,
+        PRIX_JOUR,
+        DT_CREATION
+    from STG.PUBLIC.chambre
+)
+
+select
+    NO_CHAMBRE as ROOM_NUM,
+    NOM_CHAMBRE as ROOM_NAME,
+    NO_ETAGE as FLOR_NUM,
+    NOM_BATIMENT as BULD_NAME,
+    TYPE_CHAMBRE as ROOM_TYP,
+    PRIX_JOUR as ROOM_DAY_RATE,
+    DT_CREATION as CRTN_DT,
+    UUID_STRING() as EXEC_ID,
+    current_timestamp() as INSERTED_AT
+from source_chambre
+    )
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */;
+[0m12:42:19.474020 [debug] [Thread-2 (]: SQL status: SUCCESS 787 in 0.791 seconds
+[0m12:42:19.478965 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:42:19.478965 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:42:19.675746 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.199 seconds
+[0m12:42:19.675746 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:42:19.675746 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COALESCE(ROW_COUNT_BEFORE, 0) FROM TCH.PUBLIC.EXECUTION_LOG WHERE EXEC_ID = 'f4c6da46-cea6-4d9c-a15f-d1629c20eb00' AND MODEL_NAME = 'r_room'
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:42:19.982758 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.303 seconds
+[0m12:42:19.982758 [info ] [Thread-2 (]: [END]   r_room | type=full | rows_after=787 | rows_added=787
+[0m12:42:19.982758 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:42:19.982758 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: UPDATE TCH.PUBLIC.EXECUTION_LOG
+  SET
+      ENDED_AT        = current_timestamp(),
+      STATUS          = 'SUCCESS',
+      ROW_COUNT_AFTER = 787,
+      ROWS_ADDED      = 787
+  WHERE EXEC_ID    = 'f4c6da46-cea6-4d9c-a15f-d1629c20eb00'
+    AND MODEL_NAME = 'r_room'
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:42:20.293658 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.301 seconds
+[0m12:42:20.297685 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:42:20.297685 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM (
+        SELECT ROOM_NUM
+        FROM SOC.PUBLIC.r_room
+        GROUP BY ROOM_NUM
+        HAVING COUNT(*) > 1
+      )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:42:20.498683 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.201 seconds
+[0m12:42:20.501973 [info ] [Thread-2 (]: [OK] No duplicates on ROOM_NUM in r_room
+[0m12:42:20.539356 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'f4c6da46-cea6-4d9c-a15f-d1629c20eb00', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220AC34C9B0>]}
+[0m12:42:20.539356 [info ] [Thread-2 (]: 1 of 1 OK created sql table model PUBLIC.r_room ................................ [[32mSUCCESS 787[0m in 3.21s]
+[0m12:42:20.541426 [debug] [Thread-2 (]: Finished running node model.smart_teem_dbt.r_room
+[0m12:42:20.541426 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m12:42:20.541426 [debug] [MainThread]: Connection 'list_SOC' was left open.
+[0m12:42:20.541426 [debug] [MainThread]: On list_SOC: Close
+[0m12:42:20.701758 [debug] [MainThread]: Connection 'list_SOC_PUBLIC' was left open.
+[0m12:42:20.701758 [debug] [MainThread]: On list_SOC_PUBLIC: Close
+[0m12:42:20.750087 [debug] [MainThread]: Connection 'model.smart_teem_dbt.r_room' was left open.
+[0m12:42:20.750087 [debug] [MainThread]: On model.smart_teem_dbt.r_room: Close
+[0m12:42:20.905006 [info ] [MainThread]: 
+[0m12:42:20.905006 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 6.75 seconds (6.75s).
+[0m12:42:20.905006 [debug] [MainThread]: Command end result
+[0m12:42:20.972577 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m12:42:20.972577 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m12:42:20.985514 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\run_results.json
+[0m12:42:20.985514 [info ] [MainThread]: 
+[0m12:42:20.985514 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m12:42:20.985514 [info ] [MainThread]: 
+[0m12:42:20.989153 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+[0m12:42:20.989153 [debug] [MainThread]: Command `dbt run` succeeded at 12:42:20.989153 after 10.00 seconds
+[0m12:42:20.989153 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220AC2B2BA0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220AC2777D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000220AC274F50>]}
+[0m12:42:20.989153 [debug] [MainThread]: Flushing usage events
+[0m12:42:22.133866 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m12:46:07.297533 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001382AE726C0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001382B98B8C0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001382B98A900>]}
+
+
+============================== 12:46:07.311454 | 544cba76-6875-48f9-9819-d022679ab474 ==============================
+[0m12:46:07.311454 [info ] [MainThread]: Running with dbt=1.11.11
+[0m12:46:07.312462 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'invocation_command': 'dbt compile --select 4_soc.r_room', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\LAJNEF\\Documents\\P26\\NF26\\SMART_TEEM\\dbt\\logs'}
+[0m12:46:07.672579 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m12:46:07.674586 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m12:46:07.675095 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m12:46:07.966226 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '544cba76-6875-48f9-9819-d022679ab474', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001382E2C98E0>]}
+[0m12:46:08.049501 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '544cba76-6875-48f9-9819-d022679ab474', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001382E3FFCB0>]}
+[0m12:46:08.051514 [info ] [MainThread]: Registered adapter: snowflake=1.11.5
+[0m12:46:08.388021 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m12:46:08.541492 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m12:46:08.541492 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m12:46:08.541492 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m12:46:08.547520 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.smart_teem_dbt.2_wrk
+- models.smart_teem_dbt.3_tch
+- models.smart_teem_dbt.1_stg
+[0m12:46:08.584771 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '544cba76-6875-48f9-9819-d022679ab474', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001382E671310>]}
+[0m12:46:08.664739 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m12:46:08.677957 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m12:46:08.682300 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '544cba76-6875-48f9-9819-d022679ab474', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001382E85AB70>]}
+[0m12:46:08.682300 [info ] [MainThread]: Found 1 model, 7 sources, 540 macros
+[0m12:46:08.682300 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '544cba76-6875-48f9-9819-d022679ab474', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001382D1F8DD0>]}
+[0m12:46:08.682300 [info ] [MainThread]: 
+[0m12:46:08.682300 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m12:46:08.682300 [info ] [MainThread]: 
+[0m12:46:08.682300 [debug] [MainThread]: Acquiring new snowflake connection 'master'
+[0m12:46:08.696612 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC_PUBLIC'
+[0m12:46:08.796767 [debug] [ThreadPool]: Using snowflake connection "list_SOC_PUBLIC"
+[0m12:46:08.796767 [debug] [ThreadPool]: On list_SOC_PUBLIC: show objects in SOC.PUBLIC
+    limit 10000
+    
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC_PUBLIC"} */;
+[0m12:46:08.796767 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:46:09.979153 [debug] [ThreadPool]: SQL status: SUCCESS 10 in 1.181 seconds
+[0m12:46:09.983271 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '544cba76-6875-48f9-9819-d022679ab474', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001382FFF9D30>]}
+[0m12:46:09.989065 [debug] [Thread-2 (]: Began running node model.smart_teem_dbt.r_room
+[0m12:46:09.989065 [debug] [Thread-2 (]: Acquiring new snowflake connection 'model.smart_teem_dbt.r_room'
+[0m12:46:09.989065 [debug] [Thread-2 (]: Began compiling node model.smart_teem_dbt.r_room
+[0m12:46:09.999936 [debug] [Thread-2 (]: Writing injected SQL for node "model.smart_teem_dbt.r_room"
+[0m12:46:09.999936 [debug] [Thread-2 (]: Began executing node model.smart_teem_dbt.r_room
+[0m12:46:10.001945 [debug] [Thread-2 (]: Finished running node model.smart_teem_dbt.r_room
+[0m12:46:10.003956 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m12:46:10.003956 [debug] [MainThread]: Connection 'list_SOC_PUBLIC' was left open.
+[0m12:46:10.003956 [debug] [MainThread]: On list_SOC_PUBLIC: Close
+[0m12:46:10.285803 [debug] [MainThread]: Connection 'model.smart_teem_dbt.r_room' was properly closed.
+[0m12:46:10.287816 [debug] [MainThread]: Command end result
+[0m12:46:10.321366 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m12:46:10.321366 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m12:46:10.333692 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\run_results.json
+[0m12:46:10.333692 [info ] [MainThread]: Compiled node 'r_room' is:
+-- Transform STG.PUBLIC.CHAMBRE into SOC.PUBLIC.R_ROOM.
+
+
+
+with source_chambre as (
+    select
+        NO_CHAMBRE,
+        NOM_CHAMBRE,
+        NO_ETAGE,
+        NOM_BATIMENT,
+        TYPE_CHAMBRE,
+        PRIX_JOUR,
+        DT_CREATION
+    from STG.PUBLIC.chambre
+)
+
+select
+    NO_CHAMBRE as ROOM_NUM,
+    NOM_CHAMBRE as ROOM_NAME,
+    NO_ETAGE as FLOR_NUM,
+    NOM_BATIMENT as BULD_NAME,
+    TYPE_CHAMBRE as ROOM_TYP,
+    PRIX_JOUR as ROOM_DAY_RATE,
+    DT_CREATION as CRTN_DT,
+    UUID_STRING() as EXEC_ID,
+    current_timestamp() as INSERTED_AT
+from source_chambre
+[0m12:46:10.337270 [debug] [MainThread]: Command `dbt compile` succeeded at 12:46:10.337270 after 3.39 seconds
+[0m12:46:10.337270 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001382D1B3D40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001382BA00E30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001382BCDD7F0>]}
+[0m12:46:10.339285 [debug] [MainThread]: Flushing usage events
+[0m12:46:11.617355 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m12:47:56.632200 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000110A852EAE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000110A578D3D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000110A7D4D460>]}
+
+
+============================== 12:47:56.648319 | 7cbfb064-7652-4d0a-a10f-5977b3f43cf7 ==============================
+[0m12:47:56.648319 [info ] [MainThread]: Running with dbt=1.11.11
+[0m12:47:56.648319 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt run --select 4_soc.r_room', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\LAJNEF\\Documents\\P26\\NF26\\SMART_TEEM\\dbt\\logs'}
+[0m12:47:56.996273 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m12:47:56.996273 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m12:47:56.996273 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m12:47:57.305115 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '7cbfb064-7652-4d0a-a10f-5977b3f43cf7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000110AA8B51C0>]}
+[0m12:47:57.377309 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '7cbfb064-7652-4d0a-a10f-5977b3f43cf7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000110A9572120>]}
+[0m12:47:57.388356 [info ] [MainThread]: Registered adapter: snowflake=1.11.5
+[0m12:47:57.739322 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m12:47:57.881924 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m12:47:57.881924 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m12:47:57.881924 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m12:47:57.881924 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.smart_teem_dbt.3_tch
+- models.smart_teem_dbt.2_wrk
+- models.smart_teem_dbt.1_stg
+[0m12:47:57.925257 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '7cbfb064-7652-4d0a-a10f-5977b3f43cf7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000110AA8D9220>]}
+[0m12:47:58.022360 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m12:47:58.022360 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m12:47:58.022360 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '7cbfb064-7652-4d0a-a10f-5977b3f43cf7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000110ABE89BE0>]}
+[0m12:47:58.038089 [info ] [MainThread]: Found 1 model, 7 sources, 540 macros
+[0m12:47:58.038089 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '7cbfb064-7652-4d0a-a10f-5977b3f43cf7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000110AB78DDF0>]}
+[0m12:47:58.038089 [info ] [MainThread]: 
+[0m12:47:58.038089 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m12:47:58.038089 [info ] [MainThread]: 
+[0m12:47:58.038089 [debug] [MainThread]: Acquiring new snowflake connection 'master'
+[0m12:47:58.038089 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC'
+[0m12:47:58.134442 [debug] [ThreadPool]: Using snowflake connection "list_SOC"
+[0m12:47:58.134442 [debug] [ThreadPool]: On list_SOC: show terse schemas in database SOC
+    limit 10000
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC"} */
+[0m12:47:58.134442 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:47:59.216749 [debug] [ThreadPool]: SQL status: SUCCESS 3 in 1.074 seconds
+[0m12:47:59.220137 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC_PUBLIC'
+[0m12:47:59.239367 [debug] [ThreadPool]: Using snowflake connection "list_SOC_PUBLIC"
+[0m12:47:59.239367 [debug] [ThreadPool]: On list_SOC_PUBLIC: show objects in SOC.PUBLIC
+    limit 10000
+    
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC_PUBLIC"} */;
+[0m12:47:59.239367 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m12:47:59.550726 [debug] [ThreadPool]: SQL status: SUCCESS 10 in 0.312 seconds
+[0m12:47:59.556760 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '7cbfb064-7652-4d0a-a10f-5977b3f43cf7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000110ABCA5DC0>]}
+[0m12:47:59.562508 [debug] [Thread-2 (]: Began running node model.smart_teem_dbt.r_room
+[0m12:47:59.583194 [info ] [Thread-2 (]: 1 of 1 START sql table model PUBLIC.r_room ..................................... [RUN]
+[0m12:47:59.583194 [debug] [Thread-2 (]: Acquiring new snowflake connection 'model.smart_teem_dbt.r_room'
+[0m12:47:59.583194 [debug] [Thread-2 (]: Began compiling node model.smart_teem_dbt.r_room
+[0m12:47:59.592290 [debug] [Thread-2 (]: Writing injected SQL for node "model.smart_teem_dbt.r_room"
+[0m12:47:59.598764 [debug] [Thread-2 (]: Began executing node model.smart_teem_dbt.r_room
+[0m12:47:59.630654 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:47:59.630654 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:47:59.630654 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m12:48:00.982124 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 1.351 seconds
+[0m12:48:00.984137 [info ] [Thread-2 (]: [START] r_room | type=full | rows_before=787
+[0m12:48:00.987880 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:48:00.987880 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: INSERT INTO TCH.PUBLIC.EXECUTION_LOG
+      (EXEC_ID, MODEL_NAME, STARTED_AT, STATUS, MATERIALIZATION_TYPE, ROW_COUNT_BEFORE)
+  VALUES (
+      '7cbfb064-7652-4d0a-a10f-5977b3f43cf7',
+      'r_room',
+      current_timestamp(),
+      'STARTED',
+      'full',
+      787
+  )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:48:01.771392 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.782 seconds
+[0m12:48:01.791243 [debug] [Thread-2 (]: Writing runtime sql for node "model.smart_teem_dbt.r_room"
+[0m12:48:01.793252 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:48:01.793252 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: create or replace transient table SOC.PUBLIC.r_room
+    
+    
+    
+    as (-- Transform STG.PUBLIC.CHAMBRE into SOC.PUBLIC.R_ROOM.
+
+
+
+with source_chambre as (
+    select
+        NO_CHAMBRE,
+        NOM_CHAMBRE,
+        NO_ETAGE,
+        NOM_BATIMENT,
+        TYPE_CHAMBRE,
+        PRIX_JOUR,
+        DT_CREATION
+    from STG.PUBLIC.chambre
+)
+
+select
+    NO_CHAMBRE as ROOM_NUM,
+    NOM_CHAMBRE as ROOM_NAME,
+    NO_ETAGE as FLOR_NUM,
+    NOM_BATIMENT as BULD_NAME,
+    TYPE_CHAMBRE as ROOM_TYP,
+    PRIX_JOUR as ROOM_DAY_RATE,
+    DT_CREATION as CRTN_DT,
+    UUID_STRING() as EXEC_ID,
+    current_timestamp() as INSERTED_AT
+from source_chambre
+    )
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */;
+[0m12:48:02.419814 [debug] [Thread-2 (]: SQL status: SUCCESS 787 in 0.624 seconds
+[0m12:48:02.429860 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:48:02.429860 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:48:02.614565 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.189 seconds
+[0m12:48:02.614565 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:48:02.614565 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COALESCE(ROW_COUNT_BEFORE, 0) FROM TCH.PUBLIC.EXECUTION_LOG WHERE EXEC_ID = '7cbfb064-7652-4d0a-a10f-5977b3f43cf7' AND MODEL_NAME = 'r_room'
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:48:02.917342 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.303 seconds
+[0m12:48:02.928639 [info ] [Thread-2 (]: [END]   r_room | type=full | rows_after=787 | rows_added=787
+[0m12:48:02.928639 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:48:02.932982 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: UPDATE TCH.PUBLIC.EXECUTION_LOG
+  SET
+      ENDED_AT        = current_timestamp(),
+      STATUS          = 'SUCCESS',
+      ROW_COUNT_AFTER = 787,
+      ROWS_ADDED      = 787
+  WHERE EXEC_ID    = '7cbfb064-7652-4d0a-a10f-5977b3f43cf7'
+    AND MODEL_NAME = 'r_room'
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:48:03.330708 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.404 seconds
+[0m12:48:03.346673 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m12:48:03.346673 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM (
+        SELECT ROOM_NUM
+        FROM SOC.PUBLIC.r_room
+        GROUP BY ROOM_NUM
+        HAVING COUNT(*) > 1
+      )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m12:48:03.429054 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.093 seconds
+[0m12:48:03.429054 [info ] [Thread-2 (]: [OK] No duplicates on ROOM_NUM in r_room
+[0m12:48:03.482820 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '7cbfb064-7652-4d0a-a10f-5977b3f43cf7', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000110A8943F50>]}
+[0m12:48:03.485347 [info ] [Thread-2 (]: 1 of 1 OK created sql table model PUBLIC.r_room ................................ [[32mSUCCESS 787[0m in 3.90s]
+[0m12:48:03.485704 [debug] [Thread-2 (]: Finished running node model.smart_teem_dbt.r_room
+[0m12:48:03.485704 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m12:48:03.485704 [debug] [MainThread]: Connection 'list_SOC' was left open.
+[0m12:48:03.485704 [debug] [MainThread]: On list_SOC: Close
+[0m12:48:03.566395 [debug] [MainThread]: Connection 'list_SOC_PUBLIC' was left open.
+[0m12:48:03.568568 [debug] [MainThread]: On list_SOC_PUBLIC: Close
+[0m12:48:03.630783 [debug] [MainThread]: Connection 'model.smart_teem_dbt.r_room' was left open.
+[0m12:48:03.630783 [debug] [MainThread]: On model.smart_teem_dbt.r_room: Close
+[0m12:48:03.776405 [info ] [MainThread]: 
+[0m12:48:03.776405 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 5.74 seconds (5.74s).
+[0m12:48:03.776405 [debug] [MainThread]: Command end result
+[0m12:48:03.816349 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m12:48:03.824586 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m12:48:03.833188 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\run_results.json
+[0m12:48:03.833188 [info ] [MainThread]: 
+[0m12:48:03.833188 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m12:48:03.833188 [info ] [MainThread]: 
+[0m12:48:03.833188 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+[0m12:48:03.833188 [debug] [MainThread]: Command `dbt run` succeeded at 12:48:03.833188 after 7.54 seconds
+[0m12:48:03.833188 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000110A8919F40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000110AA88E990>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000110AA81F800>]}
+[0m12:48:03.833188 [debug] [MainThread]: Flushing usage events
+[0m12:48:04.868627 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m13:08:49.122097 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A0B4E2750>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A0C48BA10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A0873D3D0>]}
+
+
+============================== 13:08:49.132857 | 757e8372-99d0-4eb9-bcf6-d818f61bbc8b ==============================
+[0m13:08:49.132857 [info ] [MainThread]: Running with dbt=1.11.11
+[0m13:08:49.132857 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt run --select 4_soc.r_room', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\LAJNEF\\Documents\\P26\\NF26\\SMART_TEEM\\dbt\\logs'}
+[0m13:08:49.485840 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m13:08:49.485840 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m13:08:49.485840 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m13:08:49.782663 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '757e8372-99d0-4eb9-bcf6-d818f61bbc8b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A0E0AD820>]}
+[0m13:08:49.848697 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '757e8372-99d0-4eb9-bcf6-d818f61bbc8b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A0E90D730>]}
+[0m13:08:49.848697 [info ] [MainThread]: Registered adapter: snowflake=1.11.5
+[0m13:08:50.300438 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m13:08:50.436092 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m13:08:50.436092 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m13:08:50.436092 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m13:08:50.452067 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.smart_teem_dbt.2_wrk
+- models.smart_teem_dbt.1_stg
+- models.smart_teem_dbt.3_tch
+[0m13:08:50.489620 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '757e8372-99d0-4eb9-bcf6-d818f61bbc8b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A0EB2CC20>]}
+[0m13:08:50.578384 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m13:08:50.582414 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m13:08:50.594375 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '757e8372-99d0-4eb9-bcf6-d818f61bbc8b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A0F171610>]}
+[0m13:08:50.596406 [info ] [MainThread]: Found 1 model, 7 sources, 540 macros
+[0m13:08:50.596406 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '757e8372-99d0-4eb9-bcf6-d818f61bbc8b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A0C89A750>]}
+[0m13:08:50.596406 [info ] [MainThread]: 
+[0m13:08:50.596406 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m13:08:50.596406 [info ] [MainThread]: 
+[0m13:08:50.596406 [debug] [MainThread]: Acquiring new snowflake connection 'master'
+[0m13:08:50.596406 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC'
+[0m13:08:50.691993 [debug] [ThreadPool]: Using snowflake connection "list_SOC"
+[0m13:08:50.691993 [debug] [ThreadPool]: On list_SOC: show terse schemas in database SOC
+    limit 10000
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC"} */
+[0m13:08:50.691993 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:08:52.064179 [debug] [ThreadPool]: SQL status: SUCCESS 3 in 1.368 seconds
+[0m13:08:52.070211 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC_PUBLIC'
+[0m13:08:52.089052 [debug] [ThreadPool]: Using snowflake connection "list_SOC_PUBLIC"
+[0m13:08:52.089052 [debug] [ThreadPool]: On list_SOC_PUBLIC: show objects in SOC.PUBLIC
+    limit 10000
+    
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC_PUBLIC"} */;
+[0m13:08:52.089052 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:08:52.482899 [debug] [ThreadPool]: SQL status: SUCCESS 9 in 0.392 seconds
+[0m13:08:52.488894 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '757e8372-99d0-4eb9-bcf6-d818f61bbc8b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A106A2E10>]}
+[0m13:08:52.493949 [debug] [Thread-2 (]: Began running node model.smart_teem_dbt.r_room
+[0m13:08:52.493949 [info ] [Thread-2 (]: 1 of 1 START sql table model PUBLIC.r_room ..................................... [RUN]
+[0m13:08:52.496973 [debug] [Thread-2 (]: Acquiring new snowflake connection 'model.smart_teem_dbt.r_room'
+[0m13:08:52.496973 [debug] [Thread-2 (]: Began compiling node model.smart_teem_dbt.r_room
+[0m13:08:52.507012 [debug] [Thread-2 (]: Writing injected SQL for node "model.smart_teem_dbt.r_room"
+[0m13:08:52.507012 [debug] [Thread-2 (]: Began executing node model.smart_teem_dbt.r_room
+[0m13:08:52.536648 [info ] [Thread-2 (]: [START] r_room | type=full | rows_before=0
+[0m13:08:52.541497 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m13:08:52.541497 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: INSERT INTO TCH.PUBLIC.EXECUTION_LOG
+      (EXEC_ID, MODEL_NAME, STARTED_AT, STATUS, MATERIALIZATION_TYPE, ROW_COUNT_BEFORE)
+  VALUES (
+      '757e8372-99d0-4eb9-bcf6-d818f61bbc8b',
+      'r_room',
+      current_timestamp(),
+      'STARTED',
+      'full',
+      0
+  )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m13:08:52.541497 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m13:08:53.631092 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 1.089 seconds
+[0m13:08:53.652657 [debug] [Thread-2 (]: Writing runtime sql for node "model.smart_teem_dbt.r_room"
+[0m13:08:53.654668 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m13:08:53.654668 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: create or replace transient table SOC.PUBLIC.r_room
+    
+    
+    
+    as (-- Transform STG.PUBLIC.CHAMBRE into SOC.PUBLIC.R_ROOM.
+
+
+
+with source_chambre as (
+    select
+        NO_CHAMBRE,
+        NOM_CHAMBRE,
+        NO_ETAGE,
+        NOM_BATIMENT,
+        TYPE_CHAMBRE,
+        PRIX_JOUR,
+        DT_CREATION
+    from STG.PUBLIC.chambre
+)
+
+select
+    NO_CHAMBRE as ROOM_NUM,
+    NOM_CHAMBRE as ROOM_NAME,
+    NO_ETAGE as FLOR_NUM,
+    NOM_BATIMENT as BULD_NAME,
+    TYPE_CHAMBRE as ROOM_TYP,
+    PRIX_JOUR as ROOM_DAY_RATE,
+    DT_CREATION as CRTN_DT,
+    UUID_STRING() as EXEC_ID,
+    current_timestamp() as INSERTED_AT
+from source_chambre
+    )
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */;
+[0m13:08:54.349008 [debug] [Thread-2 (]: SQL status: SUCCESS 787 in 0.704 seconds
+[0m13:08:54.365221 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m13:08:54.365221 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m13:08:54.570035 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.197 seconds
+[0m13:08:54.574058 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m13:08:54.574058 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COALESCE(ROW_COUNT_BEFORE, 0) FROM TCH.PUBLIC.EXECUTION_LOG WHERE EXEC_ID = '757e8372-99d0-4eb9-bcf6-d818f61bbc8b' AND MODEL_NAME = 'r_room'
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m13:08:54.780213 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.204 seconds
+[0m13:08:54.782226 [info ] [Thread-2 (]: [END]   r_room | type=full | rows_after=787 | rows_added=787
+[0m13:08:54.787507 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m13:08:54.787507 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: UPDATE TCH.PUBLIC.EXECUTION_LOG
+  SET
+      ENDED_AT        = current_timestamp(),
+      STATUS          = 'SUCCESS',
+      ROW_COUNT_AFTER = 787,
+      ROWS_ADDED      = 787
+  WHERE EXEC_ID    = '757e8372-99d0-4eb9-bcf6-d818f61bbc8b'
+    AND MODEL_NAME = 'r_room'
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m13:08:55.521841 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.733 seconds
+[0m13:08:55.531901 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m13:08:55.531901 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM (
+        SELECT ROOM_NUM
+        FROM SOC.PUBLIC.r_room
+        GROUP BY ROOM_NUM
+        HAVING COUNT(*) > 1
+      )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m13:08:55.728360 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.195 seconds
+[0m13:08:55.730374 [info ] [Thread-2 (]: [OK] No duplicates on ROOM_NUM in r_room
+[0m13:08:55.771081 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '757e8372-99d0-4eb9-bcf6-d818f61bbc8b', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A0B8F3CE0>]}
+[0m13:08:55.773091 [info ] [Thread-2 (]: 1 of 1 OK created sql table model PUBLIC.r_room ................................ [[32mSUCCESS 787[0m in 3.27s]
+[0m13:08:55.775099 [debug] [Thread-2 (]: Finished running node model.smart_teem_dbt.r_room
+[0m13:08:55.777109 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m13:08:55.777109 [debug] [MainThread]: Connection 'list_SOC' was left open.
+[0m13:08:55.777109 [debug] [MainThread]: On list_SOC: Close
+[0m13:08:56.039139 [debug] [MainThread]: Connection 'list_SOC_PUBLIC' was left open.
+[0m13:08:56.041150 [debug] [MainThread]: On list_SOC_PUBLIC: Close
+[0m13:08:56.458543 [debug] [MainThread]: Connection 'model.smart_teem_dbt.r_room' was left open.
+[0m13:08:56.458543 [debug] [MainThread]: On model.smart_teem_dbt.r_room: Close
+[0m13:08:56.520698 [info ] [MainThread]: 
+[0m13:08:56.522741 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 5.92 seconds (5.92s).
+[0m13:08:56.524753 [debug] [MainThread]: Command end result
+[0m13:08:56.563737 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m13:08:56.565743 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m13:08:56.574357 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\run_results.json
+[0m13:08:56.574357 [info ] [MainThread]: 
+[0m13:08:56.578010 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m13:08:56.578586 [info ] [MainThread]: 
+[0m13:08:56.578586 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+[0m13:08:56.582066 [debug] [MainThread]: Command `dbt run` succeeded at 13:08:56.582066 after 7.79 seconds
+[0m13:08:56.582066 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A0C48BA10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A0929CB60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A0BD895E0>]}
+[0m13:08:56.582066 [debug] [MainThread]: Flushing usage events
+[0m13:08:57.703890 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m13:16:19.885633 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002098ED050A0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002098ED040B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002098ED04FE0>]}
+
+
+============================== 13:16:19.885633 | e1e5774f-4d78-4e54-bc5b-7e221bfc5e22 ==============================
+[0m13:16:19.885633 [info ] [MainThread]: Running with dbt=1.11.11
+[0m13:16:19.885633 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt run --select 4_soc.r_room', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\LAJNEF\\Documents\\P26\\NF26\\SMART_TEEM\\dbt\\logs'}
+[0m13:16:20.254288 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m13:16:20.254288 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m13:16:20.254288 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m13:16:20.576237 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'e1e5774f-4d78-4e54-bc5b-7e221bfc5e22', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020990E0BE90>]}
+[0m13:16:20.666265 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'e1e5774f-4d78-4e54-bc5b-7e221bfc5e22', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020990E9A3F0>]}
+[0m13:16:20.668275 [info ] [MainThread]: Registered adapter: snowflake=1.11.5
+[0m13:16:21.043769 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m13:16:21.199850 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 1 files changed.
+[0m13:16:21.199850 [debug] [MainThread]: Partial parsing: updated file: smart_teem_dbt://models\4_soc\r_room.sql
+[0m13:16:21.482045 [info ] [MainThread]: [START] r_room | type=full | rows_before=0
+[0m13:16:21.489607 [info ] [MainThread]: [END]   r_room | type=full | rows_after=0 | rows_added=0
+[0m13:16:21.640316 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.smart_teem_dbt.3_tch
+- models.smart_teem_dbt.2_wrk
+- models.smart_teem_dbt.1_stg
+[0m13:16:21.641014 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'e1e5774f-4d78-4e54-bc5b-7e221bfc5e22', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002099185C950>]}
+[0m13:16:21.740899 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m13:16:21.740899 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m13:16:21.740899 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'e1e5774f-4d78-4e54-bc5b-7e221bfc5e22', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000209918E8500>]}
+[0m13:16:21.740899 [info ] [MainThread]: Found 1 model, 7 sources, 540 macros
+[0m13:16:21.757096 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'e1e5774f-4d78-4e54-bc5b-7e221bfc5e22', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000209918EB0B0>]}
+[0m13:16:21.757096 [info ] [MainThread]: 
+[0m13:16:21.757096 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m13:16:21.757096 [info ] [MainThread]: 
+[0m13:16:21.757096 [debug] [MainThread]: Acquiring new snowflake connection 'master'
+[0m13:16:21.757096 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC'
+[0m13:16:21.842109 [debug] [ThreadPool]: Using snowflake connection "list_SOC"
+[0m13:16:21.842109 [debug] [ThreadPool]: On list_SOC: show terse schemas in database SOC
+    limit 10000
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC"} */
+[0m13:16:21.842109 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:16:23.916670 [debug] [ThreadPool]: SQL status: SUCCESS 3 in 2.068 seconds
+[0m13:16:23.923696 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC_PUBLIC'
+[0m13:16:23.939723 [debug] [ThreadPool]: Using snowflake connection "list_SOC_PUBLIC"
+[0m13:16:23.939723 [debug] [ThreadPool]: On list_SOC_PUBLIC: show objects in SOC.PUBLIC
+    limit 10000
+    
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC_PUBLIC"} */;
+[0m13:16:23.939723 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:16:25.168456 [debug] [ThreadPool]: SQL status: SUCCESS 10 in 1.228 seconds
+[0m13:16:25.174715 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'e1e5774f-4d78-4e54-bc5b-7e221bfc5e22', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020991684830>]}
+[0m13:16:25.178897 [debug] [Thread-2 (]: Began running node model.smart_teem_dbt.r_room
+[0m13:16:25.178897 [info ] [Thread-2 (]: 1 of 1 START sql table model PUBLIC.r_room ..................................... [RUN]
+[0m13:16:25.180910 [debug] [Thread-2 (]: Acquiring new snowflake connection 'model.smart_teem_dbt.r_room'
+[0m13:16:25.180910 [debug] [Thread-2 (]: Began compiling node model.smart_teem_dbt.r_room
+[0m13:16:25.190705 [debug] [Thread-2 (]: Writing injected SQL for node "model.smart_teem_dbt.r_room"
+[0m13:16:25.193729 [debug] [Thread-2 (]: Began executing node model.smart_teem_dbt.r_room
+[0m13:16:25.215313 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m13:16:25.217326 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m13:16:25.217326 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m13:16:31.536067 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 6.319 seconds
+[0m13:16:31.536067 [info ] [Thread-2 (]: [START] r_room | type=full | rows_before=787
+[0m13:16:31.536067 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m13:16:31.536067 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: INSERT INTO TCH.PUBLIC.EXECUTION_LOG
+      (EXEC_ID, MODEL_NAME, STARTED_AT, STATUS, MATERIALIZATION_TYPE, ROW_COUNT_BEFORE)
+  VALUES (
+      'e1e5774f-4d78-4e54-bc5b-7e221bfc5e22',
+      'r_room',
+      current_timestamp(),
+      'STARTED',
+      'full',
+      787
+  )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m13:16:35.194732 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 3.652 seconds
+[0m13:16:35.216575 [debug] [Thread-2 (]: Writing runtime sql for node "model.smart_teem_dbt.r_room"
+[0m13:16:35.218586 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m13:16:35.218586 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: create or replace transient table SOC.PUBLIC.r_room
+    
+    
+    
+    as (-- Transform STG.PUBLIC.CHAMBRE into SOC.PUBLIC.R_ROOM.
+
+
+
+with source_chambre as (
+    select
+        NO_CHAMBRE,
+        NOM_CHAMBRE,
+        NO_ETAGE,
+        NOM_BATIMENT,
+        TYPE_CHAMBRE,
+        PRIX_JOUR,
+        DT_CREATION
+    from STG.PUBLIC.chambre
+)
+
+select INVALID_KEYWORD 
+    NO_CHAMBRE as ROOM_NUM,
+    NOM_CHAMBRE as ROOM_NAME,
+    NO_ETAGE as FLOR_NUM,
+    NOM_BATIMENT as BULD_NAME,
+    TYPE_CHAMBRE as ROOM_TYP,
+    PRIX_JOUR as ROOM_DAY_RATE,
+    DT_CREATION as CRTN_DT,
+    UUID_STRING() as EXEC_ID,
+    current_timestamp() as INSERTED_AT
+from source_chambre
+    )
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */;
+[0m13:16:35.926131 [debug] [Thread-2 (]: Snowflake adapter: Snowflake query id: 01c4d844-0001-cfda-0002-89ea000543ea
+[0m13:16:35.928147 [debug] [Thread-2 (]: Snowflake adapter: Snowflake error: 001003 (42000): SQL compilation error:
+syntax error line 22 at position 15 unexpected 'as'.
+[0m13:16:35.932173 [debug] [Thread-2 (]: Database Error in model r_room (models\4_soc\r_room.sql)
+  001003 (42000): SQL compilation error:
+  syntax error line 22 at position 15 unexpected 'as'.
+  compiled code at target\run\smart_teem_dbt\models\4_soc\r_room.sql
+[0m13:16:35.934186 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'e1e5774f-4d78-4e54-bc5b-7e221bfc5e22', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002098DDE3D70>]}
+[0m13:16:35.936199 [error] [Thread-2 (]: 1 of 1 ERROR creating sql table model PUBLIC.r_room ............................ [[31mERROR[0m in 10.75s]
+[0m13:16:35.938340 [debug] [Thread-2 (]: Finished running node model.smart_teem_dbt.r_room
+[0m13:16:35.938340 [debug] [Thread-5 (]: Marking all children of 'model.smart_teem_dbt.r_room' to be skipped because of status 'error'.  Reason: Database Error in model r_room (models\4_soc\r_room.sql)
+  001003 (42000): SQL compilation error:
+  syntax error line 22 at position 15 unexpected 'as'.
+  compiled code at target\run\smart_teem_dbt\models\4_soc\r_room.sql.
+[0m13:16:35.940353 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m13:16:35.940353 [debug] [MainThread]: Connection 'list_SOC' was left open.
+[0m13:16:35.940353 [debug] [MainThread]: On list_SOC: Close
+[0m13:16:36.239862 [debug] [MainThread]: Connection 'list_SOC_PUBLIC' was left open.
+[0m13:16:36.241875 [debug] [MainThread]: On list_SOC_PUBLIC: Close
+[0m13:16:36.501770 [debug] [MainThread]: Connection 'model.smart_teem_dbt.r_room' was left open.
+[0m13:16:36.501770 [debug] [MainThread]: On model.smart_teem_dbt.r_room: Close
+[0m13:16:36.557957 [info ] [MainThread]: 
+[0m13:16:36.557957 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 14.80 seconds (14.80s).
+[0m13:16:36.570830 [debug] [MainThread]: Command end result
+[0m13:16:36.689186 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m13:16:36.699085 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m13:16:36.706874 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\run_results.json
+[0m13:16:36.706874 [info ] [MainThread]: 
+[0m13:16:36.708885 [info ] [MainThread]: [31mCompleted with 1 error, 0 partial successes, and 0 warnings:[0m
+[0m13:16:36.708885 [info ] [MainThread]: 
+[0m13:16:36.708885 [error] [MainThread]: [31mFailure in model r_room (models\4_soc\r_room.sql)[0m
+[0m13:16:36.708885 [error] [MainThread]:   Database Error in model r_room (models\4_soc\r_room.sql)
+  001003 (42000): SQL compilation error:
+  syntax error line 22 at position 15 unexpected 'as'.
+  compiled code at target\run\smart_teem_dbt\models\4_soc\r_room.sql
+[0m13:16:36.710894 [info ] [MainThread]: 
+[0m13:16:36.710894 [info ] [MainThread]:   compiled code at target\compiled\smart_teem_dbt\models\4_soc\r_room.sql
+[0m13:16:36.710894 [info ] [MainThread]: 
+[0m13:16:36.710894 [info ] [MainThread]: Done. PASS=0 WARN=0 ERROR=1 SKIP=0 NO-OP=0 TOTAL=1
+[0m13:16:36.712904 [debug] [MainThread]: Command `dbt run` failed at 13:16:36.712904 after 17.18 seconds
+[0m13:16:36.712904 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020992DF1490>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000020992C66360>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002098DE09340>]}
+[0m13:16:36.712904 [debug] [MainThread]: Flushing usage events
+[0m13:16:39.788996 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m13:19:30.850535 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013217C327E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013217B5BE30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013217759C40>]}
+
+
+============================== 13:19:30.850535 | a36ba29f-181f-4ff5-a320-0ec1d551ba29 ==============================
+[0m13:19:30.850535 [info ] [MainThread]: Running with dbt=1.11.11
+[0m13:19:30.850535 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'invocation_command': 'dbt run --select r_room', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\LAJNEF\\Documents\\P26\\NF26\\SMART_TEEM\\dbt\\logs'}
+[0m13:19:31.253721 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m13:19:31.253721 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m13:19:31.255734 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m13:19:31.576099 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'a36ba29f-181f-4ff5-a320-0ec1d551ba29', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001321A7730E0>]}
+[0m13:19:31.667559 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'a36ba29f-181f-4ff5-a320-0ec1d551ba29', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001321A6E7D70>]}
+[0m13:19:31.669569 [info ] [MainThread]: Registered adapter: snowflake=1.11.5
+[0m13:19:32.035878 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m13:19:32.191303 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 3 files changed.
+[0m13:19:32.208620 [debug] [MainThread]: Partial parsing: updated file: smart_teem_dbt://macros\log_execution_start.sql
+[0m13:19:32.208620 [debug] [MainThread]: Partial parsing: updated file: smart_teem_dbt://macros\log_execution_end.sql
+[0m13:19:32.211392 [debug] [MainThread]: Partial parsing: updated file: smart_teem_dbt://models\4_soc\r_room.sql
+[0m13:19:32.666394 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 3 unused configuration paths:
+- models.smart_teem_dbt.2_wrk
+- models.smart_teem_dbt.3_tch
+- models.smart_teem_dbt.1_stg
+[0m13:19:32.684140 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'a36ba29f-181f-4ff5-a320-0ec1d551ba29', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001321AEC85F0>]}
+[0m13:19:32.779278 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m13:19:32.783002 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m13:19:32.795996 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'a36ba29f-181f-4ff5-a320-0ec1d551ba29', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001321AF368D0>]}
+[0m13:19:32.795996 [info ] [MainThread]: Found 1 model, 7 sources, 540 macros
+[0m13:19:32.798006 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'a36ba29f-181f-4ff5-a320-0ec1d551ba29', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001321AC295E0>]}
+[0m13:19:32.798006 [info ] [MainThread]: 
+[0m13:19:32.798006 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m13:19:32.798006 [info ] [MainThread]: 
+[0m13:19:32.798006 [debug] [MainThread]: Acquiring new snowflake connection 'master'
+[0m13:19:32.798006 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC'
+[0m13:19:32.890083 [debug] [ThreadPool]: Using snowflake connection "list_SOC"
+[0m13:19:32.890083 [debug] [ThreadPool]: On list_SOC: show terse schemas in database SOC
+    limit 10000
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC"} */
+[0m13:19:32.890083 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:19:34.121884 [debug] [ThreadPool]: SQL status: SUCCESS 3 in 1.229 seconds
+[0m13:19:34.125898 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_SOC_PUBLIC'
+[0m13:19:34.141955 [debug] [ThreadPool]: Using snowflake connection "list_SOC_PUBLIC"
+[0m13:19:34.141955 [debug] [ThreadPool]: On list_SOC_PUBLIC: show objects in SOC.PUBLIC
+    limit 10000
+    
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "connection_name": "list_SOC_PUBLIC"} */;
+[0m13:19:34.141955 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:19:34.535300 [debug] [ThreadPool]: SQL status: SUCCESS 10 in 0.392 seconds
+[0m13:19:34.539323 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'a36ba29f-181f-4ff5-a320-0ec1d551ba29', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001321AB501D0>]}
+[0m13:19:34.546057 [debug] [Thread-2 (]: Began running node model.smart_teem_dbt.r_room
+[0m13:19:34.546771 [info ] [Thread-2 (]: 1 of 1 START sql table model PUBLIC.r_room ..................................... [RUN]
+[0m13:19:34.546771 [debug] [Thread-2 (]: Acquiring new snowflake connection 'model.smart_teem_dbt.r_room'
+[0m13:19:34.548780 [debug] [Thread-2 (]: Began compiling node model.smart_teem_dbt.r_room
+[0m13:19:34.557991 [debug] [Thread-2 (]: Writing injected SQL for node "model.smart_teem_dbt.r_room"
+[0m13:19:34.558498 [debug] [Thread-2 (]: Began executing node model.smart_teem_dbt.r_room
+[0m13:19:34.581191 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m13:19:34.583197 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m13:19:34.583197 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m13:19:34.953409 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.371 seconds
+[0m13:19:34.957436 [info ] [Thread-2 (]: [START] r_room | type=full | rows_before=787
+[0m13:19:34.959447 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m13:19:34.959447 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: INSERT INTO TCH.PUBLIC.EXECUTION_LOG
+      (EXEC_ID, MODEL_NAME, STARTED_AT, STATUS, MATERIALIZATION_TYPE, ROW_COUNT_BEFORE)
+  VALUES (
+      'a36ba29f-181f-4ff5-a320-0ec1d551ba29',
+      'r_room',
+      current_timestamp(),
+      'STARTED',
+      'full',
+      787
+  )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m13:19:36.308402 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 1.350 seconds
+[0m13:19:36.332285 [debug] [Thread-2 (]: Writing runtime sql for node "model.smart_teem_dbt.r_room"
+[0m13:19:36.335422 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m13:19:36.335931 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: create or replace transient table SOC.PUBLIC.r_room
+    
+    
+    
+    as (-- Transform STG.PUBLIC.CHAMBRE into SOC.PUBLIC.R_ROOM.
+
+
+
+with source_chambre as (
+    select
+        NO_CHAMBRE,
+        NOM_CHAMBRE,
+        NO_ETAGE,
+        NOM_BATIMENT,
+        TYPE_CHAMBRE,
+        PRIX_JOUR,
+        DT_CREATION
+    from STG.PUBLIC.chambre
+)
+select
+    NO_CHAMBRE as ROOM_NUM,
+    NOM_CHAMBRE as ROOM_NAME,
+    NO_ETAGE as FLOR_NUM,
+    NOM_BATIMENT as BULD_NAME,
+    TYPE_CHAMBRE as ROOM_TYP,
+    PRIX_JOUR as ROOM_DAY_RATE,
+    DT_CREATION as CRTN_DT,
+    UUID_STRING() as EXEC_ID,
+    current_timestamp() as INSERTED_AT
+from source_chambre
+    )
+
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */;
+[0m13:19:37.251088 [debug] [Thread-2 (]: SQL status: SUCCESS 787 in 0.915 seconds
+[0m13:19:37.255627 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m13:19:37.255627 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM SOC.PUBLIC.r_room
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m13:19:37.565680 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.309 seconds
+[0m13:19:37.567693 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m13:19:37.567693 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COALESCE(ROW_COUNT_BEFORE, 0) FROM TCH.PUBLIC.EXECUTION_LOG WHERE EXEC_ID = 'a36ba29f-181f-4ff5-a320-0ec1d551ba29' AND MODEL_NAME = 'r_room'
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m13:19:37.869246 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.300 seconds
+[0m13:19:37.873283 [info ] [Thread-2 (]: [END]   r_room | type=full | rows_after=787 | rows_added=787
+[0m13:19:37.878006 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m13:19:37.878006 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: UPDATE TCH.PUBLIC.EXECUTION_LOG
+  SET
+      ENDED_AT        = current_timestamp(),
+      STATUS          = 'SUCCESS',
+      ROW_COUNT_AFTER = 787,
+      ROWS_ADDED      = 787
+  WHERE EXEC_ID    = 'a36ba29f-181f-4ff5-a320-0ec1d551ba29'
+    AND MODEL_NAME = 'r_room'
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m13:19:38.295004 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.417 seconds
+[0m13:19:38.300038 [debug] [Thread-2 (]: Using snowflake connection "model.smart_teem_dbt.r_room"
+[0m13:19:38.300038 [debug] [Thread-2 (]: On model.smart_teem_dbt.r_room: SELECT COUNT(*) FROM (
+        SELECT ROOM_NUM
+        FROM SOC.PUBLIC.r_room
+        GROUP BY ROOM_NUM
+        HAVING COUNT(*) > 1
+      )
+/* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "smart_teem", "target_name": "dev", "node_id": "model.smart_teem_dbt.r_room"} */
+[0m13:19:38.610570 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.309 seconds
+[0m13:19:38.612583 [info ] [Thread-2 (]: [OK] No duplicates on ROOM_NUM in r_room
+[0m13:19:38.651283 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'a36ba29f-181f-4ff5-a320-0ec1d551ba29', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000132174EFF80>]}
+[0m13:19:38.653287 [info ] [Thread-2 (]: 1 of 1 OK created sql table model PUBLIC.r_room ................................ [[32mSUCCESS 787[0m in 4.10s]
+[0m13:19:38.657447 [debug] [Thread-2 (]: Finished running node model.smart_teem_dbt.r_room
+[0m13:19:38.659484 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m13:19:38.659484 [debug] [MainThread]: Connection 'list_SOC' was left open.
+[0m13:19:38.661804 [debug] [MainThread]: On list_SOC: Close
+[0m13:19:38.819059 [debug] [MainThread]: Connection 'list_SOC_PUBLIC' was left open.
+[0m13:19:38.820070 [debug] [MainThread]: On list_SOC_PUBLIC: Close
+[0m13:19:39.027556 [debug] [MainThread]: Connection 'model.smart_teem_dbt.r_room' was left open.
+[0m13:19:39.027556 [debug] [MainThread]: On model.smart_teem_dbt.r_room: Close
+[0m13:19:39.759666 [info ] [MainThread]: 
+[0m13:19:39.759666 [info ] [MainThread]: Finished running 1 table model in 0 hours 0 minutes and 6.96 seconds (6.96s).
+[0m13:19:39.761675 [debug] [MainThread]: Command end result
+[0m13:19:39.882295 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\manifest.json
+[0m13:19:39.889895 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\semantic_manifest.json
+[0m13:19:39.896675 [debug] [MainThread]: Wrote artifact RunExecutionResult to C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\dbt\target\run_results.json
+[0m13:19:39.896675 [info ] [MainThread]: 
+[0m13:19:39.898193 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m13:19:39.898193 [info ] [MainThread]: 
+[0m13:19:39.898193 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+[0m13:19:39.898193 [debug] [MainThread]: Command `dbt run` succeeded at 13:19:39.898193 after 9.32 seconds
+[0m13:19:39.898193 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013217518EC0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013217759C40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001321C50DD30>]}
+[0m13:19:39.898193 [debug] [MainThread]: Flushing usage events
+[0m13:19:43.307981 [debug] [MainThread]: An error was encountered while trying to flush usage events

@@ -1,5 +1,10 @@
--- models/marts/soc/r_room.sql
 -- Transform STG.PUBLIC.CHAMBRE into SOC.PUBLIC.R_ROOM.
+
+{{
+  config(
+    post_hook=["{{ check_duplicates('ROOM_NUM') }}"]
+  )
+}}
 
 with source_chambre as (
     select
@@ -12,7 +17,6 @@ with source_chambre as (
         DT_CREATION
     from {{ source('stg', 'chambre') }}
 )
-
 select
     NO_CHAMBRE as ROOM_NUM,
     NOM_CHAMBRE as ROOM_NAME,
