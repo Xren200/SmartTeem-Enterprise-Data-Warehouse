@@ -158,166 +158,173 @@ Through database querying and trace analysis, we confirmed that **exactly 1,510 
 2. **Resolution in SOC (Lot 2.3):** These 1,510 duplicate records will be filtered, deduplicated, and resolved into Slowly Changing Dimensions (SCD Type 2) during the **Core Warehouse Layer (SOC)** transformation stage in **Lot 2.3**, utilizing SQL window functions (`ROW_NUMBER() OVER (PARTITION BY ID_PATIENT ORDER BY TS_MAJ_PATIENT DESC)`) or `DISTINCT` modifiers.
 
 
-===============================================================================
--------------------------------- last update: 03 june-----------------------------
-===============================================================================
-
-
-
-
-
-
-
-
-
-
-
-
 ## Lot 2.3 - Data Warehouse Loading (Part 1)
-This phase transforms loaded data and populates the data warehouse tables using dbt.
+This phase transforms the staged data and populates the warehouse (`WRK` then `SOC`) using **dbt Core**, with a full execution-audit framework recorded in `TCH`.
 
 ### Objectives
-- Implement execution tracking macros for each process.
-- Run start and end actions inside each model.
-- Develop SQL models to populate `WRK` and `SOC` tables.
+- Implement execution-tracking macros that run at the **start** and **end** of every model.
+- Populate `WRK` (cleaning / deduplication) and `SOC` (reference tables) with dbt models.
+- Record execution history — rows, status, duplicates, failures — in `TCH.PUBLIC.EXECUTION_LOG`.
 
-### Target tables
-- `ROOM`
-- `PARTY`
-- `MEDICINE`
+### Target tables (Part 1)
+| Logical name | SOC table | Source | Source perimeter |
+|---|---|---|---|
+| `ROOM` | `SOC.PUBLIC.R_ROOM` | `STG.CHAMBRE` | full |
+| `PARTY` | `SOC.PUBLIC.R_PART` | `STG.PATIENT` (+ `STG.PERSONNEL`) | delta |
+| `MEDICINE` | `SOC.PUBLIC.R_MEDC` | `STG.MEDICAMENT` | full |
 
 ### Best practices
-- Use clear and well-documented scripts.
-- Prefer reproducible and easy-to-repeat processes.
-- Handle errors and record execution history.
+- Clear, documented models and macros.
+- Reproducible / idempotent runs.
+- Errors and execution history recorded.
 
---- 
+---
+
+### dbt project layout
+```
+dbt/
+├── dbt_project.yml
+├── profiles.yml                   # Snowflake creds read from env vars (env_var)
+├── macros/
+│   ├── generate_schema_name.sql   # returns schema as-is (avoids PUBLIC_PUBLIC)
+│   ├── log_execution_start.sql    # pre-hook
+│   ├── log_execution_end.sql      # post-hook #1
+│   ├── check_duplicates.sql       # post-hook #2 (per model)
+│   └── finalize_audit.sql         # on-run-end: failure sweep
+└── models/
+    ├── 1_stg/   → database STG, materialized view
+    ├── 2_wrk/   → database WRK, materialized table         (cleaning / dedup)
+    ├── 3_tch/   → database TCH, derived audit models       (optional, parallel layer)
+    └── 4_soc/   → database SOC, materialized incremental   (reference tables)
+        ├── r_room.sql / r_room.yml
+        ├── r_part.sql
+        └── r_medc.sql
+```
+
+### Layer → database → materialization (and why)
+The materialization per layer enforces the Lot 2.1 install rule **inside dbt**:
+
+| Layer | Database | Materialization | dbt run behaviour | Install rule honoured |
+|---|---|---|---|---|
+| `1_stg` | STG | `view` | recomputed each run | views over the ingested tables |
+| `2_wrk` | WRK | `table` | `CREATE OR REPLACE` each run | "STG and WRK tables are recreated" |
+| `4_soc` | SOC | `incremental` | INSERT / MERGE into the existing table | "SOC tables are not recreated if they exist" |
+| `3_tch` | TCH | `table` (derived only) | recomputed summaries over the logs | base log tables stay install-managed |
+
+**Why SOC is `incremental`, never `table`:** a `table` materialization does `CREATE OR REPLACE`, which would recreate the SOC tables on every run — wiping data and dropping the PK / NOT NULL / DEFAULT defined by `install_sid.py`, in direct contradiction with the install rule. `incremental` writes *into* the table that `install_sid.py` created.
+- **Full source → `incremental` + `merge`** on the business key (`R_ROOM` on `ROOM_NUM`, `R_MEDC` on `MEDC_ID`): upserts without recreating the table. The model **must** declare `unique_key` and must deduplicate its input (see below), otherwise the merge sees several source rows for one key.
+- **Delta source → `incremental` + `append`** with an `is_incremental()` guard (`R_PART`): inserts only keys not already present.
+
+> ⚠️ **Never run `dbt run --full-refresh` on SOC.** `--full-refresh` overrides `incremental` and performs exactly the destructive `CREATE OR REPLACE` the install rule forbids.
+
+**TCH is a parallel technical layer**, not a stage in STG→WRK→SOC. The base log tables (`SID_INSTALLATION_LOG`, `EXECUTION_LOG`, `LOAD_LOG`) are created once by `install_sid.py` and written only by the macros below — they are **never** dbt models. Any model placed in `3_tch` is a *derived* summary (recomputable from the logs), so a `table` materialization there wipes nothing irreplaceable and is fine.
+
+### Cleaning & deduplication (WRK)
+Per the Lot 2.2 data-quality discovery (1,510 duplicate raw patient rows), duplicates are resolved in the **WRK** (silver) layer, not in SOC. The canonical pattern keeps the most recent row per business key:
+```sql
+qualify row_number() over (partition by ID_PATIENT order by TS_MAJ_PATIENT desc) = 1
+```
+SOC then trusts its WRK input. `check_duplicates` on a SOC model is therefore a **last-line assertion** that should never fire in normal operation.
+
+---
 
 ### Execution-Tracking Macros
 
-#### Prerequisites — re-execute `install_sid.py`
+#### `TCH.PUBLIC.EXECUTION_LOG` — schema
 
-`TCH.PUBLIC.EXECUTION_LOG` was originally created with 6 columns. The tracking macros need 5 additional columns:
+The tracking macros require five columns in addition to the original six. They are added by `lot2/sql/TCH_tables.sql`, which contains **both** the full `CREATE TABLE IF NOT EXISTS` (fresh environments) **and** idempotent `ALTER TABLE … ADD COLUMN IF NOT EXISTS` migrations (already-deployed environments):
 
-| New column | Type | Purpose |
+| Column | Type | Purpose |
 |---|---|---|
-| `MATERIALIZATION_TYPE` | VARCHAR(20) | `'full'` or `'delta'` — type of perimeter for the executed operation (is it a full rebuild overwriting the given table or an update applied to certain rows ?) drives the `ROWS_ADDED` formula |
-| `ROW_COUNT_BEFORE` | INTEGER | Rows in the target table **before** the model ran |
-| `ROW_COUNT_AFTER` | INTEGER | Rows in the target table **after** the model ran |
-| `ROWS_ADDED` | INTEGER | See formula below |
-| `DUPLICATE_COUNT` | INTEGER | Null when clean; set when duplicates (same primary keys) are found |
+| `MATERIALIZATION_TYPE` | VARCHAR(20) | the **dbt materialization** (`view` / `table` / `incremental`), read from `config.get('materialized')`. Drives the `ROWS_ADDED` formula. |
+| `ROW_COUNT_BEFORE` | INTEGER | rows in the target **before** the model ran (informational) |
+| `ROW_COUNT_AFTER` | INTEGER | rows in the target **after** the model ran |
+| `ROWS_ADDED` | INTEGER | see formula below |
+| `DUPLICATE_COUNT` | INTEGER | NULL when clean; set when duplicate keys are found |
 
-`lot2/sql/TCH_tables.sql` has been updated with both the new `CREATE TABLE` definition (for brand-new environments) **and** `ALTER TABLE … ADD COLUMN IF NOT EXISTS` statements (for existing environments). Re-running `install_sid.py` executes this file and applies all changes safely:
-
+Re-run the installer once to apply the migration (the `IF NOT EXISTS` guards make it safe to repeat, and it never recreates the table):
 ```powershell
-# From the project root, with .venv active (python -m venv .venv)
 python lot2\install_sid.py
 ```
-
-> The `IF NOT EXISTS` guard makes every `ALTER` idempotent — running it on an already-migrated table is harmless.
-
 ---
 
-#### Step-by-step reasoning behind each macro
+#### `log_execution_start` — pre-hook
+**File:** `dbt/macros/log_execution_start.sql`
+**Fires:** before every model carrying the audit hooks (`2_wrk`, `3_tch`, `4_soc`).
 
-##### `log_execution_start` — pre-hook
+1. **Read the materialization** — `config.get('materialized', 'table')` — and record it in `MATERIALIZATION_TYPE`. The `'table'` argument is only a never-reached fallback (dbt always resolves a materialization).
+2. **Existence guard** — `adapter.get_relation(...)`. On the first run (or after a manual `DROP`) the target may not exist; the guard skips the `COUNT(*)` and sets `ROW_COUNT_BEFORE = 0` instead of crashing.
+3. **Count rows before** (informational only — `ROWS_ADDED` is derived in the post-hook).
+4. **`{% if execute %}` guard** so `run_query()` does not run at parse time (`dbt compile` would otherwise crash).
+5. **INSERT a `STARTED` row** keyed by `(invocation_id, model_name)`. `invocation_id` is the UUID dbt generates once per `dbt run`; the post-hook UPDATEs this exact row.
+6. **Print `[START]`** to the terminal: `[START] <model> | mat=<materialization> | rows_before=<N>`.
 
-**File:** `dbt/macros/log_execution_start.sql`  
-**Fires:** Before each model materializes (global hook on `2_wrk`, `3_tch`, `4_soc` layers).
+#### `log_execution_end` — post-hook #1
+**File:** `dbt/macros/log_execution_end.sql`
+**Fires:** after the model materializes, before `check_duplicates`.
 
-**Step-by-step reasoning:**
+1. **Count rows after** (the table now exists and is built).
+2. **Compute `ROWS_ADDED` in Jinja**, branching on the materialization:
 
-1. **Read operation perimeter** (`(config.get('meta') or {}).get('operation_perimeter', 'full')`): reads `operation_perimeter` from `config.meta`, declared via `+meta: {operation_perimeter: full}` in `dbt_project.yml`. `meta` is the dbt-sanctioned home for custom config keys — top-level custom keys trigger a deprecation warning in dbt 1.x.
-
-2. **Check whether the target table already exists** (`adapter.get_relation(...)`): on the very first `dbt run`, the target table does not exist yet. Without this guard, `SELECT COUNT(*) FROM SOC.PUBLIC.R_ROOM` would throw a "table not found" error and abort. If the relation is absent, `ROW_COUNT_BEFORE = 0`.
-
-3. **Count rows before** (`run_query("SELECT COUNT(*) FROM " ~ this)`): captures the state of the table *before* dbt touches it. For a full operation, this is the row count of the old version about to be replaced.
-
-4. **Guard with `{% if execute %}`**: dbt parses all macros twice — once to compile, once to execute. `run_query()` must only run during execution, not parse time. Without this guard, `dbt compile` would crash.
-
-5. **Insert a `STARTED` row** keyed by `(invocation_id, model_name)`: `invocation_id` is a UUID dbt generates once per `dbt run` command, shared across all models in that run. Combined with `model_name`, the pair uniquely identifies this model's execution. The post-hook macros `UPDATE` this exact row — no orphan rows, single source of truth.
-
-6. **Print `[START]` to the terminal**: a `{% do log(...) %}` call prints `[START] <model> | type=<mat_type> | rows_before=<N>` before the model SQL executes, for immediate visibility during `dbt run`.
-
----
-
-##### `log_execution_end` — post-hook #1
-
-**File:** `dbt/macros/log_execution_end.sql`  
-**Fires:** After the model materializes, before `check_duplicates`.
-
-**Step-by-step reasoning:**
-
-1. **Count rows after** (`run_query("SELECT COUNT(*) FROM " ~ this)`): the target table now exists and is fully built. No `adapter.get_relation` guard needed here.
-
-2. **UPDATE, not INSERT**: the pre-hook already wrote the row. Updating it avoids orphan rows and keeps one record per model execution.
-
-3. **Read `ROW_COUNT_BEFORE` and compute `ROWS_ADDED` in Jinja**: a SELECT fetches `ROW_COUNT_BEFORE` from the row already written by the pre-hook, then `ROWS_ADDED` is computed before any SQL is sent:
-
-   | Operation type | `ROWS_ADDED` formula | Meaning |
+   | Materialization | `ROWS_ADDED` formula | Meaning |
    |---|---|---|
-   | `full` | `ROW_COUNT_AFTER` | Total rows loaded in the full rebuild |
-   | `delta` | `ROW_COUNT_AFTER − ROW_COUNT_BEFORE` | Net new rows appended |
+   | `incremental` | `ROW_COUNT_AFTER − ROW_COUNT_BEFORE` | net new rows this run |
+   | `table` / `view` | `ROW_COUNT_AFTER` | total rows in the full rebuild |
 
-   The UPDATE then uses `{{ rows_added }}` directly — no SQL CASE expression needed.
+3. **Caveat (merge):** for an incremental **merge** model, `AFTER − BEFORE` counts only *net* inserts and **misses updated rows** (an update does not change the row count). For an **append** model it is exact. The fully robust alternative is `COUNT(*) WHERE EXEC_ID = invocation_id`, which also captures merge-updates because the merge re-stamps them with the current run's id — adopt it if counting updates matters.
+4. **UPDATE** the `STARTED` row → `STATUS='SUCCESS'`, `ROW_COUNT_AFTER`, `ROWS_ADDED`.
+5. **Print `[END]`**: `[END] <model> | mat=<materialization> | rows_after=<M> | rows_added=<K>`.
 
-4. **Print `[END]` to the terminal**: prints `[END] <model> | type=<mat_type> | rows_after=<M> | rows_added=<K>` before the UPDATE executes.
+#### `check_duplicates` — post-hook #2 (per model)
+**File:** `dbt/macros/check_duplicates.sql`
+**Fires:** after `log_execution_end`, configured per model via `{{ config(post_hook=[...]) }}`.
 
-5. **Implicit failure signal**: if the model itself fails, dbt does not run post-hooks. The `STARTED` row written by `log_execution_start` will never be updated. A row stuck at `STATUS = 'STARTED'` with no `ENDED_AT` is an unambiguous failure marker.
+1. Takes `key_column` as an argument (the PK differs per model — `ROOM_NUM`, `MEDC_ID`, …), so it cannot be a global hook.
+2. Runs `GROUP BY key_column HAVING COUNT(*) > 1`; the outer `COUNT(*)` returns the number of duplicate **key values**.
+3. **Duplicates found** → `[WARNING]` to the console, overwrite `STATUS='WARNING'` and set `DUPLICATE_COUNT`. **Clean** → `[OK]`, log unchanged.
+4. **Must run after `log_execution_end`** so its `WARNING` overrides the `SUCCESS` written first (post-hook ordering: project-level hooks run before model-level hooks). This ordering dependency is a known fragility — kept for simplicity; the alternative is to compute the status once inside `log_execution_end`.
+5. `{% if execute %}` guard (same reason as above).
 
----
+#### `finalize_audit` — on-run-end (failure capture)
+**File:** `dbt/macros/finalize_audit.sql`
+**Fires:** once, after all models, via `on-run-end: ["{{ finalize_audit() }}"]` in `dbt_project.yml`.
 
-##### `check_duplicates` — post-hook #2 (per-model)
+When a model fails, dbt does not run its post-hooks, so its `EXECUTION_LOG` row stays at `STATUS='STARTED'`. `finalize_audit` sweeps the log at the end of the run and sets any row still `STARTED` to `STATUS='FAILED'` with an `ENDED_AT`. This converts a failure from an *implicit* signal (a stuck `STARTED`) into an *explicit* `FAILED`.
 
-**File:** `dbt/macros/check_duplicates.sql`  
-**Fires:** After `log_execution_end`, configured per model via `{{ config(post_hook=[...]) }}`.
-
-**Step-by-step reasoning:**
-
-1. **Takes `key_column` as argument**: the primary key differs per model (`ROOM_NUM` for `r_room`, `ID_PATIENT` for a future patient model, etc.). A global hook cannot know this — it must be declared per model.
-
-2. **Runs a `GROUP BY … HAVING COUNT(*) > 1` subquery**: counts groups that appear more than once. This is the canonical SQL duplicate detection pattern. The outer `COUNT(*)` returns the number of distinct duplicate key values (not the total number of duplicate rows).
-
-3. **Two outcomes**:
-   - **Duplicates found**: emits `[WARNING]` to the dbt console (visible in `dbt run` output) and overwrites `STATUS = 'WARNING'` + sets `DUPLICATE_COUNT` in `EXECUTION_LOG`.
-   - **Clean**: emits `[OK]` to the console; `EXECUTION_LOG` is left at `STATUS = 'SUCCESS'`.
-
-4. **Must run after `log_execution_end`**: if the order were reversed, `log_execution_end` would overwrite `STATUS = 'WARNING'` back to `'SUCCESS'`. Running second, the warning correctly overrides success.
-
-5. **`{% if execute %}` guard**: same reason as in `log_execution_start` — `run_query()` must not execute at parse time.
+> Scope: `finalize_audit` should filter on the current `invocation_id` so a concurrent run's in-flight rows are never touched. With `threads: 1` and no parallel runs this is moot, but keep it in mind if you scale up.
 
 ---
 
-#### Full hook execution order for `r_room`
-
+#### Full hook execution order for `r_room` (incremental, full source via merge)
 ```
 dbt run --select 4_soc.r_room
 │
 ├── PRE-HOOK:    log_execution_start()
-│   ├── INSERT INTO EXECUTION_LOG (STATUS='STARTED', ROW_COUNT_BEFORE=N)
-│   └── log "[START] r_room | type=full | rows_before=N"
+│   ├── INSERT EXECUTION_LOG (STATUS='STARTED', MATERIALIZATION_TYPE='incremental', ROW_COUNT_BEFORE=N)
+│   └── log "[START] r_room | mat=incremental | rows_before=N"
 │
-├── MODEL SQL:   CREATE OR REPLACE TABLE SOC.PUBLIC.R_ROOM AS (...)
+├── MODEL SQL:   MERGE INTO SOC.PUBLIC.R_ROOM USING (deduped source) ON ROOM_NUM …
+│                (upsert — the install-created table and its PK are preserved)
 │
 ├── POST-HOOK 1: log_execution_end()
-│   ├── log "[END]   r_room | type=full | rows_after=M | rows_added=M"
-│   └── UPDATE EXECUTION_LOG SET STATUS='SUCCESS', ROW_COUNT_AFTER=M, ROWS_ADDED=M
+│   ├── log "[END]   r_room | mat=incremental | rows_after=M | rows_added=M-N"
+│   └── UPDATE EXECUTION_LOG SET STATUS='SUCCESS', ROW_COUNT_AFTER=M, ROWS_ADDED=M-N
 │
-└── POST-HOOK 2: check_duplicates('ROOM_NUM')
-    ├── Clean  → log "[OK]"  — EXECUTION_LOG unchanged
-    └── Dirty  → log "[WARNING]", UPDATE STATUS='WARNING', DUPLICATE_COUNT=K
+├── POST-HOOK 2: check_duplicates('ROOM_NUM')
+│   ├── Clean → log "[OK]"  — EXECUTION_LOG unchanged
+│   └── Dirty → log "[WARNING]", UPDATE STATUS='WARNING', DUPLICATE_COUNT=K
+│
+└── ON-RUN-END:  finalize_audit()  → any row still 'STARTED' (failed model) → 'FAILED'
 ```
 
 ---
 
-#### Testing guide — exact PowerShell commands
+#### Testing guide — PowerShell
 
-All commands assume you are at the **project root** (`SMART_TEEM/`) with the venv active.
+All commands assume the **project root** (`SMART_TEEM/`) with the venv active.
 
 ##### Environment setup
-
 ```powershell
-# Activate the virtual environment
 .venv\Scripts\Activate.ps1
 
 # Load credentials from .env
@@ -327,128 +334,78 @@ Get-Content .env | ForEach-Object {
     }
 }
 
-# Move into the dbt project and point to the local profiles.yml
 cd dbt
 $env:DBT_PROFILES_DIR = "."
 ```
 
-##### Test 1 — Compile (no database connection required)
-
-Validates Jinja syntax and macro resolution without touching Snowflake.
-
+##### Test 1 — Compile (no DB connection)
 ```powershell
 dbt compile --select 4_soc.r_room
 ```
+Validates Jinja and macro resolution. Expected: model found, no errors.
 
-Expected: `Found 1 model, 7 sources, 540 macros` — no errors.  
-Inspect the compiled model SQL (hooks are not shown by compile, only the SELECT):
-
-```powershell
-Get-Content target\compiled\smart_teem_dbt\models\4_soc\r_room.sql
-```
-
-##### Test 2 — Normal run 
-
+##### Test 2 — Normal run
 ```powershell
 dbt run --select 4_soc.r_room
 ```
-
-Expected console output:
+**First load** into the empty install-created table:
 ```
-[START] r_room | type=full | rows_before=787
-[END]   r_room | type=full | rows_after=787 | rows_added=787
+[START] r_room | mat=incremental | rows_before=0
+[END]   r_room | mat=incremental | rows_after=787 | rows_added=787
 [OK] No duplicates on ROOM_NUM in r_room
-1 of 1 OK created sql table model PUBLIC.r_room [SUCCESS 787 in ~5s]
 ```
-
-Then verify the audit row in Snowflake Snowsight (Projects -> Workspaces -> + Add New -> SQL file):
+**A second identical run** (full source unchanged) — the merge matches every key, nothing new is inserted:
+```
+[START] r_room | mat=incremental | rows_before=787
+[END]   r_room | mat=incremental | rows_after=787 | rows_added=0
+[OK] No duplicates on ROOM_NUM in r_room
+```
+Verify the audit row in Snowsight:
 ```sql
-SELECT
-    MODEL_NAME,
-    MATERIALIZATION_TYPE,
-    ROW_COUNT_BEFORE,
-    ROW_COUNT_AFTER,
-    ROWS_ADDED,
-    DUPLICATE_COUNT,
-    STATUS,
-    STARTED_AT,
-    ENDED_AT
+SELECT MODEL_NAME, MATERIALIZATION_TYPE, ROW_COUNT_BEFORE, ROW_COUNT_AFTER,
+       ROWS_ADDED, DUPLICATE_COUNT, STATUS, STARTED_AT, ENDED_AT
 FROM TCH.PUBLIC.EXECUTION_LOG
 ORDER BY STARTED_AT DESC
 LIMIT 5;
 ```
+Expected: `STATUS='SUCCESS'`, `MATERIALIZATION_TYPE='incremental'`, `DUPLICATE_COUNT=NULL`.
 
-Expected: one row with `STATUS='SUCCESS'`, `MATERIALIZATION_TYPE='full'`, `ROW_COUNT_AFTER=787`, `ROWS_ADDED=787`, `DUPLICATE_COUNT=NULL`.
-
-##### Test 3 — Duplicate warning
-
-Insert a duplicate room in STG, then re-run:
-
+##### Test 3 — Dedup verification
+Insert a duplicate room into STG, then re-run:
 ```sql
--- Run this in Snowflake Snowsight
-INSERT INTO STG.PUBLIC.CHAMBRE
-SELECT * FROM STG.PUBLIC.CHAMBRE
-LIMIT 1;
+INSERT INTO STG.PUBLIC.CHAMBRE SELECT * FROM STG.PUBLIC.CHAMBRE LIMIT 1;
 ```
-
 ```powershell
 dbt run --select 4_soc.r_room
 ```
-
-Expected console output:
-```
-[START] r_room | type=full | rows_before=787
-[END]   r_room | type=full | rows_after=788 | rows_added=788
-[WARNING] 1 duplicate(s) on ROOM_NUM in r_room
-1 of 1 OK created sql table model PUBLIC.r_room [SUCCESS 788 in ~5s]
-```
-
-Expected in `EXECUTION_LOG`: `STATUS='WARNING'`, `DUPLICATE_COUNT=1`.
-
-Clean up after the test:
-
+Because the model deduplicates its input before the merge, the duplicate `ROOM_NUM` is collapsed and SOC stays clean — expect `[OK]` and `DUPLICATE_COUNT=NULL`. `check_duplicates` firing `[WARNING]` would mean a dedup gap in the model. Clean up:
 ```sql
--- Restore the STG table to its original state (full reload)
-TRUNCATE TABLE STG.PUBLIC.CHAMBRE;
--- Then re-run ingest_stg.py or re-insert from source
+TRUNCATE TABLE STG.PUBLIC.CHAMBRE;  -- then re-run ingest_stg.py
 ```
 
-##### Test 4 — First-run safety (table does not exist yet)
-
-Verifies that `log_execution_start` handles a missing target table **without crashing**. Without the `adapter.get_relation` guard, the pre-hook would attempt `SELECT COUNT(*) FROM SOC.PUBLIC.R_ROOM` on a non-existent table and Snowflake would throw a "table not found" error, aborting the run. The expected outcome of this test is **success** — the guard detects the absent relation, skips the COUNT, defaults `ROW_COUNT_BEFORE = 0`, and lets the model build normally.
-
+##### Test 4 — First-run safety (target absent)
+Verifies that `log_execution_start` handles a missing target without crashing (the `adapter.get_relation` guard skips the `COUNT(*)` and defaults `ROW_COUNT_BEFORE=0`).
 ```sql
--- Run in Snowflake Snowsight
 DROP TABLE IF EXISTS SOC.PUBLIC.R_ROOM;
 ```
-
 ```powershell
 dbt run --select 4_soc.r_room
 ```
+Expected: run succeeds, `ROW_COUNT_BEFORE=0`. (dbt rebuilds the relation on this run; re-run `install_sid.py` afterwards if you want the install-defined PK back.)
 
-Expected: run succeeds, `EXECUTION_LOG` shows `ROW_COUNT_BEFORE=0` (table was absent).
-
-##### Test 5 — Failure detection
-
-Temporarily break the model SQL, run, then restore.
-
+##### Test 5 — Failure detection (now explicit)
+Introduce a syntax error in `r_room.sql`, then run:
 ```powershell
-# 1. Introduce a syntax error in r_room.sql
-#    (e.g. add "INVALID_KEYWORD" on line 1 of the SELECT)
-#    Then run:
 dbt run --select 4_soc.r_room
 ```
-
-Expected: `ERROR` in the dbt output. Then in Snowflake:
-
+Expected: `ERROR` in dbt output. Then in Snowsight:
 ```sql
-SELECT STATUS, ENDED_AT
+SELECT STATUS, STARTED_AT, ENDED_AT
 FROM TCH.PUBLIC.EXECUTION_LOG
 ORDER BY STARTED_AT DESC
 LIMIT 1;
 ```
-
-Expected: `STATUS='STARTED'`, `ENDED_AT=NULL` — post-hooks never ran, failure is visible.
-
-Restore the model and re-run to confirm recovery.
-
+Expected: **`STATUS='FAILED'`** with `ENDED_AT` set — `log_execution_end` never ran, so the row was left `STARTED`, and `finalize_audit` (on-run-end) flipped it to `FAILED`. Restore the model and re-run to confirm recovery.
+===============================================================================
+-------------------------------- last update: 05 june-----------------------------
+===============================================================================
