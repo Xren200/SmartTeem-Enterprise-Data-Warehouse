@@ -1,15 +1,20 @@
 {% macro log_execution_start() %}
   {#
-    Pre-hook: runs before each table-materialized model.
-    1. Detects whether the target relation already exists (first run = table absent).
+    Pre-hook: runs before every model carrying the audit hooks
+    (WRK = table, SOC = incremental, derived TCH = table).
+    1. Records the dbt materialization (view/table/incremental) with
+       config.get('materialized') 
+    2. Detects whether the target already exists (first dbt run = table absent for
+       WRK, which dbt creates; install_sid pre-creates SOC, so it exists but is empty).
        If absent, ROW_COUNT_BEFORE = 0 and no COUNT(*) is attempted (prevents crash).
-    2. Captures ROW_COUNT_BEFORE from the current (old) version of the table.
-    3. Inserts a STARTED row into TCH.PUBLIC.EXECUTION_LOG keyed by
-       (invocation_id, model name). The post-hook macros will UPDATE this row.
-    4. Prints a [START] line to the dbt terminal for immediate visibility.
+    3. Captures ROW_COUNT_BEFORE from the current (old) version of the table — kept
+       for information only; ROWS_ADDED is derived in the post-hook.
+    4. Inserts a STARTED row into TCH.PUBLIC.EXECUTION_LOG keyed by
+       (invocation_id, model name). The post-hook UPDATEs this row.
+    5. Prints a [START] line to the dbt terminal.
   #}
   {% set row_count_before = 0 %}
-  {% set mat_type = (config.get('meta') or {}).get('operation_perimeter', 'full') %}
+  {% set mat = config.get('materialized', 'table') %}
 
   {% if execute %}
     {% set existing = adapter.get_relation(
@@ -24,7 +29,7 @@
   {% endif %}
 
   {% if execute %}
-    {% do log("[START] " ~ this.name ~ " | type=" ~ mat_type ~ " | rows_before=" ~ row_count_before, info=True) %}
+    {% do log("[START] " ~ this.name ~ " | mat=" ~ mat ~ " | rows_before=" ~ row_count_before, info=True) %}
   {% endif %}
 
   INSERT INTO TCH.PUBLIC.EXECUTION_LOG
@@ -34,7 +39,7 @@
       '{{ this.name }}',
       current_timestamp(),
       'STARTED',
-      '{{ mat_type }}',
+      '{{ mat }}',
       {{ row_count_before }}
   )
 {% endmacro %}
