@@ -396,6 +396,9 @@ Expected: run succeeds, `ROW_COUNT_BEFORE=0`. (dbt rebuilds the relation on this
 ##### Test 5 — Failure detection (now explicit)
 Introduce a syntax error in `r_room.sql`, then run:
 ```powershell
+# 1. Introduce a syntax error in r_room.sql
+#    (e.g. add "INVALID_KEYWORD" on line 1 of the SELECT)
+#    Then run:
 dbt run --select 4_soc.r_room
 ```
 Expected: `ERROR` in dbt output. Then in Snowsight:
