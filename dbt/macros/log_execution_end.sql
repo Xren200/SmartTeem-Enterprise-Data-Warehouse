@@ -9,9 +9,10 @@
 
     {% set before_result = run_query(
         "SELECT COALESCE(ROW_COUNT_BEFORE, 0)"
-        ~ " FROM TCH.PUBLIC.EXECUTION_LOG"
-        ~ " WHERE EXEC_ID = '" ~ invocation_id ~ "'"
+        ~ " FROM TCH.PUBLIC.T_SUIVI_TRMT"
+        ~ " WHERE RUN_ID = '" ~ invocation_id ~ "'"
         ~ " AND MODEL_NAME = '" ~ this.name ~ "'"
+        ~ " AND STATUS = 'STARTED'"
     ) %}
     {% set row_count_before = before_result.columns[0].values()[0] %}
   {% endif %}
@@ -24,12 +25,13 @@
     {% do log("[END]   " ~ this.name ~ " | mat=" ~ mat ~ " | rows_after=" ~ row_count_after ~ " | rows_added=" ~ rows_added, info=True) %}
   {% endif %}
 
-  UPDATE TCH.PUBLIC.EXECUTION_LOG
+  UPDATE TCH.PUBLIC.T_SUIVI_TRMT
   SET
       ENDED_AT        = current_timestamp(),
       STATUS          = 'SUCCESS',
       ROW_COUNT_AFTER = {{ row_count_after }},
       ROWS_ADDED      = {{ rows_added }}
-  WHERE EXEC_ID    = '{{ invocation_id }}'
+  WHERE RUN_ID    = '{{ invocation_id }}'
     AND MODEL_NAME = '{{ this.name }}'
+    AND STATUS     = 'STARTED'
 {% endmacro %}

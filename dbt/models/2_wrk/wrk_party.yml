@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: wrk_party
+    description: "WRK working table for parties (unified PERSONNEL and PATIENT) built from STG.PERSONNEL and STG.PATIENT"
+    columns:
+      - name: PART_ID
+        description: "Party identifier (dense rank)"
+      - name: SRC_ID
+        description: "Source identifier (personnel or patient ID)"
+      - name: SRC_TYP
+        description: "Source type (function for personnel or 'Patient')"
+      - name: WRK_INSERTED_AT
+        description: "Load timestamp"

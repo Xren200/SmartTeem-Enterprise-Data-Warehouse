@@ -10,6 +10,9 @@ macro-paths: ["macros"]
 target-path: "target"
 clean-targets: ["target", "dbt_modules"]
 
+on-run-start:
+  - "{{ init_run_start() }}"
+
 on-run-end:
   - "{{ finalize_audit() }}"
 
@@ -29,9 +32,7 @@ models:
     3_tch:
       +database: TCH
       +schema: PUBLIC
-      +materialized: table
-      +pre-hook:  "{{ log_execution_start() }}"
-      +post-hook: "{{ log_execution_end() }}"
+      +materialized: view
     4_soc:
       +database: SOC
       +schema: PUBLIC

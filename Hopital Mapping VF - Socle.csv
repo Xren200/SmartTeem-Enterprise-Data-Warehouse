@@ -1,0 +1,136 @@
+SOURCE,,,,,CIBLE,,,,,,,,,
+BASE,TABLE,COLONNE,TYPE,NULLABLE ?,BASE,TABLE,ENTITE,COLONNE,TYPE,OBLIGATOIRE ?,PK,PI,Commentaire de colonne,Règle de gestion
+STG,CHAMBRE,NO_CHAMBRE,INTEGER,Y,SOC,R_ROOM,ROOM,ROOM_NUM,INTEGER,Y,Y,Y,Numéro de chambre,Alimentation directe
+STG,CHAMBRE,NOM_CHAMBRE,VARCHAR(20),Y,SOC,R_ROOM,ROOM,ROOM_NAME,VARCHAR(20),Y,,,Nom de la chambre,Alimentation directe
+STG,CHAMBRE,NO_ETAGE,BYTEINT,,SOC,R_ROOM,ROOM,FLOR_NUM,BYTEINT,,,,Numéro d'étage,Alimentation directe
+STG,CHAMBRE,NOM_BATIMENT,VARCHAR(20),,SOC,R_ROOM,ROOM,BULD_NAME,VARCHAR(20),,,,Nom du batiment,Alimentation directe
+STG,CHAMBRE,TYPE_CHAMBRE,VARCHAR(10),,SOC,R_ROOM,ROOM,ROOM_TYP,VARCHAR(10),,,,"Type de chambre(simple, double)",Alimentation directe
+STG,CHAMBRE,PRIX_JOUR,SMALLINT,Y,SOC,R_ROOM,ROOM,ROOM_DAY_RATE,SMALLINT,Y,,,Tarif journalier de la chambre,Alimentation directe
+STG,CHAMBRE,DT_CREATION,DATE,Y,SOC,R_ROOM,ROOM,CRTN_DT,DATE,Y,,,Date de création de la chambre,Alimentation directe
+,,,,,SOC,R_ROOM,ROOM,EXEC_ID,INTEGER,Y,,,Identifiant de l'exécution,Alimentation avec l'identifiant du traitement en cours
+STG,TRAITEMENT,ID_TRAITEMENT,INTEGER,Y,SOC,O_TRET,TREATMENT,TRET_ID,INTEGER,Y,Y,Y,Identifiant du traitement,Alimentation directe
+STG,TRAITEMENT,"CD_MEDICAMENT
+CATG_MEDICAMENT
+MARQUE_FABRI",,Y,SOC,O_TRET,TREATMENT,MEDC_ID,,,,,Identifiant du médicament,"Récupératon du MEDC_ID dans la table R_MEDC
+En faisant la jointure sur :
+CD_MEDICAMENT
+CATG_MEDICAMENT
+MARQUE_FABRI"
+STG,TRAITEMENT,QTE_MEDICAMENT,SMALLINT,,SOC,O_TRET,TREATMENT,MEDC_QTY,SMALLINT,,,,Quantité du médicament,Alimentation directe
+STG,TRAITEMENT,DSC_POSOLOGIE,VARCHAR(100),Y,SOC,O_TRET,TREATMENT,DOSG_DSC,VARCHAR(100),Y,,,Description de la posologie,Alimentation directe
+STG,TRAITEMENT,ID_CONSULT,INTEGER,Y,SOC,O_TRET,TREATMENT,CONS_ID,INTEGER,Y,,,Identifiant de la consultation,Alimentation directe
+STG,TRAITEMENT,TS_CREATION_TRAITEMENT,TIMESTAMP(0),Y,SOC,O_TRET,TREATMENT,TRET_CRTN_DTTM,TIMESTAMP(0),Y,,,Date heure de création du traitment,Alimentation directe
+,,,,,SOC,O_TRET,TREATMENT,EXEC_ID,INTEGER,Y,,,Identifiant de l'exécution,Alimentation avec l'identifiant du traitement en cours
+,,,,,SOC,R_PART,PARTY,PART_ID,INTEGER,Y,Y,Y,Identifiant du tiers,"Surrogate key : Séquence incrémentale selon les valeurs uniques de la combinaison ID_PERSONNEL, FONCTION_PERSONNEL.
+Il ne faut pas utiliser la fonction automatique IDENTITY."
+STG,PERSONNEL,ID_PERSONNEL,INTEGER,Y,SOC,R_PART,PARTY,SRC_ID,INTEGER,Y,,,Identifiant source,Alimentation directe
+STG,PERSONNEL,FONCTION_PERSONNEL,VARCHAR(50),Y,SOC,R_PART,PARTY,SRC_TYP,VARCHAR(50),Y,,,Type de l'identifiant,Alimentation directe
+,,,,,SOC,R_PART,PARTY,PART_ID,INTEGER,Y,Y,,Identifiant du tiers,"Surrogate Key : Séquence incrémentale selon les valeurs uniques de la combinaison ID_PATIENT, 'Patient'.
+Il ne faut pas utiliser la fonction automatique IDENTITY."
+STG,PATIENT,ID_PATIENT,INTEGER,Y,SOC,R_PART,PARTY,SRC_ID,INTEGER,Y,,,Identifiant source,Alimentation directe
+,,,,,SOC,R_PART,PARTY,SRC_TYP,VARCHAR(50),Y,,,Type de l'identifiant,'Patient'
+STG,PERSONNEL,"ID_PERSONNEL
+FONCTION_PERSONNEL",,Y,SOC,O_INDV,INDIVIDUAL,PART_ID ,INTEGER,Y,Y,Y,Identifiant de l'individu,"Récupératon du PART_ID dans la table R_PART
+En faisant la jointure sur :
+ID_PERSONNEL = SRC_ID
+FONCTION_PERSONNEL = SRC_TYP"
+STG,PERSONNEL,NOM_PERSONNEL,VARCHAR(100),Y,SOC,O_INDV,INDIVIDUAL,INDV_NAME,VARCHAR(100),Y,,,Nom de l'individu,Alimentation directe
+STG,PERSONNEL,PRENOM_PERSONNEL,VARCHAR(100),Y,SOC,O_INDV,INDIVIDUAL,INDV_FIRS_NAME,VARCHAR(100),Y,,,Prénom de l'individu,Alimentation directe
+STG,PERSONNEL,CD_STATUT_PERSONNEL,VARCHAR(10),Y,SOC,O_INDV,INDIVIDUAL,INDV_STTS_CD,VARCHAR(10),Y,,,Statut de l'individu,Alimentation directe
+STG,PERSONNEL,TS_CREATION_PERSONNEL,TIMESTAMP(0),Y,SOC,O_INDV,INDIVIDUAL,CRTN_DTTM,TIMESTAMP(0),Y,,,Date heure de création de l'individu,Alimentation directe
+STG,PERSONNEL,TS_MAJ_PERSONNEL,TIMESTAMP(0),Y,SOC,O_INDV,INDIVIDUAL,UPDT_DTTM,TIMESTAMP(0),Y,,,Date heure de mise à jour de l'individu,Alimentation directe
+,,,,,SOC,O_INDV,INDIVIDUAL,EXEC_ID,INTEGER,Y,,,Identifiant de l'exécution,Alimentation avec l'identifiant du traitement en cours
+STG,PERSONNEL,"ID_PERSONNEL
+FONCTION_PERSONNEL",,Y,SOC,O_STFF,STAFF,PART_ID ,INTEGER,Y,Y,Y,Identifiant du personnel,"Récupératon du PART_ID dans la table R_PART
+En faisant la jointure sur :
+ID_PERSONNEL = SRC_ID
+FONCTION_PERSONNEL = SRC_TYP"
+STG,PERSONNEL,TS_DEBUT_ACTIVITE,TIMESTAMP(0),Y,SOC,O_STFF,STAFF,WORK_STRT_DTTM,TIMESTAMP(0),Y,,,Date heure de début d'activité à l'hopital,Alimentation directe
+STG,PERSONNEL,TS_FIN_ACTIVITE,TIMESTAMP(0),,SOC,O_STFF,STAFF,WORK_END_DTTM,TIMESTAMP(0),,,,Date heure de fin d'activité à l'hopital,Alimentation directe
+STG,PERSONNEL,RAISON_FIN_ACTIVITE,VARCHAR(100),,SOC,O_STFF,STAFF,WORK_END_RESN,VARCHAR(100),,,,Raison de la fin d'actvité,Alimentation directe
+,,,,,SOC,O_STFF,STAFF,EXEC_ID,INTEGER,Y,,,Identifiant de l'exécution,Alimentation avec l'identifiant du traitement en cours
+STG,PATIENT,ID_PATIENT,INTEGER,Y,SOC,O_INDV,INDIVIDUAL,PART_ID ,INTEGER,Y,Y,Y,Identifiant de l'individu,"Récupératon du PART_ID dans la table R_PART
+En faisant la jointure sur :
+ID_PATIENT = SRC_ID
+'Patient' = SRC_TYP"
+STG,PATIENT,NOM_PATIENT,VARCHAR(100),Y,SOC,O_INDV,INDIVIDUAL,INDV_NAME,VARCHAR(100),Y,,,Nom de l'individu,Alimentation directe
+STG,PATIENT,PRENOM_PATIENT,VARCHAR(100),Y,SOC,O_INDV,INDIVIDUAL,INDV_FIRS_NAME,VARCHAR(100),Y,,,Prénom de l'individu,Alimentation directe
+,,,,,SOC,O_INDV,INDIVIDUAL,INDV_STTS_CD,VARCHAR(10),Y,,,Statut de l'individu,'Actif'
+STG,PATIENT,TS_CREATION_PATIENT,TIMESTAMP(0),Y,SOC,O_INDV,INDIVIDUAL,CRTN_DTTM,TIMESTAMP(0),Y,,,Date heure de création de l'individu,Alimentation directe
+STG,PATIENT,TS_MAJ_PATIENT,TIMESTAMP(0),Y,SOC,O_INDV,INDIVIDUAL,UPDT_DTTM,TIMESTAMP(0),Y,,,Date heure de mise à jour de l'individu,Alimentation directe
+STG,PATIENT,DT_NAISS,DATE,,SOC,O_INDV,INDIVIDUAL,BIRT_DT,DATE,,,,Date de naissance de l'individu,Alimentation directe
+STG,PATIENT,VILLE_NAISS,VARCHAR(100),,SOC,O_INDV,INDIVIDUAL,BIRT_CITY,VARCHAR(100),,,,Ville de naissance de l'individu,Alimentation directe
+STG,PATIENT,PAYS_NAISS,VARCHAR(100),,SOC,O_INDV,INDIVIDUAL,BIRT_CNTR,VARCHAR(100),,,,Pays de naissance de l'individu,Alimentation directe
+STG,PATIENT,NUM_SECU,VARCHAR(15),,SOC,O_INDV,INDIVIDUAL,SOCL_NUM,VARCHAR(15),,,,Numéro de sécurité sociale,Alimentation directe
+,,,,,SOC,O_INDV,INDIVIDUAL,EXEC_ID,INTEGER,Y,,,Identifiant de l'exécution,Alimentation avec l'identifiant du traitement en cours
+STG,PATIENT,ID_PATIENT,INTEGER,Y,SOC,O_TELP,TELEPHONE,PART_ID ,INTEGER,Y,Y,Y,Identifiant de l'individu,"Récupératon du PART_ID dans la table R_PART
+En faisant la jointure sur :
+ID_PATIENT = SRC_ID
+'Patient' = SRC_TYP"
+STG,PATIENT,IND_PAYS_NUM_TELP,VARCHAR(5),,SOC,O_TELP,TELEPHONE,CNTR_IND,VARCHAR(5),,,,Indicatif du pays,Alimentation directe
+STG,PATIENT,NUM_TELEPHONE,VARCHAR(20),,SOC,O_TELP,TELEPHONE,TELP_NUM,VARCHAR(20),Y,,,Numéro de téléphone de l'individu,Alimentation directe
+STG,PATIENT,TS_CREATION_PATIENT,TIMESTAMP(0),Y,SOC,O_TELP,TELEPHONE,STRT_VALD_DTTM,TIMESTAMP(0),Y,Y,,Date heure de début de validité,Alimentation directe
+STG,PATIENT,TS_MAJ_PATIENT,TIMESTAMP(0),Y,SOC,O_TELP,TELEPHONE,END_VALD_DTTM,TIMESTAMP(0),Y,,,Date heure de fin de validité,Alimentation directe
+,,,,,SOC,O_TELP,TELEPHONE,EXEC_ID,INTEGER,Y,,,Identifiant de l'exécution,Alimentation avec l'identifiant du traitement en cours
+STG,PATIENT,ID_PATIENT,INTEGER,Y,SOC,O_ADDR,ADDRESS,PART_ID ,INTEGER,Y,Y,Y,Identifiant de l'individu,"Récupératon du PART_ID dans la table R_PART
+En faisant la jointure sur :
+ID_PATIENT = SRC_ID
+'Patient' = SRC_TYP"
+STG,PATIENT,NUM_VOIE,VARCHAR(10),,SOC,O_ADDR,ADDRESS,STRT_NUM,VARCHAR(10),Y,,,Numéro de voie de l'adresse postale,Alimentation directe
+STG,PATIENT,DSC_VOIE,VARCHAR(250),,SOC,O_ADDR,ADDRESS,STRT_DSC,VARCHAR(250),Y,,,Libellé de voie de l'adresse postale,Alimentation directe
+STG,PATIENT,CMPL_VOIE,VARCHAR(250),,SOC,O_ADDR,ADDRESS,COMP_STRT,VARCHAR(250),,,,Complément d'adresse,Alimentation directe
+STG,PATIENT,CD_POSTAL,VARCHAR(10),,SOC,O_ADDR,ADDRESS,POST_CD,VARCHAR(10),Y,,,Code postal,Alimentation directe
+STG,PATIENT,VILLE,VARCHAR(100),,SOC,O_ADDR,ADDRESS,CITY_NAME,VARCHAR(100),,,,Ville,Alimentation directe
+STG,PATIENT,PAYS,VARCHAR(100),,SOC,O_ADDR,ADDRESS,CNTR_NAME,VARCHAR(100),,,,Pays,Alimentation directe
+STG,PATIENT,TS_CREATION_PATIENT,TIMESTAMP(0),Y,SOC,O_ADDR,ADDRESS,STRT_VALD_DTTM,TIMESTAMP(0),Y,Y,,Date heure de début de validité,Alimentation directe
+STG,PATIENT,TS_MAJ_PATIENT,TIMESTAMP(0),Y,SOC,O_ADDR,ADDRESS,END_VALD_DTTM,TIMESTAMP(0),Y,,,Date heure de fin de validité,Alimentation directe
+,,,,,SOC,O_ADDR,ADDRESS,EXEC_ID,INTEGER,Y,,,Identifiant de l'exécution,Alimentation avec l'identifiant du traitement en cours
+STG,CONSULTATION,ID_CONSULT,INTEGER,Y,SOC,O_CONS,CONSULTATION,CONS_ID,INTEGER,Y,Y,,Identifiant de la consultation,Alimentation directe
+STG,CONSULTATION,ID_PERSONNEL,INTEGER,Y,SOC,O_CONS,CONSULTATION,STFF_ID,INTEGER,Y,,,Identifiant du personnel,"Récupératon du PART_ID dans la table R_PART
+En faisant la jointure sur :
+ID_PERSONNEL = SRC_ID
+ et SRC_TYP NOT IN ('Patient')"
+STG,CONSULTATION,ID_PATIENT,INTEGER,Y,SOC,O_CONS,CONSULTATION,PATN_ID,INTEGER,Y,,Y,Identifiant du patient,"Récupératon du PART_ID dans la table R_PART
+En faisant la jointure sur :
+ID_PATIENT = SRC_ID
+'Patient' = SRC_TYP"
+STG,CONSULTATION,TS_DEBUT_CONSULT,TIMESTAMP(0),Y,SOC,O_CONS,CONSULTATION,CONS_STRT_DTTM,TIMESTAMP(0),Y,,,Date heure de début de la consultation,Alimentation directe
+STG,CONSULTATION,TS_FIN_CONSULT,TIMESTAMP(0),Y,SOC,O_CONS,CONSULTATION,CONS_END_DTTM,TIMESTAMP(0),Y,,,Date heure de fin de la consultation,Alimentation directe
+STG,CONSULTATION,POIDS_PATIENT,INTEGER,Y,SOC,O_CONS,CONSULTATION,PATN_WEGH,INTEGER,Y,,,Poids du patient,Alimentation directe
+STG,CONSULTATION,TEMP_PATIENT,INTEGER,,SOC,O_CONS,CONSULTATION,PATN_TEMP,INTEGER,,,,Température du patient,Alimentation directe
+STG,CONSULTATION,UNIT_TEMP,VARCHAR(15),,SOC,O_CONS,CONSULTATION,TEMP_UNIT,VARCHAR(15),,,,Unité de température,Alimentation directe
+STG,CONSULTATION,TENSION_PATIENT,INTEGER,,SOC,O_CONS,CONSULTATION,BLD_PRSS,INTEGER,,,,Tension du patient,Alimentation directe
+STG,CONSULTATION,DSC_PATHO,VARCHAR(250),,SOC,O_CONS,CONSULTATION,PATH_DSC,VARCHAR(250),,,,Description de la pathologie,Alimentation directe
+STG,CONSULTATION,INDIC_DIABETE,VARCHAR(10),,SOC,O_CONS,CONSULTATION,DIBT_IND,BYTEINT,,,,Positif au diabète ?,Si 'True' alors 1 sinon  0
+STG,CONSULTATION,ID_TRAITEMENT,TIMESTAMP(0),,SOC,O_CONS,CONSULTATION,TRET_ID,TIMESTAMP(0),,,,Identifiant du traitement,Alimentation directe
+STG,CONSULTATION,INDIC_HOSPI,VARCHAR(10),,SOC,O_CONS,CONSULTATION,HOSP_IND,BYTEINT,,,,Consultation entrainant une hospitalisation ?,Si 'True' alors 1 sinon  0
+,,,,,SOC,O_CONS,CONSULTATION,EXEC_ID,INTEGER,Y,,,Identifiant de l'exécution,Alimentation avec l'identifiant du traitement en cours
+STG,HOSPITALISATION,ID_HOSPI,INTEGER,Y,SOC,O_HOSP,HOSPITALIZATION,HOSP_ID,INTEGER,Y,Y,,Identifiant de l'hospitalisation,Alimentation directe
+STG,HOSPITALISATION,ID_CONSULT,INTEGER,Y,SOC,O_HOSP,HOSPITALIZATION,CONS_ID,INTEGER,Y,,Y,Identifiant de la consultation,Alimentation directe
+STG,HOSPITALISATION,NO_CHAMBRE,SMALLINT,Y,SOC,O_HOSP,HOSPITALIZATION,ROOM_NUM,SMALLINT,Y,,,Numéro de chambre,Alimentation directe
+STG,HOSPITALISATION,TS_DEBUT_HOSPI,TIMESTAMP(0),Y,SOC,O_HOSP,HOSPITALIZATION,HOSP_STRT_DTTM,TIMESTAMP(0),Y,,,Date heure de début de l'hospitalisation,Alimentation directe
+STG,HOSPITALISATION,TS_FIN_HOSPI,TIMESTAMP(0),Y,SOC,O_HOSP,HOSPITALIZATION,HOSP_END_DTTM,TIMESTAMP(0),Y,,,Date heure de fin de l'hospitalisation,Alimentation directe
+STG,HOSPITALISATION,COUT_HOSPI,TIMESTAMP(0),Y,SOC,O_HOSP,HOSPITALIZATION,HOSP_FINL_RATE,TIMESTAMP(0),Y,,,Cout de l'hospitalisation,Alimentation directe
+STG,HOSPITALISATION,ID_PERSONNEL_RESP,INTEGER,Y,SOC,O_HOSP,HOSPITALIZATION,STFF_ID,INTEGER,Y,,,Identifiant du personnel en charge de l'hospitalisation,"Récupératon du PART_ID dans la table R_PART
+En faisant la jointure sur :
+ID_PERSONNEL_RESP = SRC_ID
+ et SRC_TYP NOT IN ('Patient')"
+,,,,,SOC,O_HOSP,HOSPITALIZATION,EXEC_ID,INTEGER,Y,,,Identifiant de l'exécution,Alimentation avec l'identifiant du traitement en cours
+,,,,,SOC,R_MEDC,MEDICINE,MEDC_ID,INTEGER,Y,Y,Y,Identifiant du médicament,"""Surrogate Key : Séquence incrémentale selon les valeurs uniques de la combinaison CD_MEDICAMENT, CATG_MEDICAMENT, MARQUE_FABRI.
+Il ne faut pas utiliser la fonction automatique IDENTITY."""
+STG,MEDICAMENT,CD_MEDICAMENT,VARCHAR(10),Y,SOC,R_MEDC,MEDICINE,MEDC_CD,VARCHAR(10),Y,,,Code du médicament,Alimentation directe
+STG,MEDICAMENT,NOM_MEDICAMENT,VARCHAR(250),,SOC,R_MEDC,MEDICINE,MEDC_NAME,VARCHAR(250),,,,Nom du médicament,Alimentation directe
+STG,MEDICAMENT,CONDIT_MEDICAMENT,VARCHAR(100),,SOC,R_MEDC,MEDICINE,MEDC_COND,VARCHAR(100),,,,Conditionnement du médicament,Alimentation directe
+STG,MEDICAMENT,CATG_MEDICAMENT,VARCHAR(100),Y,SOC,R_MEDC,MEDICINE,MEDC_CATG,VARCHAR(100),Y,,,Catégorie de médicament,Alimentation directe
+STG,MEDICAMENT,MARQUE_FABRI,VARCHAR(100),Y,SOC,R_MEDC,MEDICINE,MANF_BRND,VARCHAR(100),Y,,,Marque du fabricant du médicament,Alimentation directe
+,,,,,SOC,R_MEDC,MEDICINE,EXEC_ID,INTEGER,Y,,,Identifiant de l'exécution,Alimentation avec l'identifiant du traitement en cours
+,,,,,TCH,T_SUIV_TRMT,SUIVI TRAITEMENT,RUN_ID,INTEGER,Y,,,Identifiant du run,Séquence incrémentale au lancement de run de la chaine
+,,,,,TCH,T_SUIV_TRMT,SUIVI TRAITEMENT,EXEC_ID,INTEGER,Y,Y,Y,Identifiant d'exécution du traitement,Séquence incrémentale au lancement de chaque script
+,,,,,TCH,T_SUIV_TRMT,SUIVI TRAITEMENT,SCRPT_NAME,VARCHAR(250),Y,,,Nom du script exécuté,Prend la valeur du nom du script exécuté
+,,,,,TCH,T_SUIV_TRMT,SUIVI TRAITEMENT,EXEC_STRT_DTTM,TIMESTAMP(0),Y,,,Date de début d'éxécution du script,
+,,,,,TCH,T_SUIV_TRMT,SUIVI TRAITEMENT,EXEC_END_DTTM,TIMESTAMP(0),,,,Date de fin d'éxécution du script,
+,,,,,TCH,T_SUIV_TRMT,SUIVI TRAITEMENT,EXEC_STTS_CD,VARCHAR(10),Y,,,Code statut de l'exécution,"OK, KO ou ENC : selon l'état d'exécution du script."
+,,,,,TCH,T_SUIV_RUN,SUIVI RUN,RUN_ID,INTEGER,Y,Y,Y,Identifiant du run,Séquence incrémentale au lancement de run de la chaine
+,,,,,TCH,T_SUIV_RUN,SUIVI RUN,RUN_STRT_DTTM,TIMESTAMP(0),Y,,,Date de début d'éxécution du run,
+,,,,,TCH,T_SUIV_RUN,SUIVI RUN,RUN_END_DTTM,TIMESTAMP(0),,,,Date de fin d'éxécution du run,
+,,,,,TCH,T_SUIV_RUN,SUIVI RUN,RUN_STTS_CD,VARCHAR(10),Y,,,Code statut du run,"OK, KO ou ENC : selon l'état d'exécution du script."

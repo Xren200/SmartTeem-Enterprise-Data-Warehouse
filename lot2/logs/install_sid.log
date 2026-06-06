@@ -43,3 +43,21 @@
 2026-06-05 12:23:42,895 - INFO - Database SOC detected (consistent): conditional creation.
 2026-06-05 12:23:43,981 - INFO - Script C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\lot2\sql\SOC_tables.sql executed successfully in SOC.
 2026-06-05 12:23:44,124 - INFO - Snowflake connection closed.
+2026-06-06 18:56:25,955 - INFO - --- Start of SID installation ---
+2026-06-06 18:56:25,959 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.14.3, Platform: Windows-11-10.0.26200-SP0
+2026-06-06 18:56:25,959 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-06 18:56:31,825 - INFO - Connection established successfully.
+2026-06-06 18:56:32,033 - INFO - Database 'STG' verified/created.
+2026-06-06 18:56:32,135 - INFO - Database 'TCH' verified/created.
+2026-06-06 18:56:32,266 - INFO - Database 'WRK' verified/created.
+2026-06-06 18:56:32,389 - INFO - Database 'SOC' verified/created.
+2026-06-06 18:56:32,389 - INFO - --- Database installation completed successfully ---
+2026-06-06 18:56:32,518 - INFO - Database STG detected (volatile): forced recreation.
+2026-06-06 18:56:34,785 - INFO - Script C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\lot2\sql\STG_tables.sql executed successfully in STG.
+2026-06-06 18:56:34,944 - INFO - Database TCH detected (consistent): conditional creation.
+2026-06-06 18:56:35,618 - INFO - Script C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\lot2\sql\TCH_tables.sql executed successfully in TCH.
+2026-06-06 18:56:35,777 - INFO - Database WRK detected (volatile): forced recreation.
+2026-06-06 18:56:36,174 - INFO - Script C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\lot2\sql\WRK_tables.sql executed successfully in WRK.
+2026-06-06 18:56:36,300 - INFO - Database SOC detected (consistent): conditional creation.
+2026-06-06 18:56:37,625 - INFO - Script C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\lot2\sql\SOC_tables.sql executed successfully in SOC.
+2026-06-06 18:56:37,879 - INFO - Snowflake connection closed.

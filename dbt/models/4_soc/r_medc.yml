@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: r_medc
+    description: "SOC dimension table for medicines built from WRK.WRK_MEDICINE"
+    columns:
+      - name: MEDC_ID
+        description: "Medicine identifier (dense rank)"
+      - name: MEDC_CD
+        description: "Medicine code from source"
+      - name: MEDC_NAME
+        description: "Medicine name"
+      - name: MEDC_COND
+        description: "Medicine condition/format"
+      - name: MEDC_CATG
+        description: "Medicine category"
+      - name: MANF_BRND
+        description: "Manufacturer brand"
+      - name: EXEC_ID
+        description: "Execution UUID for load tracing"
+      - name: INSERTED_AT
+        description: "Load timestamp"

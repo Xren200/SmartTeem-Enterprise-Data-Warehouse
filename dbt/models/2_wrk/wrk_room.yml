@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: wrk_room
+    description: "WRK working table for rooms built from STG.CHAMBRE"
+    columns:
+      - name: ROOM_NUM
+        description: "Room identifier"
+      - name: ROOM_NAME
+        description: "Room label"
+      - name: FLOR_NUM
+        description: "Floor number"
+      - name: BULD_NAME
+        description: "Building name"
+      - name: ROOM_TYP
+        description: "Room type"
+      - name: ROOM_DAY_RATE
+        description: "Daily rate"
+      - name: CRTN_DT
+        description: "Creation date"
+      - name: WRK_INSERTED_AT
+        description: "Load timestamp"

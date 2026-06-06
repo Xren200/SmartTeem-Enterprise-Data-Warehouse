@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: t_suivi_trmt
+    description: "TCH transformation/model-level execution tracking (one row per model execution)"
+    materialized: view
+    columns:
+      - name: TRMT_ID
+        description: "Unique identifier for this transformation execution"
+        tests:
+          - not_null
+          - unique
+      - name: RUN_ID
+        description: "Foreign key to t_suivi_run (links to parent run)"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('t_suivi_run')
+              field: RUN_ID
+      - name: MODEL_NAME
+        description: "dbt model name or technical object name"
+        tests:
+          - not_null
+      - name: TARGET_TABLE
+        description: "Full target table reference (DATABASE.SCHEMA.TABLE)"
+      - name: MATERIALIZATION_TYPE
+        description: "dbt materialization type (table, incremental, view)"
+      - name: STARTED_AT
+        description: "Transformation start timestamp"
+        tests:
+          - not_null
+      - name: ENDED_AT
+        description: "Transformation end timestamp"
+      - name: STATUS
+        description: "Transformation status (STARTED, SUCCESS, FAILED, WARNING)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['STARTED', 'SUCCESS', 'FAILED', 'WARNING']
+      - name: ROW_COUNT_BEFORE
+        description: "Rows in target table before transformation"
+      - name: ROW_COUNT_AFTER
+        description: "Rows in target table after transformation"
+      - name: ROWS_ADDED
+        description: "Number of rows added by this transformation"
+      - name: DUPLICATE_COUNT
+        description: "Number of duplicate rows detected"
+      - name: MESSAGE
+        description: "Optional transformation message or error text"
+      - name: CREATED_AT
+        description: "Insertion timestamp"

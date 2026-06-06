@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: wrk_medicine
+    description: "WRK working table for medicines built from STG.MEDICAMENT"
+    columns:
+      - name: MEDC_ID
+        description: "Medicine identifier (dense rank)"
+      - name: MEDC_CD
+        description: "Medicine code from source"
+      - name: MEDC_NAME
+        description: "Medicine name"
+      - name: MEDC_COND
+        description: "Medicine condition/format"
+      - name: MEDC_CATG
+        description: "Medicine category"
+      - name: MANF_BRND
+        description: "Manufacturer brand"
+      - name: WRK_INSERTED_AT
+        description: "Load timestamp"
