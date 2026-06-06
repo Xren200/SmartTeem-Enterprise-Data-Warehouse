@@ -25,3 +25,21 @@
 2026-06-02 11:26:55,395 - INFO - Base 'SOC' vérifiée/créée.
 2026-06-02 11:26:55,395 - INFO - --- Installation des bases terminée avec succès ---
 2026-06-02 11:26:55,702 - INFO - Connexion Snowflake fermée.
+2026-06-05 12:23:35,877 - INFO - --- Start of SID installation ---
+2026-06-05 12:23:35,877 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.10, Platform: Windows-11-10.0.26200-SP0
+2026-06-05 12:23:35,879 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-05 12:23:37,881 - INFO - Connection established successfully.
+2026-06-05 12:23:38,184 - INFO - Database 'STG' verified/created.
+2026-06-05 12:23:38,502 - INFO - Database 'TCH' verified/created.
+2026-06-05 12:23:38,555 - INFO - Database 'WRK' verified/created.
+2026-06-05 12:23:38,696 - INFO - Database 'SOC' verified/created.
+2026-06-05 12:23:38,700 - INFO - --- Database installation completed successfully ---
+2026-06-05 12:23:38,801 - INFO - Database STG detected (volatile): forced recreation.
+2026-06-05 12:23:41,359 - INFO - Script C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\lot2\sql\STG_tables.sql executed successfully in STG.
+2026-06-05 12:23:41,456 - INFO - Database TCH detected (consistent): conditional creation.
+2026-06-05 12:23:42,281 - INFO - Script C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\lot2\sql\TCH_tables.sql executed successfully in TCH.
+2026-06-05 12:23:42,384 - INFO - Database WRK detected (volatile): forced recreation.
+2026-06-05 12:23:42,792 - INFO - Script C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\lot2\sql\WRK_tables.sql executed successfully in WRK.
+2026-06-05 12:23:42,895 - INFO - Database SOC detected (consistent): conditional creation.
+2026-06-05 12:23:43,981 - INFO - Script C:\Users\LAJNEF\Documents\P26\NF26\SMART_TEEM\lot2\sql\SOC_tables.sql executed successfully in SOC.
+2026-06-05 12:23:44,124 - INFO - Snowflake connection closed.

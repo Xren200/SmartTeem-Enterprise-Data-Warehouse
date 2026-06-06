@@ -5,19 +5,36 @@ profile: smart_teem
 model-paths: ["models"]
 analysis-paths: ["analysis"]
 test-paths: ["tests"]
-# data-paths: ["data"]
+seed-paths: ["data"]
 macro-paths: ["macros"]
 target-path: "target"
 clean-targets: ["target", "dbt_modules"]
 
+on-run-end:
+  - "{{ finalize_audit() }}"
+
 models:
   smart_teem_dbt:
+    +schema: PUBLIC
+    1_stg:
+      +database: STG
+      +schema: PUBLIC
+      +materialized: view
     2_wrk:
       +database: WRK
       +schema: PUBLIC
       +materialized: table
-
+      +pre-hook:  "{{ log_execution_start() }}"
+      +post-hook: "{{ log_execution_end() }}"
+    3_tch:
+      +database: TCH
+      +schema: PUBLIC
+      +materialized: table
+      +pre-hook:  "{{ log_execution_start() }}"
+      +post-hook: "{{ log_execution_end() }}"
     4_soc:
       +database: SOC
       +schema: PUBLIC
       +materialized: incremental
+      +pre-hook:  "{{ log_execution_start() }}"
+      +post-hook: "{{ log_execution_end() }}"

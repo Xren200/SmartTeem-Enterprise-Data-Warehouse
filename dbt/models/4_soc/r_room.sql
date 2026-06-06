@@ -1,6 +1,11 @@
--- models/4_soc/r_room.sql
--- Load SOC.PUBLIC.R_ROOM from WRK.PUBLIC.WRK_ROOM.
--- SOC layer should not recreate the full table at each run, so we use incremental materialization.
+<<<<<<< dbt/models/4_soc/r_room.sql
+-- Transform STG.PUBLIC.CHAMBRE into SOC.PUBLIC.R_ROOM.
+
+{{
+  config(
+    post_hook=["{{ check_duplicates('ROOM_NUM') }}"]
+  )
+}}
 
 {{ config(
     materialized='incremental',
@@ -22,7 +27,6 @@ with wrk_room as (
     from {{ ref('wrk_room') }}
 
 )
-
 select
     ROOM_NUM,
     ROOM_NAME,
