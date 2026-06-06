@@ -18,19 +18,23 @@ models:
     +schema: PUBLIC
     1_stg:
       +database: STG
+      +schema: PUBLIC
       +materialized: view
     2_wrk:
       +database: WRK
+      +schema: PUBLIC
       +materialized: table
       +pre-hook:  "{{ log_execution_start() }}"
       +post-hook: "{{ log_execution_end() }}"
     3_tch:
       +database: TCH
+      +schema: PUBLIC
       +materialized: table
       +pre-hook:  "{{ log_execution_start() }}"
       +post-hook: "{{ log_execution_end() }}"
     4_soc:
       +database: SOC
+      +schema: PUBLIC
       +materialized: incremental
       +pre-hook:  "{{ log_execution_start() }}"
       +post-hook: "{{ log_execution_end() }}"

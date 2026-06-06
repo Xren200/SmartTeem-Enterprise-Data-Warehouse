@@ -1,3 +1,4 @@
+<<<<<<< dbt/models/4_soc/r_room.sql
 -- Transform STG.PUBLIC.CHAMBRE into SOC.PUBLIC.R_ROOM.
 
 {{
@@ -6,25 +7,34 @@
   )
 }}
 
-with source_chambre as (
+{{ config(
+    materialized='incremental',
+    unique_key='ROOM_NUM',
+    incremental_strategy='merge',
+    merge_exclude_columns=['EXEC_ID', 'INSERTED_AT']
+) }}
+
+with wrk_room as (
+
     select
-        NO_CHAMBRE,
-        NOM_CHAMBRE,
-        NO_ETAGE,
-        NOM_BATIMENT,
-        TYPE_CHAMBRE,
-        PRIX_JOUR,
-        DT_CREATION
-    from {{ source('stg', 'chambre') }}
+        ROOM_NUM,
+        ROOM_NAME,
+        FLOR_NUM,
+        BULD_NAME,
+        ROOM_TYP,
+        ROOM_DAY_RATE,
+        CRTN_DT
+    from {{ ref('wrk_room') }}
+
 )
 select
-    NO_CHAMBRE as ROOM_NUM,
-    NOM_CHAMBRE as ROOM_NAME,
-    NO_ETAGE as FLOR_NUM,
-    NOM_BATIMENT as BULD_NAME,
-    TYPE_CHAMBRE as ROOM_TYP,
-    PRIX_JOUR as ROOM_DAY_RATE,
-    DT_CREATION as CRTN_DT,
-    '{{ invocation_id }}' as EXEC_ID,
+    ROOM_NUM,
+    ROOM_NAME,
+    FLOR_NUM,
+    BULD_NAME,
+    ROOM_TYP,
+    ROOM_DAY_RATE,
+    CRTN_DT,
+    UUID_STRING() as EXEC_ID,
     current_timestamp() as INSERTED_AT
-from source_chambre
+from wrk_room

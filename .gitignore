@@ -31,3 +31,9 @@ dbt/.user.yml
 #*.xlsx
 SMART TEEM - Présentation TD 1 (Lot 1).pdf
 Docs/SMART TEEM - UTC -  Présentation de projets - 2026.pdf
+
+# dbt local/runtime files
+dbt/.user.yml
+dbt/logs/
+dbt/target/
+dbt/dbt_packages/
