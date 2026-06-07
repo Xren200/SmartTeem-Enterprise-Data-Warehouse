@@ -15,7 +15,7 @@ with wrk_party as (
     select
         PART_ID,
         SRC_ID,
-        SRC_TYPas
+        SRC_TYP
     from {{ ref('wrk_party') }}
 
 )

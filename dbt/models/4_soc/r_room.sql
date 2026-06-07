@@ -1,4 +1,3 @@
-<<<<<<< dbt/models/4_soc/r_room.sql
 -- Transform STG.PUBLIC.CHAMBRE into SOC.PUBLIC.R_ROOM.
 
 {{
