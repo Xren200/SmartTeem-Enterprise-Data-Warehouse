@@ -9,10 +9,10 @@
     - Counts key_column groups with more than one row in the freshly-built table.
     - If duplicates found:
         * Emits a WARNING line to the dbt console (visible in `dbt run` output).
-        * Overwrites STATUS='WARNING' and sets DUPLICATE_COUNT in EXECUTION_LOG,
+        * Overwrites STATUS='WARNING' and sets DUPLICATE_COUNT in T_SUIVI_TRMT,
           overriding the 'SUCCESS' written by log_execution_end.
     - If clean:
-        * Emits an OK line to the console; EXECUTION_LOG is left at STATUS='SUCCESS'.
+        * Emits an OK line to the console; T_SUIVI_TRMT is left at STATUS='SUCCESS'.
 
     Ordering note: this must run AFTER log_execution_end so that the WARNING
     correctly overrides SUCCESS rather than being overwritten by it.
@@ -35,12 +35,12 @@
         "[WARNING] " ~ dup_count ~ " duplicate(s) on " ~ key_column ~ " detected in " ~ this.name,
         info=True
       ) %}
-      UPDATE TCH.PUBLIC.EXECUTION_LOG
+      UPDATE TCH.PUBLIC.T_SUIVI_TRMT
       SET
           STATUS          = 'WARNING',
           DUPLICATE_COUNT = {{ dup_count }},
           MESSAGE         = '[WARN] ' || {{ dup_count }} || ' duplicate(s) on {{ key_column }}'
-      WHERE EXEC_ID    = '{{ invocation_id }}'
+      WHERE RUN_ID     = '{{ invocation_id }}'
         AND MODEL_NAME = '{{ this.name }}'
     {% else %}
       {% do log(
