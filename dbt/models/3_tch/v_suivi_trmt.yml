@@ -1,9 +1,8 @@
 version: 2
 
 models:
-  - name: t_suivi_trmt
+  - name: v_suivi_trmt
     description: "TCH transformation/model-level execution tracking (one row per model execution)"
-    materialized: view
     columns:
       - name: TRMT_ID
         description: "Unique identifier for this transformation execution"
@@ -11,11 +10,11 @@ models:
           - not_null
           - unique
       - name: RUN_ID
-        description: "Foreign key to t_suivi_run (links to parent run)"
+        description: "Foreign key to v_suivi_run (links to parent run)"
         tests:
           - not_null
           - relationships:
-              to: ref('t_suivi_run')
+              to: ref('v_suivi_run')
               field: RUN_ID
       - name: MODEL_NAME
         description: "dbt model name or technical object name"
