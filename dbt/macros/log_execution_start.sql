@@ -30,7 +30,7 @@
 
   INSERT INTO TCH.PUBLIC.T_SUIVI_TRMT
       (TRMT_ID, RUN_ID, MODEL_NAME, TARGET_TABLE, MATERIALIZATION_TYPE, STARTED_AT, STATUS, ROW_COUNT_BEFORE)
-  VALUES (
+  SELECT
       UUID_STRING(),
       '{{ invocation_id }}',
       '{{ this.name }}',
@@ -39,5 +39,4 @@
       current_timestamp(),
       'STARTED',
       {{ row_count_before }}
-  )
 {% endmacro %}

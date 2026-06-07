@@ -22,7 +22,7 @@
   {% if execute %}
     {# Part 1: Mark failed/skipped transformations #}
     {% for result in results %}
-      {% if result.status != 'success' %}
+      {% if result.status not in ['success', 'pass'] %}
 
         {% set raw_msg = result.message if result.message else 'dbt status: ' ~ result.status %}
         {% set safe_msg = raw_msg | replace("'", "''") | truncate(990) %}
@@ -47,7 +47,7 @@
     {% set has_failures = false %}
     
     {% for result in results %}
-      {% if result.status != 'success' %}
+      {% if result.status not in ['success', 'pass'] %}
         {% set has_failures = true %}
         {% if run_status == 'SUCCESS' %}
           {% set run_status = 'FAILED' %}
