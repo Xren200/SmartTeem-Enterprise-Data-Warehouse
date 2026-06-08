@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: wrk_telephone
+    description: "WRK table for patient telephone data, enriched with party identifiers"
+    columns:
+      - name: PART_ID
+        description: "Party identifier assigned to the patient"
+      - name: CNTR_IND
+        description: "Telephone country dialing prefix"
+      - name: TELP_NUM
+        description: "Telephone number"
+      - name: STRT_VALD_DTTM
+        description: "Validity start timestamp for the telephone record"
+      - name: END_VALD_DTTM
+        description: "Validity end timestamp for the telephone record"

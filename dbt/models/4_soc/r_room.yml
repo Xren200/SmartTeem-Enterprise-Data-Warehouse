@@ -20,5 +20,3 @@ models:
         description: "Creation date"
       - name: EXEC_ID
         description: "Execution UUID for load tracing"
-      - name: INSERTED_AT
-        description: "Load timestamp"

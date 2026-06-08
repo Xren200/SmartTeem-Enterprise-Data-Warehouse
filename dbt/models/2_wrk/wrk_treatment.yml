@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: wrk_treatment
+    description: "WRK table for treatment records, transformed from STG.PUBLIC.TRAITEMENT"
+    columns:
+      - name: TRET_ID
+        description: "Treatment identifier"
+      - name: CD_MEDICAMENT
+        description: "Medication code"
+      - name: CATG_MEDICAMENT
+        description: "Medication category"
+      - name: MARQUE_FABRI
+        description: "Medication manufacturer brand"
+      - name: MEDC_QTY
+        description: "Medication quantity"
+      - name: DOSG_DSC
+        description: "Dosage description"
+      - name: CONS_ID
+        description: "Consultation identifier"
+      - name: TRET_CRTN_DTTM
+        description: "Treatment creation timestamp"

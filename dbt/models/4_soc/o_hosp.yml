@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: o_hosp
+    description: "SOC hospitalization table loaded from WRK.PUBLIC.WRK_HOSPITALIZATION"
+    columns:
+      - name: HOSP_ID
+        description: "Hospitalization identifier"
+      - name: CONS_ID
+        description: "Consultation identifier"
+      - name: ROOM_NUM
+        description: "Room number"
+      - name: HOSP_STRT_DTTM
+        description: "Hospitalization start timestamp"
+      - name: HOSP_END_DTTM
+        description: "Hospitalization end timestamp"
+      - name: HOSP_FINL_RATE
+        description: "Hospitalization cost"
+      - name: STFF_ID
+        description: "Staff identifier responsible for the hospitalization"
+      - name: EXEC_ID
+        description: "Execution UUID for load tracing"

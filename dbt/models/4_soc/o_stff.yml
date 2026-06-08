@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: o_stff
+    description: "SOC staff table loaded from WRK.PUBLIC.WRK_STAFF"
+    columns:
+      - name: PART_ID
+        description: "Party identifier for the staff member"
+      - name: WORK_STRT_DTTM
+        description: "Work start timestamp"
+      - name: WORK_END_DTTM
+        description: "Work end timestamp"
+      - name: WORK_END_RESN
+        description: "Reason for end of activity"
+      - name: EXEC_ID
+        description: "Execution UUID for load tracing"

@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: wrk_individual
+    description: "WRK table for individual patient details, enriched with party identifiers"
+    columns:
+      - name: PART_ID
+        description: "Party identifier assigned to patients via WRK_PARTY"
+      - name: SRC_ID
+        description: "Source patient identifier"
+      - name: INDV_NAME
+        description: "Patient last name"
+      - name: INDV_FIRS_NAME
+        description: "Patient first name"
+      - name: INDV_STTS_CD
+        description: "Individual status code (not available from source)"
+      - name: CRTN_DTTM
+        description: "Record creation timestamp"
+      - name: UPDT_DTTM
+        description: "Record update timestamp"
+      - name: BIRT_DT
+        description: "Date of birth"
+      - name: BIRT_CITY
+        description: "Birth city"
+      - name: BIRT_CNTR
+        description: "Birth country"
+      - name: SOCL_NUM
+        description: "Social security number"

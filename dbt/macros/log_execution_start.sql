@@ -11,7 +11,6 @@
   #}
   {% set row_count_before = 0 %}
   {% set mat = config.get('materialized', 'table') %}
-  {% set trmt_id = modules.uuid.uuid4().hex | upper %}
 
   {% if execute %}
     {% set existing = adapter.get_relation(
@@ -31,8 +30,8 @@
 
   INSERT INTO TCH.PUBLIC.T_SUIVI_TRMT
       (TRMT_ID, RUN_ID, MODEL_NAME, TARGET_TABLE, MATERIALIZATION_TYPE, STARTED_AT, STATUS, ROW_COUNT_BEFORE)
-  VALUES (
-      '{{ trmt_id }}',
+  SELECT
+      UUID_STRING(),
       '{{ invocation_id }}',
       '{{ this.name }}',
       '{{ this.database }}.{{ this.schema }}.{{ this.name }}',
@@ -40,5 +39,5 @@
       current_timestamp(),
       'STARTED',
       {{ row_count_before }}
-  )
+  ;
 {% endmacro %}

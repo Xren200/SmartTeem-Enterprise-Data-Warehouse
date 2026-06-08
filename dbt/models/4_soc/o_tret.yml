@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: o_tret
+    description: "SOC treatment table loaded from WRK.PUBLIC.WRK_TREATMENT and enriched with the WRK medicine identifier"
+    columns:
+      - name: TRET_ID
+        description: "Treatment identifier"
+      - name: MEDC_ID
+        description: "Medicine identifier from WRK.PUBLIC.WRK_MEDICINE"
+      - name: MEDC_QTY
+        description: "Medication quantity"
+      - name: DOSG_DSC
+        description: "Dosage description"
+      - name: CONS_ID
+        description: "Consultation identifier"
+      - name: TRET_CRTN_DTTM
+        description: "Treatment creation timestamp"
+      - name: EXEC_ID
+        description: "Execution UUID for load tracing"
