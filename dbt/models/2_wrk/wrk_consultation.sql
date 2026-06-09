@@ -1,6 +1,4 @@
 -- dbt/models/2_wrk/wrk_consultation.sql
--- Build the intermediate WRK consultation table from STG.PUBLIC.CONSULTATION.
-
 with source_consultation as (
     select
         ID_CONSULT,
@@ -18,7 +16,6 @@ with source_consultation as (
         INDIC_HOSPI
     from {{ source('stg', 'consultation') }}
 )
-
 select
     ID_CONSULT as CONS_ID,
     ID_PERSONNEL as STFF_ID,
@@ -27,7 +24,7 @@ select
     TS_FIN_CONSULT as CONS_END_DTTM,
     POIDS_PATIENT as PATN_WEGH,
     TEMP_PATIENT as PATN_TEMP,
-    UNIT_TEMP,
+    UNIT_TEMP as TEMP_UNIT,
     TENSION_PATIENT as BLD_PRSS,
     DSC_PATHO as PATH_DSC,
     case when lower(INDIC_DIABETE) in ('1', 'true', 'yes') then 1 else 0 end as DIBT_IND,
