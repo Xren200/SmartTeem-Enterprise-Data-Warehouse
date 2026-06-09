@@ -5,7 +5,7 @@
     materialized='incremental',
     unique_key='PART_ID',
     incremental_strategy='merge',
-    merge_exclude_columns=['EXEC_ID'],
+    merge_exclude_columns=['EXEC_ID', 'INSERTED_AT'],
     post_hook=["{{ check_duplicates('PART_ID') }}"]
 ) }}
 
@@ -35,7 +35,8 @@ select
     BIRT_CITY,
     BIRT_CNTR,
     SOCL_NUM,
-    {{ current_treatment_id() }} as EXEC_ID
+    {{ current_treatment_id() }} as EXEC_ID,
+    current_timestamp() as INSERTED_AT
 from wrk_individual
 {% if is_incremental() %}
 where not exists (

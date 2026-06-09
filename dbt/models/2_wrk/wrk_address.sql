@@ -2,7 +2,7 @@
 -- Build the intermediate WRK address table from STG.PUBLIC.PATIENT and WRK.PUBLIC.WRK_PARTY.
 
 with source_patient as (
-    select
+    select distinct
         ID_PATIENT,
         NUM_VOIE,
         DSC_VOIE,

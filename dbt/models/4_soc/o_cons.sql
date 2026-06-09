@@ -5,7 +5,7 @@
     materialized='incremental',
     unique_key='CONS_ID',
     incremental_strategy='merge',
-    merge_exclude_columns=['EXEC_ID'],
+    merge_exclude_columns=['EXEC_ID', 'INSERTED_AT'],
     post_hook=["{{ check_duplicates('CONS_ID') }}"]
 ) }}
 
@@ -41,7 +41,8 @@ select
     DIBT_IND,
     TRET_ID,
     HOSP_IND,
-    {{ current_treatment_id() }} as EXEC_ID
+    {{ current_treatment_id() }} as EXEC_ID,
+    current_timestamp() as INSERTED_AT
 from wrk_consultation
 {% if is_incremental() %}
 where not exists (

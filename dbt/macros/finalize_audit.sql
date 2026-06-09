@@ -43,15 +43,11 @@
     {% endfor %}
 
     {# Part 2: Finalize run-level aggregates #}
-    {% set run_status = 'SUCCESS' %}
-    {% set has_failures = false %}
+    {% set status_state = namespace(run_status='SUCCESS') %}
     
     {% for result in results %}
       {% if result.status not in ['success', 'pass'] %}
-        {% set has_failures = true %}
-        {% if run_status == 'SUCCESS' %}
-          {% set run_status = 'FAILED' %}
-        {% endif %}
+        {% set status_state.run_status = 'FAILED' %}
       {% endif %}
     {% endfor %}
 
@@ -71,13 +67,13 @@
     {% do run_query(
         "UPDATE TCH.PUBLIC.T_SUIVI_RUN "
         ~ "SET ENDED_AT = current_timestamp(), "
-        ~ "    STATUS = '" ~ run_status ~ "', "
+        ~ "    STATUS = '" ~ status_state.run_status ~ "', "
         ~ "    TOTAL_MODELS = " ~ total_models ~ ", "
         ~ "    TOTAL_ROWS_ADDED = " ~ total_rows_added ~ ", "
         ~ "    TOTAL_DUPLICATE_COUNT = " ~ total_duplicate_count ~ " "
         ~ "WHERE RUN_ID = '" ~ invocation_id ~ "'"
     ) %}
 
-    {% do log("[TCH] Run finalized: RUN_ID=" ~ invocation_id[:8] ~ " | STATUS=" ~ run_status ~ " | MODELS=" ~ total_models, info=True) %}
+    {% do log("[TCH] Run finalized: RUN_ID=" ~ invocation_id[:8] ~ " | STATUS=" ~ status_state.run_status ~ " | MODELS=" ~ total_models, info=True) %}
   {% endif %}
 {% endmacro %}

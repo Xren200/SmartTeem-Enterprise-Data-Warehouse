@@ -5,7 +5,7 @@
     materialized='incremental',
     unique_key='PART_ID',
     incremental_strategy='merge',
-    merge_exclude_columns=['EXEC_ID'],
+    merge_exclude_columns=['EXEC_ID', 'INSERTED_AT'],
     post_hook=["{{ check_duplicates('PART_ID') }}"]
 ) }}
 
@@ -23,7 +23,8 @@ select
     WORK_STRT_DTTM,
     WORK_END_DTTM,
     WORK_END_RESN,
-    {{ current_treatment_id() }} as EXEC_ID
+    {{ current_treatment_id() }} as EXEC_ID,
+    current_timestamp() as INSERTED_AT
 from wrk_staff
 {% if is_incremental() %}
 where not exists (

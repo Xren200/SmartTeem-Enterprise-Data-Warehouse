@@ -13,6 +13,10 @@ with source_patient as (
         TS_CREATION_PATIENT,
         TS_MAJ_PATIENT
     from {{ source('stg', 'patient') }}
+    qualify row_number() over (
+        partition by ID_PATIENT
+        order by TS_MAJ_PATIENT desc, TS_CREATION_PATIENT desc
+    ) = 1
 ),
 patient_party as (
     select

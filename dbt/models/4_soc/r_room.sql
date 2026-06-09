@@ -4,7 +4,7 @@
     materialized='incremental',
     unique_key='ROOM_NUM',
     incremental_strategy='merge',
-    merge_exclude_columns=['EXEC_ID'],
+    merge_exclude_columns=['EXEC_ID', 'INSERTED_AT'],
     post_hook=["{{ check_duplicates('ROOM_NUM') }}"]
 ) }}
 
@@ -29,5 +29,6 @@ select
     ROOM_TYP,
     ROOM_DAY_RATE,
     CRTN_DT,
-    {{ current_treatment_id() }} as EXEC_ID
+    {{ current_treatment_id() }} as EXEC_ID,
+    current_timestamp() as INSERTED_AT
 from wrk_room

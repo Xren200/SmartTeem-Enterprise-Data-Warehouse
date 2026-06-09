@@ -5,6 +5,7 @@
     materialized='incremental',
     unique_key='HOSP_ID',
     incremental_strategy='merge',
+    merge_exclude_columns=['EXEC_ID', 'INSERTED_AT'],
     post_hook=["{{ check_duplicates('HOSP_ID') }}"]
 ) }}
 
@@ -28,5 +29,6 @@ select
     HOSP_END_DTTM,
     HOSP_FINL_RATE,
     STFF_ID,
-    {{ current_treatment_id() }} as EXEC_ID
+    {{ current_treatment_id() }} as EXEC_ID,
+    current_timestamp() as INSERTED_AT
 from wrk_hospitalization

@@ -40,8 +40,7 @@
           STATUS          = 'WARNING',
           DUPLICATE_COUNT = {{ dup_count }},
           MESSAGE         = '[WARN] ' || {{ dup_count }} || ' duplicate(s) on {{ key_column }}'
-      WHERE RUN_ID     = '{{ invocation_id }}'
-        AND MODEL_NAME = '{{ this.name }}'
+      WHERE TRMT_ID = MD5('{{ invocation_id }}_{{ this.name }}')
     {% else %}
       {% do log(
         "[OK] No duplicates on " ~ key_column ~ " in " ~ this.name,

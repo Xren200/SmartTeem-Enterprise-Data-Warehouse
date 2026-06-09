@@ -81,6 +81,19 @@ def is_file_already_loaded(conn, file_name):
         return False
 
 
+def get_table_row_count(conn, table_name):
+    """Return the current STG row count for a table."""
+    try:
+        cursor = conn.cursor()
+        cursor.execute(f'SELECT COUNT(*) FROM STG.PUBLIC."{table_name}"')
+        count = cursor.fetchone()[0]
+        cursor.close()
+        return int(count)
+    except Exception as e:
+        logging.warning(f"Unable to count rows in {table_name}: {e}")
+        return 0
+
+
 def log_load_start(conn, load_id, file_name, table_name):
     """
     Enregistre le début du processus d'ingestion dans TCH.PUBLIC.LOAD_LOG.
@@ -120,7 +133,7 @@ def log_load_end(conn, load_id, status, rows_processed=0, message=None):
         logging.error(f"Impossible de mettre à jour la fin de chargement pour le load {load_id} : {e}")
 
 
-def load_file(conn, file_path, table_name, load_type):
+def load_file(conn, file_path, table_name, load_type, force_reload=False):
     """
     Charge un fichier individuel dans sa table cible STG.
     Loads an individual file into its target STG table.
@@ -130,11 +143,18 @@ def load_file(conn, file_path, table_name, load_type):
     # Pour les chargements incrémentaux (delta), assurer l'idempotence
     # For incremental loads (delta), guarantee idempotence by checking load history
     if load_type == 'delta':
-        if is_file_already_loaded(conn, file_name):
+        if is_file_already_loaded(conn, file_name) and not force_reload:
             msg = f"Fichier {file_name} déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence."
             logging.info(msg)
             print(msg)
             return
+        if force_reload:
+            msg = (
+                f"Table {table_name} was empty at run start. Force reloading {file_name} "
+                "despite LOAD_LOG history."
+            )
+            logging.info(msg)
+            print(msg)
 
     # Génération d'un identifiant unique d'exécution
     # Generate a unique execution tracking ID
@@ -230,6 +250,17 @@ def ingest_stg():
         conn = get_connection()
         logging.info('Connection established successfully.')
 
+        force_reload_delta_tables = {
+            table_name
+            for table_name, load_type in FILE_CONFIG.values()
+            if load_type == 'delta' and get_table_row_count(conn, table_name) == 0
+        }
+        if force_reload_delta_tables:
+            logging.info(
+                "Delta tables empty at run start; force reload enabled for: "
+                f"{sorted(force_reload_delta_tables)}"
+            )
+
         for folder in folders:
             folder_path = os.path.join(DATA_DIR, folder)
             logging.info(f'--- Processing folder: {folder} ---')
@@ -246,7 +277,13 @@ def ingest_stg():
                     continue
 
                 file_path = os.path.join(folder_path, matching[0])
-                load_file(conn, file_path, table_name, load_type)
+                load_file(
+                    conn,
+                    file_path,
+                    table_name,
+                    load_type,
+                    force_reload=table_name in force_reload_delta_tables
+                )
 
     except Exception as e:
         logging.critical(f'Critical error: {e}')

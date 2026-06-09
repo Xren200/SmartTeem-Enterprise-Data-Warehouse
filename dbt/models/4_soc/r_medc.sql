@@ -8,7 +8,7 @@
     materialized='incremental',
     unique_key=['MEDC_CD', 'MEDC_CATG', 'MANF_BRND'],
     incremental_strategy='merge',
-    merge_exclude_columns=['EXEC_ID']
+    merge_exclude_columns=['EXEC_ID', 'INSERTED_AT']
 ) }}
 
 with wrk_medicine as (
@@ -31,7 +31,8 @@ select
     MEDC_COND,
     MEDC_CATG,
     MANF_BRND,
-    {{ current_treatment_id() }} as EXEC_ID
+    {{ current_treatment_id() }} as EXEC_ID,
+    current_timestamp() as INSERTED_AT
 from wrk_medicine
 {% if is_incremental() %}
 where not exists (

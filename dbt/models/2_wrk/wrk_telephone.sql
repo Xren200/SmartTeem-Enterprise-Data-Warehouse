@@ -2,7 +2,7 @@
 -- Build the intermediate WRK telephone table from STG.PUBLIC.PATIENT and WRK.PUBLIC.WRK_PARTY.
 
 with source_patient as (
-    select
+    select distinct
         ID_PATIENT,
         IND_PAYS_NUM_TELP,
         NUM_TELEPHONE,

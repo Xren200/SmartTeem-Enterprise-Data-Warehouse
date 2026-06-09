@@ -31,7 +31,7 @@
   INSERT INTO TCH.PUBLIC.T_SUIVI_TRMT
       (TRMT_ID, RUN_ID, MODEL_NAME, TARGET_TABLE, MATERIALIZATION_TYPE, STARTED_AT, STATUS, ROW_COUNT_BEFORE)
   SELECT
-      UUID_STRING(),
+      MD5('{{ invocation_id }}_{{ this.name }}'),
       '{{ invocation_id }}',
       '{{ this.name }}',
       '{{ this.database }}.{{ this.schema }}.{{ this.name }}',
