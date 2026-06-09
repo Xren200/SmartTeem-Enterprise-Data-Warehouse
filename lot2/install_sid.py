@@ -72,7 +72,7 @@ def install_sid():
         #===================================================================
 
         # List of data bases to create if they don't exist
-        bases = ['STG', 'TCH', 'WRK', 'SOC']
+        bases = ['STG', 'TCH', 'WRK', 'SOC', 'REJ']
         
         for db in bases:
             try:
@@ -96,7 +96,8 @@ def install_sid():
             'STG': os.path.join(SCRIPT_DIR, 'sql', 'STG_tables.sql'),
             'TCH': os.path.join(SCRIPT_DIR, 'sql', 'TCH_tables.sql'),
             'WRK': os.path.join(SCRIPT_DIR, 'sql', 'WRK_tables.sql'),
-            'SOC': os.path.join(SCRIPT_DIR, 'sql', 'SOC_tables.sql')
+            'SOC': os.path.join(SCRIPT_DIR, 'sql', 'SOC_tables.sql'),
+            'REJ': os.path.join(SCRIPT_DIR, 'sql', 'REJ_tables.sql')
         }
         for base, path in schema_files.items():
             if os.path.exists(path):

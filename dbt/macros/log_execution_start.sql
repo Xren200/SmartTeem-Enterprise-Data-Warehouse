@@ -39,5 +39,4 @@
       current_timestamp(),
       'STARTED',
       {{ row_count_before }}
-  ;
 {% endmacro %}

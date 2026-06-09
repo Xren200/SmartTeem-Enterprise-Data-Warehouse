@@ -1,9 +1,8 @@
 version: 2
 
 models:
-  - name: t_suivi_run
+  - name: v_suivi_run
     description: "TCH pipeline run-level tracking (one row per dbt execution)"
-    materialized: view
     columns:
       - name: RUN_ID
         description: "Unique identifier for this run (dbt invocation_id)"
