@@ -1,0 +1,7 @@
+venv-airflow/
+airflow/*.cfg
+airflow/*.db
+airflow/*.py
+airflow/logs/
+airflow/plugins/
+__pycache__/
