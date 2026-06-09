@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: wrk_consultation
+    description: "WRK table for consultations, transformed from STG.PUBLIC.CONSULTATION"
+    columns:
+      - name: CONS_ID
+        description: "Consultation identifier"
+      - name: STFF_ID
+        description: "Personnel identifier for the consultation"
+      - name: PATN_ID
+        description: "Patient identifier for the consultation"
+      - name: CONS_STRT_DTTM
+        description: "Consultation start timestamp"
+      - name: CONS_END_DTTM
+        description: "Consultation end timestamp"
+      - name: PATN_WEGH
+        description: "Patient weight"
+      - name: PATN_TEMP
+        description: "Patient temperature"
+      - name: TEMP_UNIT
+        description: "Temperature unit"
+      - name: BLD_PRSS
+        description: "Patient blood pressure"
+      - name: PATH_DSC
+        description: "Pathology description"
+      - name: DIBT_IND
+        description: "Diabetes indicator"
+      - name: TRET_ID
+        description: "Treatment identifier for the consultation"
+      - name: HOSP_IND
+        description: "Hospitalization indicator"

@@ -8,3 +8,29 @@
 {"data":{},"info":{"category":"","code":"","extra":{},"invocation_id":"019e8770-f4c7-76e2-82fe-80e262ac6094","level":"debug","msg":"No active cloud project configured, skipping remote license","name":"Generic","pid":24508,"thread":"tokio-rt-worker","ts":"2026-06-02T08:26:27.518258Z"}}
 {"data":{"columns":[],"is_inline":true,"node_name":"license_info","output_format":"json","preview":"{\n  \"status\": \"not_found\",\n  \"licensing_enabled\": true\n}","unique_id":"license.info"},"info":{"category":"","code":"Q041","extra":{},"invocation_id":"019e8770-f4c7-76e2-82fe-80e262ac6094","level":"info","msg":"{\n  \"status\": \"not_found\",\n  \"licensing_enabled\": true\n}","name":"ShowNode","pid":24508,"thread":"tokio-rt-worker","ts":"2026-06-02T08:26:27.520867Z"}}
 {"data":{"completed_at":"2026-06-02T08:26:28.029962Z","elapsed":0.5411939024925232,"success":true},"info":{"category":"","code":"Q039","extra":{},"invocation_id":"019e8770-f4c7-76e2-82fe-80e262ac6094","level":"info","msg":"\n==================== Execution Summary =====================\nFinished 'license' successfully [541ms]","name":"CommandCompleted","pid":24508,"thread":"tokio-rt-worker","ts":"2026-06-02T08:26:28.032565Z"}}
+[0m15:33:58.971586 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000204A7D04340>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000204A8D82500>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000204A8D81A80>]}
+
+
+============================== 15:33:58.976570 | eef16c83-4abc-40f4-a82b-e6d0a1a9a3e0 ==============================
+[0m15:33:58.976570 [info ] [MainThread]: Running with dbt=1.11.11
+[0m15:33:58.977566 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': 'C:\\Users\\User\\OneDrive\\Documents\\-UTC-\\GI04\\NF26\\projet-smart-teem\\dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt compile --models 2_wrk 4_soc', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'logs'}
+[0m15:33:58.977566 [warn ] [MainThread]: [[33mWARNING[0m]: Deprecated functionality
+Usage of `--models`, `--model`, and `-m` is deprecated in favor of `--select` or
+`-s`.
+[0m15:33:58.978758 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': 'eef16c83-4abc-40f4-a82b-e6d0a1a9a3e0', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000204A8BB7A60>]}
+[0m15:33:58.979874 [error] [MainThread]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\User\OneDrive\Documents\-UTC-\GI04\NF26\projet-smart-teem\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m15:33:58.980887 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- ModelParamUsageDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m15:33:58.983082 [debug] [MainThread]: Command `dbt compile` failed at 15:33:58.982086 after 0.09 seconds
+[0m15:33:58.984125 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000204A7D04340>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000204A8BB7850>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000204A7DCF880>]}
+[0m15:33:58.984125 [debug] [MainThread]: Flushing usage events
+[0m15:33:59.517294 [debug] [MainThread]: An error was encountered while trying to flush usage events

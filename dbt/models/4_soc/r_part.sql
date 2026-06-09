@@ -7,7 +7,8 @@
 {{ config(
     materialized='incremental',
     unique_key=['SRC_ID', 'SRC_TYP'],
-    incremental_strategy='append'
+    incremental_strategy='merge',
+    merge_exclude_columns=['EXEC_ID']
 ) }}
 
 with wrk_party as (
@@ -24,8 +25,7 @@ select
     PART_ID,
     SRC_ID,
     SRC_TYP,
-    UUID_STRING() as EXEC_ID,
-    current_timestamp() as INSERTED_AT
+    {{ current_treatment_id() }} as EXEC_ID
 from wrk_party
 {% if is_incremental() %}
 where not exists (

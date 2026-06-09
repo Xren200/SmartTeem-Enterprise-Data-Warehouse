@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: wrk_staff
+    description: "WRK table for hospital staff details, enriched with party identifiers"
+    columns:
+      - name: PART_ID
+        description: "Party identifier assigned to staff via WRK_PARTY"
+      - name: SRC_ID
+        description: "Source personnel identifier"
+      - name: SRC_TYP
+        description: "Staff type or function"
+      - name: WORK_STRT_DTTM
+        description: "Work start timestamp"
+      - name: WORK_END_DTTM
+        description: "Work end timestamp"
+      - name: WORK_END_RESN
+        description: "Reason for end of activity"

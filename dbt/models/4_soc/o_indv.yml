@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: o_indv
+    description: "SOC individual table loaded from WRK.PUBLIC.WRK_INDIVIDUAL"
+    columns:
+      - name: PART_ID
+        description: "Party identifier for the individual"
+      - name: INDV_NAME
+        description: "Individual last name"
+      - name: INDV_FIRS_NAME
+        description: "Individual first name"
+      - name: INDV_STTS_CD
+        description: "Individual status code"
+      - name: CRTN_DTTM
+        description: "Record creation timestamp"
+      - name: UPDT_DTTM
+        description: "Record update timestamp"
+      - name: BIRT_DT
+        description: "Birth date"
+      - name: BIRT_CITY
+        description: "Birth city"
+      - name: BIRT_CNTR
+        description: "Birth country"
+      - name: SOCL_NUM
+        description: "Social security number"
+      - name: EXEC_ID
+        description: "Execution UUID for load tracing"

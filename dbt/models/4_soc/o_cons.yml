@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: o_cons
+    description: "SOC consultation table loaded from WRK.PUBLIC.WRK_CONSULTATION"
+    columns:
+      - name: CONS_ID
+        description: "Consultation identifier"
+      - name: STFF_ID
+        description: "Staff identifier"
+      - name: PATN_ID
+        description: "Patient identifier"
+      - name: CONS_STRT_DTTM
+        description: "Consultation start timestamp"
+      - name: CONS_END_DTTM
+        description: "Consultation end timestamp"
+      - name: PATN_WEGH
+        description: "Patient weight"
+      - name: PATN_TEMP
+        description: "Patient temperature"
+      - name: TEMP_UNIT
+        description: "Temperature unit"
+      - name: BLD_PRSS
+        description: "Patient blood pressure"
+      - name: PATH_DSC
+        description: "Pathology description"
+      - name: DIBT_IND
+        description: "Diabetes indicator"
+      - name: TRET_ID
+        description: "Treatment identifier"
+      - name: HOSP_IND
+        description: "Hospitalization indicator"
+      - name: EXEC_ID
+        description: "Execution UUID for load tracing"

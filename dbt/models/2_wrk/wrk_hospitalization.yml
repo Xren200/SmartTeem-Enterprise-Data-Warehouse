@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: wrk_hospitalization
+    description: "WRK table for hospitalizations, transformed from STG.PUBLIC.HOSPITALISATION"
+    columns:
+      - name: HOSP_ID
+        description: "Hospitalization identifier"
+      - name: ID_CONSULT
+        description: "Consultation identifier"
+      - name: NO_CHAMBRE
+        description: "Room number"
+      - name: HOSP_STRT_DTTM
+        description: "Hospitalization start timestamp"
+      - name: HOSP_END_DTTM
+        description: "Hospitalization end timestamp"
+      - name: HOSP_FINL_RATE
+        description: "Hospitalization cost"
+      - name: STFF_ID
+        description: "Responsible staff identifier"

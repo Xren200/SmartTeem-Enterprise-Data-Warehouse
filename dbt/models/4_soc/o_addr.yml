@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: o_addr
+    description: "SOC address table loaded from WRK.PUBLIC.WRK_ADDRESS"
+    columns:
+      - name: PART_ID
+        description: "Party identifier for the address"
+      - name: STRT_NUM
+        description: "Street number"
+      - name: STRT_DSC
+        description: "Street description"
+      - name: COMP_STRT
+        description: "Address complement"
+      - name: POST_CD
+        description: "Postal code"
+      - name: CITY_NAME
+        description: "City name"
+      - name: CNTR_NAME
+        description: "Country name"
+      - name: STRT_VALD_DTTM
+        description: "Address validity start timestamp"
+      - name: END_VALD_DTTM
+        description: "Address validity end timestamp"
+      - name: EXEC_ID
+        description: "Execution UUID for load tracing"

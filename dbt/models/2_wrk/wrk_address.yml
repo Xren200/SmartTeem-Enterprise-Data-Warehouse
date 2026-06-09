@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: wrk_address
+    description: "WRK table for patient address data, enriched with party identifiers"
+    columns:
+      - name: PART_ID
+        description: "Party identifier assigned to the patient"
+      - name: STRT_NUM
+        description: "Street number"
+      - name: STRT_DSC
+        description: "Street description"
+      - name: COMP_STRT
+        description: "Address complement"
+      - name: POST_CD
+        description: "Postal code"
+      - name: CITY_NAME
+        description: "City name"
+      - name: CNTR_NAME
+        description: "Country name"
+      - name: STRT_VALD_DTTM
+        description: "Validity start timestamp for the address"
+      - name: END_VALD_DTTM
+        description: "Validity end timestamp for the address"
