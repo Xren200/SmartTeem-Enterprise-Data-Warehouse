@@ -57,3 +57,7 @@ The pipeline is idempotent:
 - Full source tables are refreshed.
 - Existing SOC identifiers remain stable.
 - Repeated dbt builds do not create duplicate business records.
+
+
+limit of our pipeline: 
+for delta files, if an id is a duplicate, meaning a future correction/update file, it is not handled correctly. We just assume that every delta file will always have new ids/rows(consultation/traitment/hospitalisation)
