@@ -1,7 +1,7 @@
 """
 DAG 2 - Pipeline quotidien : Ingestion STG + Alimentation DWH
 Étape 1 : ingest_stg.py  → charge les fichiers .txt dans STG
-Étape 2 : dbt run        → transforme STG → WRK → SOC
+Étape 2 : dbt build      → transforme STG → WRK → SOC et exécute les tests
 """
 
 import os
@@ -17,9 +17,9 @@ PROJECT_ROOT = os.environ.get(
 
 LOT2_DIR    = os.path.join(PROJECT_ROOT, 'lot2')
 DBT_DIR     = os.path.join(PROJECT_ROOT, 'dbt')
-VENV_PYTHON = os.path.join(LOT2_DIR, 'venv', 'bin', 'python')
-VENV_DBT    = os.path.join(LOT2_DIR, 'venv', 'bin', 'dbt')
-ENV_FILE    = os.path.join(LOT2_DIR, '.env')
+PYTHON_BIN  = os.environ.get('SMART_TEEM_PYTHON_BIN', 'python')
+DBT_BIN     = os.environ.get('SMART_TEEM_DBT_BIN', 'dbt')
+ENV_FILE    = os.path.join(DBT_DIR, '.env')
 
 with DAG(
     dag_id='smart_teem_pipeline',
@@ -39,27 +39,28 @@ with DAG(
 
             echo "=== Lancement de ingest_stg.py ==="
             cd {LOT2_DIR}
-            {VENV_PYTHON} ingest_stg.py
+            {PYTHON_BIN} ingest_stg.py
 
             echo "=== Ingestion STG terminée ==="
         """,
     )
 
-    dbt_run = BashOperator(
-        task_id='dbt_run',
+    dbt_build = BashOperator(
+        task_id='dbt_build',
         bash_command=f"""
             set -e
             echo "=== Chargement des variables d'environnement ==="
             export $(grep -v '^#' {ENV_FILE} | xargs)
 
-            echo "=== Lancement de dbt run ==="
+            echo "=== Lancement de dbt build ==="
             cd {DBT_DIR}
             export DBT_PROFILES_DIR={DBT_DIR}
-            {VENV_DBT} run
+            {DBT_BIN} build
 
-            echo "=== dbt run terminé ==="
+            echo "=== dbt build terminé ==="
         """,
     )
 
-    # Ordre d'exécution : ingest_stg doit finir avant dbt_run
-    ingest_stg >> dbt_run
+    # Ordre d'exécution : ingest_stg doit finir avant dbt_build
+    # dbt build instead of run to execute models and tests in one step
+    ingest_stg >> dbt_build

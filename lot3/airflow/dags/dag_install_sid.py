@@ -23,8 +23,9 @@ PROJECT_ROOT = os.environ.get(
 )
 
 LOT2_DIR    = os.path.join(PROJECT_ROOT, 'lot2')
-VENV_PYTHON = os.path.join(LOT2_DIR, 'venv', 'bin', 'python')
-ENV_FILE    = os.path.join(LOT2_DIR, '.env')
+DBT_DIR     = os.path.join(PROJECT_ROOT, 'dbt')
+PYTHON_BIN  = os.environ.get('SMART_TEEM_PYTHON_BIN', 'python')
+ENV_FILE    = os.path.join(DBT_DIR, '.env')
 REQUIRED_DBS = ['STG', 'WRK', 'SOC', 'TCH', 'REJ']
 
 
@@ -36,7 +37,7 @@ def check_databases(**kwargs):
     check_script = f"""
 import os, sys
 from dotenv import load_dotenv
-load_dotenv('{LOT2_DIR}/.env')
+load_dotenv('{ENV_FILE}')
 import snowflake.connector
 
 conn = snowflake.connector.connect(
@@ -62,7 +63,7 @@ else:
     sys.exit(0)
 """
     result = subprocess.run(
-        [VENV_PYTHON, '-c', check_script],
+        [PYTHON_BIN, '-c', check_script],
         capture_output=True, text=True
     )
     print(result.stdout)
@@ -95,7 +96,7 @@ with DAG(
             set -e
             export $(grep -v '^#' {ENV_FILE} | xargs)
             cd {LOT2_DIR}
-            {VENV_PYTHON} install_sid.py
+            {PYTHON_BIN} install_sid.py
         """,
     )
 
