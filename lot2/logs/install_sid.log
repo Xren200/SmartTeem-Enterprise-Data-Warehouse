@@ -61,3 +61,45 @@
 2026-06-06 18:56:36,300 - INFO - Database SOC detected (consistent): conditional creation.
 2026-06-06 18:56:37,625 - INFO - Script C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\lot2\sql\SOC_tables.sql executed successfully in SOC.
 2026-06-06 18:56:37,879 - INFO - Snowflake connection closed.
+2026-06-11 20:54:44,686 - INFO - --- Start of SID installation ---
+2026-06-11 20:54:44,686 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.11.15, Platform: Windows-10-10.0.26200-SP0
+2026-06-11 20:54:44,686 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-11 20:54:50,922 - INFO - Connection established successfully.
+2026-06-11 20:54:51,040 - INFO - Database 'STG' verified/created.
+2026-06-11 20:54:51,158 - INFO - Database 'TCH' verified/created.
+2026-06-11 20:54:51,281 - INFO - Database 'WRK' verified/created.
+2026-06-11 20:54:51,386 - INFO - Database 'SOC' verified/created.
+2026-06-11 20:54:51,500 - INFO - Database 'REJ' verified/created.
+2026-06-11 20:54:51,500 - INFO - --- Database installation completed successfully ---
+2026-06-11 20:54:51,570 - INFO - Database STG detected (volatile): forced recreation.
+2026-06-11 20:54:52,897 - INFO - Script C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\lot2\sql\STG_tables.sql executed successfully in STG.
+2026-06-11 20:54:52,964 - INFO - Database TCH detected (consistent): conditional creation.
+2026-06-11 20:54:53,887 - INFO - Script C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\lot2\sql\TCH_tables.sql executed successfully in TCH.
+2026-06-11 20:54:53,973 - INFO - Database WRK detected (volatile): forced recreation.
+2026-06-11 20:54:54,135 - INFO - Script C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\lot2\sql\WRK_tables.sql executed successfully in WRK.
+2026-06-11 20:54:54,185 - INFO - Database SOC detected (consistent): conditional creation.
+2026-06-11 20:54:56,102 - INFO - Script C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\lot2\sql\SOC_tables.sql executed successfully in SOC.
+2026-06-11 20:54:56,152 - INFO - Database REJ detected (consistent): conditional creation.
+2026-06-11 20:54:56,376 - INFO - Script C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\lot2\sql\REJ_tables.sql executed successfully in REJ.
+2026-06-11 20:54:56,449 - INFO - Snowflake connection closed.
+2026-06-11 21:50:54,668 - INFO - --- Start of SID installation ---
+2026-06-11 21:50:54,668 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.11.15, Platform: Windows-10-10.0.26200-SP0
+2026-06-11 21:50:54,673 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-11 21:50:58,748 - INFO - Connection established successfully.
+2026-06-11 21:50:58,812 - INFO - Database 'STG' verified/created.
+2026-06-11 21:50:58,859 - INFO - Database 'TCH' verified/created.
+2026-06-11 21:50:58,891 - INFO - Database 'WRK' verified/created.
+2026-06-11 21:50:58,939 - INFO - Database 'SOC' verified/created.
+2026-06-11 21:50:58,973 - INFO - Database 'REJ' verified/created.
+2026-06-11 21:50:58,973 - INFO - --- Database installation completed successfully ---
+2026-06-11 21:50:59,042 - INFO - Database STG detected (volatile): forced recreation.
+2026-06-11 21:51:00,167 - INFO - Script C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\lot2\sql\STG_tables.sql executed successfully in STG.
+2026-06-11 21:51:00,239 - INFO - Database TCH detected (consistent): conditional creation.
+2026-06-11 21:51:00,512 - INFO - Script C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\lot2\sql\TCH_tables.sql executed successfully in TCH.
+2026-06-11 21:51:00,580 - INFO - Database WRK detected (volatile): forced recreation.
+2026-06-11 21:51:00,705 - INFO - Script C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\lot2\sql\WRK_tables.sql executed successfully in WRK.
+2026-06-11 21:51:00,780 - INFO - Database SOC detected (consistent): conditional creation.
+2026-06-11 21:51:01,369 - INFO - Script C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\lot2\sql\SOC_tables.sql executed successfully in SOC.
+2026-06-11 21:51:01,434 - INFO - Database REJ detected (consistent): conditional creation.
+2026-06-11 21:51:01,541 - INFO - Script C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\lot2\sql\REJ_tables.sql executed successfully in REJ.
+2026-06-11 21:51:01,591 - INFO - Snowflake connection closed.

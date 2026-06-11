@@ -2,32 +2,12 @@ version: 2
 
 models:
   - name: v_recent_runs
-    description: "Summary view of recent pipeline runs with aggregate statistics"
-    materialized: view
+    config:
+      materialized: view
     columns:
       - name: RUN_ID
-        description: "Unique identifier for this run"
-      - name: RUN_NAME
-        description: "Human-friendly run name"
-      - name: RUN_TYPE
-        description: "Category of run (dbt, ingestion, audit)"
-      - name: ENVIRONMENT
-        description: "Environment (DEV, QA, PROD)"
-      - name: STARTED_AT
-        description: "Run start timestamp"
-      - name: ENDED_AT
-        description: "Run end timestamp"
-      - name: STATUS
-        description: "Run status (STARTED, SUCCESS, FAILED)"
-      - name: TOTAL_MODELS
-        description: "Total models executed in this run"
-      - name: TOTAL_ROWS_PROCESSED
-        description: "Aggregate rows processed"
-      - name: TOTAL_ROWS_ADDED
-        description: "Aggregate rows added"
-      - name: TOTAL_DUPLICATE_COUNT
-        description: "Aggregate duplicate count"
+      - name: RUN_STRT_DTTM
+      - name: RUN_END_DTTM
+      - name: RUN_STTS_CD
       - name: DURATION_SECONDS
-        description: "Run duration in seconds"
       - name: MESSAGE
-        description: "Optional message or error text"

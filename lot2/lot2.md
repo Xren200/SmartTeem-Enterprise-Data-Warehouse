@@ -164,7 +164,8 @@ This phase transforms the staged data and populates the warehouse (`WRK` then `S
 ### Objectives
 - Implement execution-tracking macros that run at the **start** and **end** of every model.
 - Populate `WRK` (cleaning / deduplication) and `SOC` (reference tables) with dbt models.
-- Record execution history — rows, status, duplicates, failures — in `TCH.PUBLIC.EXECUTION_LOG`.
+- Record dbt run and model execution history in `TCH.PUBLIC.T_SUIV_RUN` and
+  `TCH.PUBLIC.T_SUIV_TRMT`.
 
 ### Target tables (Part 1)
 | Logical name | SOC table | Source | Source perimeter |
@@ -217,7 +218,11 @@ The materialization per layer enforces the Lot 2.1 install rule **inside dbt**:
 
 > ⚠️ **Never run `dbt run --full-refresh` on SOC.** `--full-refresh` overrides `incremental` and performs exactly the destructive `CREATE OR REPLACE` the install rule forbids.
 
-**TCH is a parallel technical layer**, not a stage in STG→WRK→SOC. The base log tables (`SID_INSTALLATION_LOG`, `EXECUTION_LOG`, `LOAD_LOG`) are created once by `install_sid.py` and written only by the macros below — they are **never** dbt models. Any model placed in `3_tch` is a *derived* summary (recomputable from the logs), so a `table` materialization there wipes nothing irreplaceable and is fine.
+**TCH is a parallel technical layer**, not a stage in STG→WRK→SOC. The base
+tracking tables (`SID_INSTALLATION_LOG`, `LOAD_LOG`, `T_SUIV_RUN`, and
+`T_SUIV_TRMT`) are created by `install_sid.py` and written by the ingestion
+process or dbt hooks. Models in `3_tch` are derived summaries, so rebuilding
+them does not remove the underlying audit history.
 
 ### Cleaning & deduplication (WRK)
 Per the Lot 2.2 data-quality discovery (1,510 duplicate raw patient rows), duplicates are resolved in the **WRK** (silver) layer, not in SOC. The canonical pattern keeps the most recent row per business key:
@@ -230,185 +235,56 @@ SOC then trusts its WRK input. `check_duplicates` on a SOC model is therefore a 
 
 ### Execution-Tracking Macros
 
-#### `TCH.PUBLIC.EXECUTION_LOG` — schema
+The dbt pipeline records runs in `TCH.PUBLIC.T_SUIV_RUN` and model executions
+in `TCH.PUBLIC.T_SUIV_TRMT`. Fresh environments create these tables and their
+integer sequences through `lot2/sql/TCH_tables.sql`.
 
-The tracking macros require five columns in addition to the original six. They are added by `lot2/sql/TCH_tables.sql`, which contains **both** the full `CREATE TABLE IF NOT EXISTS` (fresh environments) **and** idempotent `ALTER TABLE … ADD COLUMN IF NOT EXISTS` migrations (already-deployed environments):
+#### Runtime contract
 
-| Column | Type | Purpose |
-|---|---|---|
-| `MATERIALIZATION_TYPE` | VARCHAR(20) | the **dbt materialization** (`view` / `table` / `incremental`), read from `config.get('materialized')`. Drives the `ROWS_ADDED` formula. |
-| `ROW_COUNT_BEFORE` | INTEGER | rows in the target **before** the model ran (informational) |
-| `ROW_COUNT_AFTER` | INTEGER | rows in the target **after** the model ran |
-| `ROWS_ADDED` | INTEGER | see formula below |
-| `DUPLICATE_COUNT` | INTEGER | NULL when clean; set when duplicate keys are found |
+- `SEQ_RUN_ID` generates the integer `RUN_ID` for each dbt invocation.
+- `SEQ_EXEC_ID` generates the integer `EXEC_ID` for each model execution.
+- `RUN_STTS_CD` and `EXEC_STTS_CD` use `ENC`, `OK`, and `KO`.
+- SOC rows store the current integer `EXEC_ID` returned by
+  `current_treatment_id()`.
+- dbt's UUID `invocation_id` is retained only as the unique external reference
+  on `T_SUIV_RUN`; it is not used as a SOC key.
 
-Re-run the installer once to apply the migration (the `IF NOT EXISTS` guards make it safe to repeat, and it never recreates the table):
+#### Hook flow
+
+1. `init_run_start` inserts one `T_SUIV_RUN` row with status `ENC`.
+2. `log_execution_start` inserts one `T_SUIV_TRMT` row with status `ENC`
+   before each model.
+3. `log_execution_end` records row metrics and sets successful executions to
+   `OK`.
+4. `check_duplicates` sets the current execution to `KO` and records the
+   duplicate count when a configured business key is not unique.
+5. `finalize_audit` marks failed or unfinished executions as `KO`, then closes
+   the run with `OK` or `KO`.
+
+Historical rows are retained. Updates are restricted to the current run and
+execution records being finalized.
+
+#### Verification
+
+Run a non-executing project check with:
+
 ```powershell
-python lot2\install_sid.py
-```
----
-
-#### `log_execution_start` — pre-hook
-**File:** `dbt/macros/log_execution_start.sql`
-**Fires:** before every model carrying the audit hooks (`2_wrk`, `3_tch`, `4_soc`).
-
-1. **Read the materialization** — `config.get('materialized', 'table')` — and record it in `MATERIALIZATION_TYPE`. The `'table'` argument is only a never-reached fallback (dbt always resolves a materialization).
-2. **Existence guard** — `adapter.get_relation(...)`. On the first run (or after a manual `DROP`) the target may not exist; the guard skips the `COUNT(*)` and sets `ROW_COUNT_BEFORE = 0` instead of crashing.
-3. **Count rows before** (informational only — `ROWS_ADDED` is derived in the post-hook).
-4. **`{% if execute %}` guard** so `run_query()` does not run at parse time (`dbt compile` would otherwise crash).
-5. **INSERT a `STARTED` row** keyed by `(invocation_id, model_name)`. `invocation_id` is the UUID dbt generates once per `dbt run`; the post-hook UPDATEs this exact row.
-6. **Print `[START]`** to the terminal: `[START] <model> | mat=<materialization> | rows_before=<N>`.
-
-#### `log_execution_end` — post-hook #1
-**File:** `dbt/macros/log_execution_end.sql`
-**Fires:** after the model materializes, before `check_duplicates`.
-
-1. **Count rows after** (the table now exists and is built).
-2. **Compute `ROWS_ADDED` in Jinja**, branching on the materialization:
-
-   | Materialization | `ROWS_ADDED` formula | Meaning |
-   |---|---|---|
-   | `incremental` | `ROW_COUNT_AFTER − ROW_COUNT_BEFORE` | net new rows this run |
-   | `table` / `view` | `ROW_COUNT_AFTER` | total rows in the full rebuild |
-
-3. **Caveat (merge):** for an incremental **merge** model, `AFTER − BEFORE` counts only *net* inserts and **misses updated rows** (an update does not change the row count). For an **append** model it is exact. The fully robust alternative is `COUNT(*) WHERE EXEC_ID = invocation_id`, which also captures merge-updates because the merge re-stamps them with the current run's id — adopt it if counting updates matters.
-4. **UPDATE** the `STARTED` row → `STATUS='SUCCESS'`, `ROW_COUNT_AFTER`, `ROWS_ADDED`.
-5. **Print `[END]`**: `[END] <model> | mat=<materialization> | rows_after=<M> | rows_added=<K>`.
-
-#### `check_duplicates` — post-hook #2 (per model)
-**File:** `dbt/macros/check_duplicates.sql`
-**Fires:** after `log_execution_end`, configured per model via `{{ config(post_hook=[...]) }}`.
-
-1. Takes `key_column` as an argument (the PK differs per model — `ROOM_NUM`, `MEDC_ID`, …), so it cannot be a global hook.
-2. Runs `GROUP BY key_column HAVING COUNT(*) > 1`; the outer `COUNT(*)` returns the number of duplicate **key values**.
-3. **Duplicates found** → `[WARNING]` to the console, overwrite `STATUS='WARNING'` and set `DUPLICATE_COUNT`. **Clean** → `[OK]`, log unchanged.
-4. **Must run after `log_execution_end`** so its `WARNING` overrides the `SUCCESS` written first (post-hook ordering: project-level hooks run before model-level hooks). This ordering dependency is a known fragility — kept for simplicity; the alternative is to compute the status once inside `log_execution_end`.
-5. `{% if execute %}` guard (same reason as above).
-
-#### `finalize_audit` — on-run-end (failure capture)
-**File:** `dbt/macros/finalize_audit.sql`
-**Fires:** once, after all models, via `on-run-end: ["{{ finalize_audit() }}"]` in `dbt_project.yml`.
-
-When a model fails, dbt does not run its post-hooks, so its `EXECUTION_LOG` row stays at `STATUS='STARTED'`. `finalize_audit` sweeps the log at the end of the run and sets any row still `STARTED` to `STATUS='FAILED'` with an `ENDED_AT`. This converts a failure from an *implicit* signal (a stuck `STARTED`) into an *explicit* `FAILED`.
-
-> Scope: `finalize_audit` should filter on the current `invocation_id` so a concurrent run's in-flight rows are never touched. With `threads: 1` and no parallel runs this is moot, but keep it in mind if you scale up.
-
----
-
-#### Full hook execution order for `r_room` (incremental, full source via merge)
-```
-dbt run --select 4_soc.r_room
-│
-├── PRE-HOOK:    log_execution_start()
-│   ├── INSERT EXECUTION_LOG (STATUS='STARTED', MATERIALIZATION_TYPE='incremental', ROW_COUNT_BEFORE=N)
-│   └── log "[START] r_room | mat=incremental | rows_before=N"
-│
-├── MODEL SQL:   MERGE INTO SOC.PUBLIC.R_ROOM USING (deduped source) ON ROOM_NUM …
-│                (upsert — the install-created table and its PK are preserved)
-│
-├── POST-HOOK 1: log_execution_end()
-│   ├── log "[END]   r_room | mat=incremental | rows_after=M | rows_added=M-N"
-│   └── UPDATE EXECUTION_LOG SET STATUS='SUCCESS', ROW_COUNT_AFTER=M, ROWS_ADDED=M-N
-│
-├── POST-HOOK 2: check_duplicates('ROOM_NUM')
-│   ├── Clean → log "[OK]"  — EXECUTION_LOG unchanged
-│   └── Dirty → log "[WARNING]", UPDATE STATUS='WARNING', DUPLICATE_COUNT=K
-│
-└── ON-RUN-END:  finalize_audit()  → any row still 'STARTED' (failed model) → 'FAILED'
+dbt parse --profiles-dir .
 ```
 
----
+After an executed dbt run, inspect the audit records in Snowflake:
 
-#### Testing guide — PowerShell
-
-All commands assume the **project root** (`SMART_TEEM/`) with the venv active.
-
-##### Environment setup
-```powershell
-.venv\Scripts\Activate.ps1
-
-# Load credentials from .env
-Get-Content .env | ForEach-Object {
-    if ($_ -match '^\s*([^#][^=]+)=(.*)$') {
-        [System.Environment]::SetEnvironmentVariable($Matches[1].Trim(), $Matches[2].Trim(), 'Process')
-    }
-}
-
-cd dbt
-$env:DBT_PROFILES_DIR = "."
-```
-
-##### Test 1 — Compile (no DB connection)
-```powershell
-dbt compile --select 4_soc.r_room
-```
-Validates Jinja and macro resolution. Expected: model found, no errors.
-
-##### Test 2 — Normal run
-```powershell
-dbt run --select 4_soc.r_room
-```
-**First load** into the empty install-created table:
-```
-[START] r_room | mat=incremental | rows_before=0
-[END]   r_room | mat=incremental | rows_after=787 | rows_added=787
-[OK] No duplicates on ROOM_NUM in r_room
-```
-**A second identical run** (full source unchanged) — the merge matches every key, nothing new is inserted:
-```
-[START] r_room | mat=incremental | rows_before=787
-[END]   r_room | mat=incremental | rows_after=787 | rows_added=0
-[OK] No duplicates on ROOM_NUM in r_room
-```
-Verify the audit row in Snowsight:
 ```sql
-SELECT MODEL_NAME, MATERIALIZATION_TYPE, ROW_COUNT_BEFORE, ROW_COUNT_AFTER,
-       ROWS_ADDED, DUPLICATE_COUNT, STATUS, STARTED_AT, ENDED_AT
-FROM TCH.PUBLIC.EXECUTION_LOG
-ORDER BY STARTED_AT DESC
-LIMIT 5;
-```
-Expected: `STATUS='SUCCESS'`, `MATERIALIZATION_TYPE='incremental'`, `DUPLICATE_COUNT=NULL`.
+SELECT RUN_ID, RUN_STRT_DTTM, RUN_END_DTTM, RUN_STTS_CD, INVOCATION_ID, MESSAGE
+FROM TCH.PUBLIC.T_SUIV_RUN
+ORDER BY RUN_ID DESC;
 
-##### Test 3 — Dedup verification
-Insert a duplicate room into STG, then re-run:
-```sql
-INSERT INTO STG.PUBLIC.CHAMBRE SELECT * FROM STG.PUBLIC.CHAMBRE LIMIT 1;
-```
-```powershell
-dbt run --select 4_soc.r_room
-```
-Because the model deduplicates its input before the merge, the duplicate `ROOM_NUM` is collapsed and SOC stays clean — expect `[OK]` and `DUPLICATE_COUNT=NULL`. `check_duplicates` firing `[WARNING]` would mean a dedup gap in the model. Clean up:
-```sql
-TRUNCATE TABLE STG.PUBLIC.CHAMBRE;  -- then re-run ingest_stg.py
+SELECT RUN_ID, EXEC_ID, SCRPT_NAME, EXEC_STRT_DTTM, EXEC_END_DTTM,
+       EXEC_STTS_CD, ROW_COUNT_BEFORE, ROW_COUNT_AFTER, ROWS_ADDED,
+       DUPLICATE_COUNT, MESSAGE
+FROM TCH.PUBLIC.T_SUIV_TRMT
+ORDER BY EXEC_ID DESC;
 ```
 
-##### Test 4 — First-run safety (target absent)
-Verifies that `log_execution_start` handles a missing target without crashing (the `adapter.get_relation` guard skips the `COUNT(*)` and defaults `ROW_COUNT_BEFORE=0`).
-```sql
-DROP TABLE IF EXISTS SOC.PUBLIC.R_ROOM;
-```
-```powershell
-dbt run --select 4_soc.r_room
-```
-Expected: run succeeds, `ROW_COUNT_BEFORE=0`. (dbt rebuilds the relation on this run; re-run `install_sid.py` afterwards if you want the install-defined PK back.)
-
-##### Test 5 — Failure detection (now explicit)
-Introduce a syntax error in `r_room.sql`, then run:
-```powershell
-# 1. Introduce a syntax error in r_room.sql
-#    (e.g. add "INVALID_KEYWORD" on line 1 of the SELECT)
-#    Then run:
-dbt run --select 4_soc.r_room
-```
-Expected: `ERROR` in dbt output. Then in Snowsight:
-```sql
-SELECT STATUS, STARTED_AT, ENDED_AT
-FROM TCH.PUBLIC.EXECUTION_LOG
-ORDER BY STARTED_AT DESC
-LIMIT 1;
-```
-Expected: **`STATUS='FAILED'`** with `ENDED_AT` set — `log_execution_end` never ran, so the row was left `STARTED`, and `finalize_audit` (on-run-end) flipped it to `FAILED`. Restore the model and re-run to confirm recovery.
-===============================================================================
--------------------------------- last update: 05 june-----------------------------
-===============================================================================
+Completed successful records use `OK`; failed models and duplicate-key
+violations use `KO`.

@@ -2,40 +2,14 @@ version: 2
 
 models:
   - name: v_suivi_run
-    description: "TCH pipeline run-level tracking (one row per dbt execution)"
     columns:
       - name: RUN_ID
-        description: "Unique identifier for this run (dbt invocation_id)"
-        tests:
-          - not_null
-          - unique
-      - name: RUN_NAME
-        description: "Human-friendly run name or pipeline label"
-      - name: RUN_TYPE
-        description: "Category of run (e.g. dbt, ingestion, audit)"
-      - name: ENVIRONMENT
-        description: "Environment name (DEV, QA, PROD)"
-      - name: STARTED_AT
-        description: "Run start timestamp"
-        tests:
-          - not_null
-      - name: ENDED_AT
-        description: "Run end timestamp"
-      - name: STATUS
-        description: "Run status (STARTED, SUCCESS, FAILED)"
+        tests: [not_null, unique]
+      - name: RUN_STRT_DTTM
+        tests: [not_null]
+      - name: RUN_STTS_CD
         tests:
           - not_null
           - accepted_values:
-              values: ['STARTED', 'SUCCESS', 'FAILED']
-      - name: TOTAL_MODELS
-        description: "Total number of models/transformations executed in this run"
-      - name: TOTAL_ROWS_PROCESSED
-        description: "Aggregate rows processed across all transformations"
-      - name: TOTAL_ROWS_ADDED
-        description: "Aggregate rows added across all transformations"
-      - name: TOTAL_DUPLICATE_COUNT
-        description: "Aggregate duplicate count detected across all transformations"
-      - name: MESSAGE
-        description: "Optional run-level message or error text"
-      - name: CREATED_AT
-        description: "Insertion timestamp"
+              arguments:
+                values: ['ENC', 'OK', 'KO']

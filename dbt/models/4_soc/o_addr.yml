@@ -6,21 +6,33 @@ models:
     columns:
       - name: PART_ID
         description: "Party identifier for the address"
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('r_part')
+                field: PART_ID
       - name: STRT_NUM
         description: "Street number"
+        tests: [not_null]
       - name: STRT_DSC
         description: "Street description"
+        tests: [not_null]
       - name: COMP_STRT
         description: "Address complement"
       - name: POST_CD
         description: "Postal code"
+        tests: [not_null]
       - name: CITY_NAME
         description: "City name"
       - name: CNTR_NAME
         description: "Country name"
       - name: STRT_VALD_DTTM
         description: "Address validity start timestamp"
+        tests: [not_null]
       - name: END_VALD_DTTM
         description: "Address validity end timestamp"
+        tests: [not_null]
       - name: EXEC_ID
-        description: "Execution UUID for load tracing"
+        description: "Integer execution identifier"
+        tests: [not_null]

@@ -19,16 +19,25 @@ with wrk_hospitalization as (
         HOSP_FINL_RATE,
         STFF_ID
     from {{ ref('wrk_hospitalization') }}
+),
+staff_party as (
+    select
+        PART_ID,
+        SRC_ID
+    from {{ ref('r_part') }}
+    where SRC_TYP <> 'Patient'
 )
 
 select
-    HOSP_ID,
-    ID_CONSULT as CONS_ID,
-    NO_CHAMBRE as ROOM_NUM,
-    HOSP_STRT_DTTM,
-    HOSP_END_DTTM,
-    HOSP_FINL_RATE,
-    STFF_ID,
+    hospitalization.HOSP_ID,
+    hospitalization.ID_CONSULT as CONS_ID,
+    hospitalization.NO_CHAMBRE as ROOM_NUM,
+    hospitalization.HOSP_STRT_DTTM,
+    hospitalization.HOSP_END_DTTM,
+    hospitalization.HOSP_FINL_RATE,
+    staff.PART_ID as STFF_ID,
     {{ current_treatment_id() }} as EXEC_ID,
     current_timestamp() as INSERTED_AT
-from wrk_hospitalization
+from wrk_hospitalization as hospitalization
+left join staff_party as staff
+    on staff.SRC_ID = hospitalization.STFF_ID

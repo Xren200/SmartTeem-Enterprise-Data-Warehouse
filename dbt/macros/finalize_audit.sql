@@ -1,79 +1,55 @@
 {% macro finalize_audit() %}
-  {#
-    on-run-end hook: fires once after all models in the run have finished.
-    
-    Part 1: Mark failed/skipped models in T_SUIVI_TRMT
-    - Reads per-node status from dbt `results` context variable
-    - Sets STATUS='FAILED' for any model that did not succeed
-    - Captures actual error message from result.message
-    
-    Part 2: Finalize T_SUIVI_RUN
-    - Calculate run-level aggregates (TOTAL_MODELS, TOTAL_ROWS_ADDED, etc.)
-    - Set run STATUS to SUCCESS/FAILED based on results
-    - Set ENDED_AT timestamp
-    
-    For error models: pre-hook wrote STATUS='STARTED'; post-hook never ran.
-      → WHERE STATUS='STARTED' matches; UPDATE sets STATUS='FAILED' + MESSAGE.
-    For skipped models: pre-hook never ran (dbt skips hooks for skipped nodes).
-      → WHERE STATUS='STARTED' matches nothing; UPDATE is a safe no-op.
-    For success models: post-hook already set STATUS='SUCCESS'.
-      → WHERE STATUS='STARTED' matches nothing; no change.
-  #}
-  {% if execute %}
-    {# Part 1: Mark failed/skipped transformations #}
+  {% set audited_commands = ['run', 'build', 'test'] %}
+  {% if execute and flags.WHICH in audited_commands %}
+    {% set run_result = run_query(
+      "SELECT RUN_ID FROM TCH.PUBLIC.T_SUIV_RUN"
+      ~ " WHERE INVOCATION_ID = '" ~ invocation_id ~ "'"
+    ) %}
+    {% if run_result.rows | length == 0 %}
+      {% do log("[TCH] No run row found for INVOCATION_ID=" ~ invocation_id[:8], info=True) %}
+      {{ return('') }}
+    {% endif %}
+
+    {% set run_id = run_result.columns[0].values()[0] %}
     {% for result in results %}
       {% if result.status not in ['success', 'pass'] %}
-
         {% set raw_msg = result.message if result.message else 'dbt status: ' ~ result.status %}
         {% set safe_msg = raw_msg | replace("'", "''") | truncate(990) %}
-
         {% do run_query(
-            "UPDATE TCH.PUBLIC.T_SUIVI_TRMT"
-            ~ " SET STATUS   = 'FAILED',"
-            ~ "     ENDED_AT = current_timestamp(),"
-            ~ "     MESSAGE  = '" ~ safe_msg ~ "'"
-            ~ " WHERE RUN_ID    = '" ~ invocation_id ~ "'"
-            ~ " AND   MODEL_NAME = '" ~ result.node.name ~ "'"
-            ~ " AND   STATUS     = 'STARTED'"
+          "UPDATE TCH.PUBLIC.T_SUIV_TRMT"
+          ~ " SET EXEC_STTS_CD = 'KO',"
+          ~ " EXEC_END_DTTM = current_timestamp(),"
+          ~ " MESSAGE = '" ~ safe_msg ~ "'"
+          ~ " WHERE RUN_ID = " ~ run_id
+          ~ " AND SCRPT_NAME = '" ~ result.node.name ~ "'"
+          ~ " AND EXEC_STTS_CD = 'ENC'"
         ) %}
-
-        {% do log("[AUDIT] " ~ result.node.name ~ " → FAILED (" ~ result.status ~ ")", info=True) %}
-
       {% endif %}
     {% endfor %}
 
-    {# Part 2: Finalize run-level aggregates #}
-    {% set status_state = namespace(run_status='SUCCESS') %}
-    
+    {% set run_status = namespace(value='OK') %}
     {% for result in results %}
       {% if result.status not in ['success', 'pass'] %}
-        {% set status_state.run_status = 'FAILED' %}
+        {% set run_status.value = 'KO' %}
       {% endif %}
     {% endfor %}
 
-    {% set agg_result = run_query(
-        "SELECT "
-        ~ "COUNT(*) as total_models, "
-        ~ "COALESCE(SUM(ROWS_ADDED), 0) as total_rows_added, "
-        ~ "COALESCE(SUM(DUPLICATE_COUNT), 0) as total_duplicate_count "
-        ~ "FROM TCH.PUBLIC.T_SUIVI_TRMT "
-        ~ "WHERE RUN_ID = '" ~ invocation_id ~ "'"
+    {% set failed_exec_result = run_query(
+      "SELECT COUNT(*) FROM TCH.PUBLIC.T_SUIV_TRMT"
+      ~ " WHERE RUN_ID = " ~ run_id
+      ~ " AND EXEC_STTS_CD = 'KO'"
     ) %}
-    
-    {% set total_models = agg_result.columns[0].values()[0] | int(0) %}
-    {% set total_rows_added = agg_result.columns[1].values()[0] | int(0) %}
-    {% set total_duplicate_count = agg_result.columns[2].values()[0] | int(0) %}
+    {% if failed_exec_result.columns[0].values()[0] | int > 0 %}
+      {% set run_status.value = 'KO' %}
+    {% endif %}
 
     {% do run_query(
-        "UPDATE TCH.PUBLIC.T_SUIVI_RUN "
-        ~ "SET ENDED_AT = current_timestamp(), "
-        ~ "    STATUS = '" ~ status_state.run_status ~ "', "
-        ~ "    TOTAL_MODELS = " ~ total_models ~ ", "
-        ~ "    TOTAL_ROWS_ADDED = " ~ total_rows_added ~ ", "
-        ~ "    TOTAL_DUPLICATE_COUNT = " ~ total_duplicate_count ~ " "
-        ~ "WHERE RUN_ID = '" ~ invocation_id ~ "'"
+      "UPDATE TCH.PUBLIC.T_SUIV_RUN"
+      ~ " SET RUN_END_DTTM = current_timestamp(),"
+      ~ " RUN_STTS_CD = '" ~ run_status.value ~ "'"
+      ~ " WHERE RUN_ID = " ~ run_id
     ) %}
 
-    {% do log("[TCH] Run finalized: RUN_ID=" ~ invocation_id[:8] ~ " | STATUS=" ~ status_state.run_status ~ " | MODELS=" ~ total_models, info=True) %}
+    {% do log("[TCH] Run finalized: RUN_ID=" ~ run_id ~ " | STATUS=" ~ run_status.value, info=True) %}
   {% endif %}
 {% endmacro %}

@@ -2,19 +2,29 @@ version: 2
 
 models:
   - name: o_tret
-    description: "SOC treatment table loaded from WRK.PUBLIC.WRK_TREATMENT and enriched with the WRK medicine identifier"
+    description: "SOC treatment table loaded from WRK.PUBLIC.WRK_TREATMENT and enriched with the persisted R_MEDC identifier"
     columns:
       - name: TRET_ID
         description: "Treatment identifier"
+        tests: [not_null, unique]
       - name: MEDC_ID
-        description: "Medicine identifier from WRK.PUBLIC.WRK_MEDICINE"
+        description: "Medicine identifier from SOC.PUBLIC.R_MEDC"
+        tests:
+          - relationships:
+              arguments:
+                to: ref('r_medc')
+                field: MEDC_ID
       - name: MEDC_QTY
         description: "Medication quantity"
       - name: DOSG_DSC
         description: "Dosage description"
+        tests: [not_null]
       - name: CONS_ID
         description: "Consultation identifier"
+        tests: [not_null]
       - name: TRET_CRTN_DTTM
         description: "Treatment creation timestamp"
+        tests: [not_null]
       - name: EXEC_ID
-        description: "Execution UUID for load tracing"
+        description: "Integer execution identifier"
+        tests: [not_null]

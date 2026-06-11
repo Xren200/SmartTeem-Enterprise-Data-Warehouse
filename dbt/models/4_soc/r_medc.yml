@@ -5,16 +5,26 @@ models:
     description: "SOC dimension table for medicines built from WRK.WRK_MEDICINE"
     columns:
       - name: MEDC_ID
-        description: "Medicine identifier (dense rank)"
+        description: "Persistent integer medicine identifier allocated by SOC.PUBLIC.SEQ_MEDC_ID"
+        tests:
+          - not_null
+          - unique
       - name: MEDC_CD
         description: "Medicine code from source"
+        tests:
+          - not_null
       - name: MEDC_NAME
         description: "Medicine name"
       - name: MEDC_COND
         description: "Medicine condition/format"
       - name: MEDC_CATG
         description: "Medicine category"
+        tests:
+          - not_null
       - name: MANF_BRND
         description: "Manufacturer brand"
+        tests:
+          - not_null
       - name: EXEC_ID
-        description: "Execution UUID for load tracing"
+        description: "Integer execution identifier"
+        tests: [not_null]

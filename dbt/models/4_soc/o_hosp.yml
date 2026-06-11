@@ -6,17 +6,40 @@ models:
     columns:
       - name: HOSP_ID
         description: "Hospitalization identifier"
+        tests: [not_null, unique]
       - name: CONS_ID
         description: "Consultation identifier"
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('o_cons')
+                field: CONS_ID
       - name: ROOM_NUM
         description: "Room number"
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('r_room')
+                field: ROOM_NUM
       - name: HOSP_STRT_DTTM
         description: "Hospitalization start timestamp"
+        tests: [not_null]
       - name: HOSP_END_DTTM
         description: "Hospitalization end timestamp"
+        tests: [not_null]
       - name: HOSP_FINL_RATE
         description: "Hospitalization cost"
+        tests: [not_null]
       - name: STFF_ID
         description: "Staff identifier responsible for the hospitalization"
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('r_part')
+                field: PART_ID
       - name: EXEC_ID
-        description: "Execution UUID for load tracing"
+        description: "Integer execution identifier"
+        tests: [not_null]

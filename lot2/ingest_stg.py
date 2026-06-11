@@ -14,6 +14,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 # Load environment variables from .env file (looking at project root or lot2/)
 load_dotenv(os.path.join(SCRIPT_DIR, '..', '.env'))
 load_dotenv(os.path.join(SCRIPT_DIR, '.env'))
+load_dotenv(os.path.join(SCRIPT_DIR, '..', 'dbt', '.env'))
 
 # S'assurer de la présence du dossier de logs
 # Ensure the log directory exists

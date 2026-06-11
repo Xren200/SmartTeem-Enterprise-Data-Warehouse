@@ -7,7 +7,7 @@ CREATE SCHEMA IF NOT EXISTS REJ.PUBLIC;
 
 CREATE TABLE IF NOT EXISTS REJ.PUBLIC.T_REJET (
     REJ_ID CHAR(36) NOT NULL DEFAULT UUID_STRING(),     -- Unique rejection row ID (surrogate key)
-    RUN_ID CHAR(36),                                    -- Links to the pipeline execution run ID in T_SUIVI_RUN
+    RUN_ID INTEGER,                                     -- Links to T_SUIV_RUN.RUN_ID
     MODEL_NAME VARCHAR(100),                            -- Name of the table/model where the error occurred
     REJECT_REASON VARCHAR(500),                         -- Explanation of the rejection (e.g., Duplicates, Missing PK, Type cast fail)
     REJECT_TYPE VARCHAR(50),                            -- Class of error (e.g., DUPLICATE, NULL_VALUE, CONSTRAINT_VIOLATION)

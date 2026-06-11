@@ -1,5 +1,5 @@
 -- dbt/models/2_wrk/wrk_staff.sql
--- Build the intermediate WRK staff table from STG.PUBLIC.PERSONNEL and WRK.PUBLIC.WRK_PARTY.
+-- Build the intermediate WRK staff table from STG.PUBLIC.PERSONNEL and SOC.PUBLIC.R_PART.
 
 with source_personnel as (
     select
@@ -15,7 +15,7 @@ staff_party as (
         PART_ID,
         SRC_ID,
         SRC_TYP
-    from {{ ref('wrk_party') }}
+    from {{ ref('r_part') }}
 )
 
 select

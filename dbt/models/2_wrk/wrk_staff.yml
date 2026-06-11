@@ -5,7 +5,7 @@ models:
     description: "WRK table for hospital staff details, enriched with party identifiers"
     columns:
       - name: PART_ID
-        description: "Party identifier assigned to staff via WRK_PARTY"
+        description: "Persistent party identifier resolved through SOC.PUBLIC.R_PART"
       - name: SRC_ID
         description: "Source personnel identifier"
       - name: SRC_TYP

@@ -4,8 +4,6 @@ models:
   - name: wrk_medicine
     description: "WRK working table for medicines built from STG.MEDICAMENT"
     columns:
-      - name: MEDC_ID
-        description: "Medicine identifier (dense rank)"
       - name: MEDC_CD
         description: "Medicine code from source"
       - name: MEDC_NAME

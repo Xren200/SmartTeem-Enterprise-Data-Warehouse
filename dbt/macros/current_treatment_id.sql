@@ -1,8 +1,16 @@
 {% macro current_treatment_id() %}
-  {#
-    Return the treatment-level execution id for the current model run.
-    Generates a deterministic ID based on the run context (invocation_id + model name).
-    The same ID is generated in log_execution_start() for the database INSERT.
-  #}
-  MD5('{{ invocation_id }}_{{ this.name }}')
+  (
+    select EXEC_ID
+    from TCH.PUBLIC.T_SUIV_TRMT
+    where RUN_ID = (
+      select RUN_ID
+      from TCH.PUBLIC.T_SUIV_RUN
+      where INVOCATION_ID = '{{ invocation_id }}'
+      order by RUN_STRT_DTTM desc
+      limit 1
+    )
+      and SCRPT_NAME = '{{ this.name }}'
+    order by EXEC_STRT_DTTM desc
+    limit 1
+  )
 {% endmacro %}

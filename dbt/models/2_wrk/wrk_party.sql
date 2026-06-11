@@ -1,7 +1,6 @@
 -- models/2_wrk/wrk_party.sql
 -- Build the PARTY entity from STG.PUBLIC.PERSONNEL and STG.PUBLIC.PATIENT.
--- PART_ID is generated from the unique source identifier combination.
--- We do not use Snowflake IDENTITY here, as required by the mapping file.
+-- The persistent PART_ID is assigned in SOC.PUBLIC.R_PART.
 
 with source_personnel as (
 
@@ -37,7 +36,6 @@ unified_party as (
 )
 
 select
-    md5(coalesce(cast(SRC_TYP as varchar), '') || '-' || coalesce(cast(SRC_ID as varchar), '')) as PART_ID,
     SRC_ID,
     SRC_TYP,
     current_timestamp() as WRK_INSERTED_AT

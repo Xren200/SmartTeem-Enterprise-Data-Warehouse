@@ -19,10 +19,6 @@ on-run-end:
 models:
   smart_teem_dbt:
     +schema: PUBLIC
-    1_stg:
-      +database: STG
-      +schema: PUBLIC
-      +materialized: view
     2_wrk:
       +database: WRK
       +schema: PUBLIC

@@ -27,8 +27,6 @@ deduplicated_medicament as (
 )
 
 select
-    md5(coalesce(cast(CD_MEDICAMENT as varchar), '') || '-' || coalesce(cast(CATG_MEDICAMENT as varchar), '') || '-' || coalesce(cast(MARQUE_FABRI as varchar), '')) as MEDC_ID,
-
     CD_MEDICAMENT as MEDC_CD,
     NOM_MEDICAMENT as MEDC_NAME,
     CONDIT_MEDICAMENT as MEDC_COND,

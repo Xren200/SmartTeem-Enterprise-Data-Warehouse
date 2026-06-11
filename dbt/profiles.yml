@@ -7,7 +7,7 @@ smart_teem:
       user: "{{ env_var('SNOWFLAKE_USER') }}"
       password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
       role: "{{ env_var('SNOWFLAKE_ROLE', 'SYSADMIN') }}"
-      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'PROJET_SID_WH') }}"
       database: "{{ env_var('SNOWFLAKE_DATABASE', 'SOC') }}"
       schema: "{{ env_var('SNOWFLAKE_SCHEMA', 'PUBLIC') }}"
       threads: 1

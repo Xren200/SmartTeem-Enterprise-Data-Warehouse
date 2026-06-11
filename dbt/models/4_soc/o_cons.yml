@@ -6,16 +6,32 @@ models:
     columns:
       - name: CONS_ID
         description: "Consultation identifier"
+        tests: [not_null, unique]
       - name: STFF_ID
         description: "Staff identifier"
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('r_part')
+                field: PART_ID
       - name: PATN_ID
         description: "Patient identifier"
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('r_part')
+                field: PART_ID
       - name: CONS_STRT_DTTM
         description: "Consultation start timestamp"
+        tests: [not_null]
       - name: CONS_END_DTTM
         description: "Consultation end timestamp"
+        tests: [not_null]
       - name: PATN_WEGH
         description: "Patient weight"
+        tests: [not_null]
       - name: PATN_TEMP
         description: "Patient temperature"
       - name: TEMP_UNIT
@@ -26,9 +42,18 @@ models:
         description: "Pathology description"
       - name: DIBT_IND
         description: "Diabetes indicator"
+        tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
       - name: TRET_ID
         description: "Treatment identifier"
       - name: HOSP_IND
         description: "Hospitalization indicator"
+        tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
       - name: EXEC_ID
-        description: "Execution UUID for load tracing"
+        description: "Integer execution identifier"
+        tests: [not_null]

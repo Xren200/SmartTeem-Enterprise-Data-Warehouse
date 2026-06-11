@@ -1,8 +1,6 @@
 -- models/4_soc/r_medc.sql
 -- Load SOC.PUBLIC.R_MEDC from WRK.PUBLIC.WRK_MEDICINE.
--- The main transformation and MEDC_ID generation are handled in WRK.
--- This is a technical key table: once inserted, data should never be modified.
--- Use incremental append strategy to ensure immutability.
+-- MEDC_ID is allocated once from a persistent Snowflake sequence.
 
 {{ config(
     materialized='incremental',
@@ -14,7 +12,6 @@
 with wrk_medicine as (
 
     select
-        MEDC_ID,
         MEDC_CD,
         MEDC_NAME,
         MEDC_COND,
@@ -22,10 +19,30 @@ with wrk_medicine as (
         MANF_BRND
     from {{ ref('wrk_medicine') }}
 
+),
+new_medicines as (
+
+    select
+        wrk_medicine.MEDC_CD,
+        wrk_medicine.MEDC_NAME,
+        wrk_medicine.MEDC_COND,
+        wrk_medicine.MEDC_CATG,
+        wrk_medicine.MANF_BRND
+    from wrk_medicine
+    {% if is_incremental() %}
+    where not exists (
+        select 1
+        from {{ this }} existing
+        where existing.MEDC_CD = wrk_medicine.MEDC_CD
+          and existing.MEDC_CATG = wrk_medicine.MEDC_CATG
+          and existing.MANF_BRND = wrk_medicine.MANF_BRND
+    )
+    {% endif %}
+
 )
 
 select
-    MEDC_ID,
+    SOC.PUBLIC.SEQ_MEDC_ID.nextval as MEDC_ID,
     MEDC_CD,
     MEDC_NAME,
     MEDC_COND,
@@ -33,12 +50,4 @@ select
     MANF_BRND,
     {{ current_treatment_id() }} as EXEC_ID,
     current_timestamp() as INSERTED_AT
-from wrk_medicine
-{% if is_incremental() %}
-where not exists (
-    select 1 from {{ this }} t 
-    where t.MEDC_CD = wrk_medicine.MEDC_CD 
-    and t.MEDC_CATG = wrk_medicine.MEDC_CATG
-    and t.MANF_BRND = wrk_medicine.MANF_BRND
-)
-{% endif %}
+from new_medicines

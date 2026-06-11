@@ -9,6 +9,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 # Load environment variables from .env file (looking at project root or lot2/)
 load_dotenv(os.path.join(SCRIPT_DIR, '..', '.env'))
 load_dotenv(os.path.join(SCRIPT_DIR, '.env'))
+load_dotenv(os.path.join(SCRIPT_DIR, '..', 'dbt', '.env'))
 
 # Ensure the log directory exists
 LOG_DIR = os.path.join(SCRIPT_DIR, 'logs')
@@ -48,6 +49,7 @@ def execute_sql_file(cursor, file_path, base_name):
     except Exception as e:
         logging.error(f"Error executing {file_path}: {e}")
         print(f"Error executing {os.path.basename(file_path)}: {e}")
+        raise
 
 
 def install_sid():
@@ -83,6 +85,7 @@ def install_sid():
             except Exception as e:
                 logging.error(f"Error on database {db}: {e}")
                 print(f"Erreur sur la base {db}: {e}")
+                raise
 
         logging.info("--- Database installation completed successfully ---")
         print("Installation des bases terminée avec succès.")
@@ -109,6 +112,7 @@ def install_sid():
     except Exception as e:
         logging.critical(f"Critical error during execution: {e}")
         print(f"CRITICAL ERROR: {e}")
+        raise
     
     finally:
         if conn:

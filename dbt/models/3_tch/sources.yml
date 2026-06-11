@@ -2,90 +2,54 @@ version: 2
 
 sources:
   - name: tch
-    description: Technical tracking tables for pipeline execution metadata
     database: TCH
     schema: PUBLIC
     tables:
-      - name: T_SUIVI_RUN
-        description: Pipeline run-level tracking (one row per dbt execution)
+      - name: T_SUIV_RUN
+        config:
+          loaded_at_field: RUN_STRT_DTTM
+          freshness:
+            warn_after: {count: 24, period: hour}
+            error_after: {count: 48, period: hour}
         columns:
           - name: RUN_ID
-            description: Unique identifier for this run (dbt invocation_id)
-            tests:
-              - not_null
-              - unique
-          - name: RUN_NAME
-            description: Human-friendly run name or pipeline label
-          - name: RUN_TYPE
-            description: Category of run (e.g. dbt, ingestion, audit)
-          - name: ENVIRONMENT
-            description: Environment name (DEV, QA, PROD)
-          - name: STARTED_AT
-            description: Run start timestamp
-            tests:
-              - not_null
-          - name: ENDED_AT
-            description: Run end timestamp
-          - name: STATUS
-            description: Run status (STARTED, SUCCESS, FAILED)
+            tests: [not_null, unique]
+          - name: RUN_STRT_DTTM
+            tests: [not_null]
+          - name: RUN_END_DTTM
+          - name: RUN_STTS_CD
             tests:
               - not_null
               - accepted_values:
-                  values: ['STARTED', 'SUCCESS', 'FAILED']
-          - name: TOTAL_MODELS
-            description: Total number of models/transformations executed in this run
-          - name: TOTAL_ROWS_PROCESSED
-            description: Aggregate rows processed across all transformations
-          - name: TOTAL_ROWS_ADDED
-            description: Aggregate rows added across all transformations
-          - name: TOTAL_DUPLICATE_COUNT
-            description: Aggregate duplicate count detected across all transformations
-          - name: MESSAGE
-            description: Optional run-level message or error text
-          - name: CREATED_AT
-            description: Insertion timestamp
+                  arguments:
+                    values: ['ENC', 'OK', 'KO']
+          - name: INVOCATION_ID
+            tests: [not_null, unique]
 
-      - name: T_SUIVI_TRMT
-        description: Transformation/model-level tracking (one row per model execution)
+      - name: T_SUIV_TRMT
+        config:
+          loaded_at_field: EXEC_STRT_DTTM
+          freshness:
+            warn_after: {count: 24, period: hour}
+            error_after: {count: 48, period: hour}
         columns:
-          - name: TRMT_ID
-            description: Unique identifier for this transformation execution
-            tests:
-              - not_null
-              - unique
           - name: RUN_ID
-            description: Foreign key to T_SUIVI_RUN (links to parent run)
             tests:
               - not_null
-          - name: MODEL_NAME
-            description: dbt model name or technical object name
-            tests:
-              - not_null
-          - name: TARGET_TABLE
-            description: Full target table reference (DATABASE.SCHEMA.TABLE)
-          - name: MATERIALIZATION_TYPE
-            description: dbt materialization type (table, incremental, view)
-          - name: STARTED_AT
-            description: Transformation start timestamp
-            tests:
-              - not_null
-          - name: ENDED_AT
-            description: Transformation end timestamp
-          - name: STATUS
-            description: Transformation status (STARTED, SUCCESS, FAILED, WARNING)
+              - relationships:
+                  arguments:
+                    to: source('tch', 'T_SUIV_RUN')
+                    field: RUN_ID
+          - name: EXEC_ID
+            tests: [not_null, unique]
+          - name: SCRPT_NAME
+            tests: [not_null]
+          - name: EXEC_STRT_DTTM
+            tests: [not_null]
+          - name: EXEC_END_DTTM
+          - name: EXEC_STTS_CD
             tests:
               - not_null
               - accepted_values:
-                  values: ['STARTED', 'SUCCESS', 'FAILED', 'WARNING']
-          - name: ROW_COUNT_BEFORE
-            description: Rows in target table before transformation
-          - name: ROW_COUNT_AFTER
-            description: Rows in target table after transformation
-          - name: ROWS_ADDED
-            description: Number of rows added by this transformation
-          - name: DUPLICATE_COUNT
-            description: Number of duplicate rows detected
-          - name: MESSAGE
-            description: Optional transformation message or error text
-          - name: CREATED_AT
-            description: Insertion timestamp
+                  arguments:
+                    values: ['ENC', 'OK', 'KO']

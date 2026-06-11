@@ -74,8 +74,8 @@ wrk_party.sql
 Their role is to transform STG data into cleaner intermediate WRK tables before loading the SOC layer.
 
 - `wrk_room.sql` transforms room data from `STG.PUBLIC.CHAMBRE` into `WRK.PUBLIC.WRK_ROOM`, mainly by renaming columns according to the mapping file.
-- `wrk_medicine.sql` transforms medicine data from `STG.PUBLIC.MEDICAMENT` into `WRK.PUBLIC.WRK_MEDICINE`. It deduplicates records using the business key `CD_MEDICAMENT + CATG_MEDICAMENT + MARQUE_FABRI`, and generates `MEDC_ID` with `DENSE_RANK()` instead of using Snowflake `IDENTITY`.
-- `wrk_party.sql` builds `WRK.PUBLIC.WRK_PARTY` by combining personnel and patient data from `STG.PUBLIC.PERSONNEL` and `STG.PUBLIC.PATIENT`. It standardizes both sources into a common PARTY structure with `SRC_ID`, `SRC_TYP`, and a generated `PART_ID`.
+- `wrk_medicine.sql` transforms medicine data from `STG.PUBLIC.MEDICAMENT` into `WRK.PUBLIC.WRK_MEDICINE` and deduplicates records using the business key `CD_MEDICAMENT + CATG_MEDICAMENT + MARQUE_FABRI`. The persistent integer `MEDC_ID` is assigned later in `R_MEDC`.
+- `wrk_party.sql` builds `WRK.PUBLIC.WRK_PARTY` by combining personnel and patient data from `STG.PUBLIC.PERSONNEL` and `STG.PUBLIC.PATIENT`. It standardizes both sources into `SRC_ID` and `SRC_TYP`; the persistent integer `PART_ID` is assigned later in `R_PART`.
 
 Overall, the WRK layer is where the main business transformations are applied, while the SOC layer mostly reuses these prepared WRK outputs.
 
@@ -242,26 +242,20 @@ The `+` ensures that the required upstream WRK model is executed before the SOC 
 
 
 
-## Remaining Work
+## Execution Tracking
 
-### `EXEC_ID`
+The TCH layer uses integer sequences defined in `lot2/sql/TCH_tables.sql`:
 
-The current SOC models use a temporary `EXEC_ID`, for example:
+- `SEQ_RUN_ID` assigns `RUN_ID` values in `T_SUIV_RUN`.
+- `SEQ_EXEC_ID` assigns `EXEC_ID` values in `T_SUIV_TRMT`.
 
-```sql
-UUID_STRING() as EXEC_ID
-```
+At run start, `init_run_start()` creates a run with status `ENC`. Per-model
+hooks create an execution with status `ENC`, update successful executions to
+`OK`, and record failures or duplicate-key violations as `KO`.
 
-This is only a placeholder.
-
-The final implementation should connect `EXEC_ID` to the execution-tracking logic, probably through the technical tracking tables and macros such as:
-
-```text
-T_SUIVI_RUN
-T_SUIVI_TRMT
-```
-
-Once the execution-tracking macros are finalized, the temporary `UUID_STRING()` logic should be replaced by the official macro or run identifier.
+SOC models call `current_treatment_id()` so their integer `EXEC_ID` references
+the current `T_SUIV_TRMT` execution. No UUID or MD5 placeholder is used for
+SOC execution identifiers.
 
 ---
 
@@ -294,4 +288,5 @@ SOC:
 
 The WRK layer contains the main transformation logic, while the SOC layer is built as an incremental layer based on WRK outputs.
 
-The current implementation is functional, but `EXEC_ID` still needs to be connected to the official execution-tracking mechanism once it is finalized.
+The current implementation connects SOC `EXEC_ID` values to the finalized TCH
+execution-tracking mechanism.

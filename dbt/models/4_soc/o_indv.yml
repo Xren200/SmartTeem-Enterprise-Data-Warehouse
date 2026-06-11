@@ -6,16 +6,28 @@ models:
     columns:
       - name: PART_ID
         description: "Party identifier for the individual"
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('r_part')
+                field: PART_ID
       - name: INDV_NAME
         description: "Individual last name"
+        tests: [not_null]
       - name: INDV_FIRS_NAME
         description: "Individual first name"
+        tests: [not_null]
       - name: INDV_STTS_CD
         description: "Individual status code"
+        tests: [not_null]
       - name: CRTN_DTTM
         description: "Record creation timestamp"
+        tests: [not_null]
       - name: UPDT_DTTM
         description: "Record update timestamp"
+        tests: [not_null]
       - name: BIRT_DT
         description: "Birth date"
       - name: BIRT_CITY
@@ -25,4 +37,5 @@ models:
       - name: SOCL_NUM
         description: "Social security number"
       - name: EXEC_ID
-        description: "Execution UUID for load tracing"
+        description: "Integer execution identifier"
+        tests: [not_null]

@@ -6,11 +6,20 @@ models:
     columns:
       - name: PART_ID
         description: "Party identifier for the staff member"
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('r_part')
+                field: PART_ID
       - name: WORK_STRT_DTTM
         description: "Work start timestamp"
+        tests: [not_null]
       - name: WORK_END_DTTM
         description: "Work end timestamp"
       - name: WORK_END_RESN
         description: "Reason for end of activity"
       - name: EXEC_ID
-        description: "Execution UUID for load tracing"
+        description: "Integer execution identifier"
+        tests: [not_null]

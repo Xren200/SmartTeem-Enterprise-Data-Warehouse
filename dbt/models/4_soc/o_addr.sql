@@ -35,10 +35,3 @@ select
     {{ current_treatment_id() }} as EXEC_ID,
     current_timestamp() as INSERTED_AT
 from wrk_address
-{% if is_incremental() %}
-where not exists (
-    select 1 from {{ this }} t
-    where t.PART_ID = wrk_address.PART_ID
-      and t.STRT_VALD_DTTM = wrk_address.STRT_VALD_DTTM
-)
-{% endif %}

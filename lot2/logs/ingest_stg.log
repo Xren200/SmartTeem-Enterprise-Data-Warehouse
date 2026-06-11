@@ -603,3 +603,518 @@
 2026-06-09 12:02:15,784 - INFO - Fichier HOSPITALISATION_20260510.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
 2026-06-09 12:02:15,837 - INFO - Connection closed.
 2026-06-09 12:02:15,838 - INFO - --- STG ingestion completed ---
+2026-06-11 20:56:53,497 - INFO - --- Start of STG ingestion ---
+2026-06-11 20:56:53,497 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-11 20:56:53,497 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.11.15, Platform: Windows-10-10.0.26200-SP0
+2026-06-11 20:56:53,497 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-11 20:56:58,833 - INFO - Connection established successfully.
+2026-06-11 20:56:59,133 - INFO - Delta tables empty at run start; force reload enabled for: ['CONSULTATION', 'HOSPITALISATION', 'PATIENT', 'TRAITEMENT']
+2026-06-11 20:56:59,133 - INFO - --- Processing folder: BDD_HOSPITAL_20260429 ---
+2026-06-11 20:56:59,747 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 20:57:01,784 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260429.txt.
+2026-06-11 20:57:02,684 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 20:57:03,932 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260429.txt.
+2026-06-11 20:57:04,683 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 20:57:05,846 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260429.txt.
+2026-06-11 20:57:06,316 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260429.txt despite LOAD_LOG history.
+2026-06-11 20:57:07,822 - INFO - 642 rows successfully inserted into PATIENT from PATIENT_20260429.txt.
+2026-06-11 20:57:08,247 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260429.txt despite LOAD_LOG history.
+2026-06-11 20:57:09,663 - INFO - 642 rows successfully inserted into CONSULTATION from CONSULTATION_20260429.txt.
+2026-06-11 20:57:10,087 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260429.txt despite LOAD_LOG history.
+2026-06-11 20:57:11,520 - INFO - 1312 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260429.txt.
+2026-06-11 20:57:11,938 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260429.txt despite LOAD_LOG history.
+2026-06-11 20:57:13,246 - INFO - 498 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260429.txt.
+2026-06-11 20:57:13,617 - INFO - --- Processing folder: BDD_HOSPITAL_20260430 ---
+2026-06-11 20:57:14,282 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 20:57:15,311 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260430.txt.
+2026-06-11 20:57:16,114 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 20:57:17,350 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260430.txt.
+2026-06-11 20:57:18,171 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 20:57:19,398 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260430.txt.
+2026-06-11 20:57:19,811 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260430.txt despite LOAD_LOG history.
+2026-06-11 20:57:21,551 - INFO - 1056 rows successfully inserted into PATIENT from PATIENT_20260430.txt.
+2026-06-11 20:57:21,982 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260430.txt despite LOAD_LOG history.
+2026-06-11 20:57:23,449 - INFO - 1056 rows successfully inserted into CONSULTATION from CONSULTATION_20260430.txt.
+2026-06-11 20:57:23,878 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260430.txt despite LOAD_LOG history.
+2026-06-11 20:57:25,324 - INFO - 2147 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260430.txt.
+2026-06-11 20:57:25,717 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260430.txt despite LOAD_LOG history.
+2026-06-11 20:57:27,162 - INFO - 818 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260430.txt.
+2026-06-11 20:57:27,436 - INFO - --- Processing folder: BDD_HOSPITAL_20260501 ---
+2026-06-11 20:57:28,019 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 20:57:29,235 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260501.txt.
+2026-06-11 20:57:30,014 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 20:57:31,181 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260501.txt.
+2026-06-11 20:57:31,962 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 20:57:33,113 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260501.txt.
+2026-06-11 20:57:33,536 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260501.txt despite LOAD_LOG history.
+2026-06-11 20:57:35,099 - INFO - 603 rows successfully inserted into PATIENT from PATIENT_20260501.txt.
+2026-06-11 20:57:35,535 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260501.txt despite LOAD_LOG history.
+2026-06-11 20:57:37,001 - INFO - 603 rows successfully inserted into CONSULTATION from CONSULTATION_20260501.txt.
+2026-06-11 20:57:37,412 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260501.txt despite LOAD_LOG history.
+2026-06-11 20:57:38,961 - INFO - 1193 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260501.txt.
+2026-06-11 20:57:39,421 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260501.txt despite LOAD_LOG history.
+2026-06-11 20:57:41,116 - INFO - 472 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260501.txt.
+2026-06-11 20:57:41,436 - INFO - --- Processing folder: BDD_HOSPITAL_20260502 ---
+2026-06-11 20:57:42,098 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 20:57:43,357 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260502.txt.
+2026-06-11 20:57:44,437 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 20:57:45,711 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260502.txt.
+2026-06-11 20:57:46,536 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 20:57:47,719 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260502.txt.
+2026-06-11 20:57:48,203 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260502.txt despite LOAD_LOG history.
+2026-06-11 20:57:49,713 - INFO - 565 rows successfully inserted into PATIENT from PATIENT_20260502.txt.
+2026-06-11 20:57:50,138 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260502.txt despite LOAD_LOG history.
+2026-06-11 20:57:51,753 - INFO - 565 rows successfully inserted into CONSULTATION from CONSULTATION_20260502.txt.
+2026-06-11 20:57:52,200 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260502.txt despite LOAD_LOG history.
+2026-06-11 20:57:53,701 - INFO - 1124 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260502.txt.
+2026-06-11 20:57:54,131 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260502.txt despite LOAD_LOG history.
+2026-06-11 20:57:55,652 - INFO - 450 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260502.txt.
+2026-06-11 20:57:55,933 - INFO - --- Processing folder: BDD_HOSPITAL_20260503 ---
+2026-06-11 20:57:56,513 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 20:57:57,670 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260503.txt.
+2026-06-11 20:57:58,491 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 20:57:59,637 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260503.txt.
+2026-06-11 20:58:00,449 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 20:58:01,662 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260503.txt.
+2026-06-11 20:58:02,085 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260503.txt despite LOAD_LOG history.
+2026-06-11 20:58:03,806 - INFO - 1683 rows successfully inserted into PATIENT from PATIENT_20260503.txt.
+2026-06-11 20:58:04,212 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260503.txt despite LOAD_LOG history.
+2026-06-11 20:58:05,898 - INFO - 1683 rows successfully inserted into CONSULTATION from CONSULTATION_20260503.txt.
+2026-06-11 20:58:06,311 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260503.txt despite LOAD_LOG history.
+2026-06-11 20:58:07,934 - INFO - 3333 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260503.txt.
+2026-06-11 20:58:08,349 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260503.txt despite LOAD_LOG history.
+2026-06-11 20:58:09,885 - INFO - 1289 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260503.txt.
+2026-06-11 20:58:10,163 - INFO - --- Processing folder: BDD_HOSPITAL_20260504 ---
+2026-06-11 20:58:10,662 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 20:58:11,827 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260504.txt.
+2026-06-11 20:58:12,652 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 20:58:14,279 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260504.txt.
+2026-06-11 20:58:15,194 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 20:58:16,334 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260504.txt.
+2026-06-11 20:58:16,790 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260504.txt despite LOAD_LOG history.
+2026-06-11 20:58:18,340 - INFO - 575 rows successfully inserted into PATIENT from PATIENT_20260504.txt.
+2026-06-11 20:58:18,751 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260504.txt despite LOAD_LOG history.
+2026-06-11 20:58:20,241 - INFO - 575 rows successfully inserted into CONSULTATION from CONSULTATION_20260504.txt.
+2026-06-11 20:58:20,657 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260504.txt despite LOAD_LOG history.
+2026-06-11 20:58:22,261 - INFO - 1116 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260504.txt.
+2026-06-11 20:58:22,661 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260504.txt despite LOAD_LOG history.
+2026-06-11 20:58:24,041 - INFO - 445 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260504.txt.
+2026-06-11 20:58:24,340 - INFO - --- Processing folder: BDD_HOSPITAL_20260505 ---
+2026-06-11 20:58:24,953 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 20:58:26,062 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260505.txt.
+2026-06-11 20:58:26,829 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 20:58:27,950 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260505.txt.
+2026-06-11 20:58:28,862 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 20:58:29,910 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260505.txt.
+2026-06-11 20:58:30,311 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260505.txt despite LOAD_LOG history.
+2026-06-11 20:58:31,889 - INFO - 1446 rows successfully inserted into PATIENT from PATIENT_20260505.txt.
+2026-06-11 20:58:32,284 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260505.txt despite LOAD_LOG history.
+2026-06-11 20:58:33,749 - INFO - 1446 rows successfully inserted into CONSULTATION from CONSULTATION_20260505.txt.
+2026-06-11 20:58:34,261 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260505.txt despite LOAD_LOG history.
+2026-06-11 20:58:35,711 - INFO - 2880 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260505.txt.
+2026-06-11 20:58:36,148 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260505.txt despite LOAD_LOG history.
+2026-06-11 20:58:37,726 - INFO - 1128 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260505.txt.
+2026-06-11 20:58:38,068 - INFO - --- Processing folder: BDD_HOSPITAL_20260506 ---
+2026-06-11 20:58:38,547 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 20:58:39,683 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260506.txt.
+2026-06-11 20:58:40,599 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 20:58:42,038 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260506.txt.
+2026-06-11 20:58:43,000 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 20:58:44,037 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260506.txt.
+2026-06-11 20:58:44,480 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260506.txt despite LOAD_LOG history.
+2026-06-11 20:58:46,132 - INFO - 1506 rows successfully inserted into PATIENT from PATIENT_20260506.txt.
+2026-06-11 20:58:46,547 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260506.txt despite LOAD_LOG history.
+2026-06-11 20:58:48,085 - INFO - 1506 rows successfully inserted into CONSULTATION from CONSULTATION_20260506.txt.
+2026-06-11 20:58:48,512 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260506.txt despite LOAD_LOG history.
+2026-06-11 20:58:50,043 - INFO - 2971 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260506.txt.
+2026-06-11 20:58:50,537 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260506.txt despite LOAD_LOG history.
+2026-06-11 20:58:52,000 - INFO - 1170 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260506.txt.
+2026-06-11 20:58:52,300 - INFO - --- Processing folder: BDD_HOSPITAL_20260507 ---
+2026-06-11 20:58:53,003 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 20:58:54,108 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260507.txt.
+2026-06-11 20:58:54,941 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 20:58:56,057 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260507.txt.
+2026-06-11 20:58:56,862 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 20:58:58,001 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260507.txt.
+2026-06-11 20:58:58,731 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260507.txt despite LOAD_LOG history.
+2026-06-11 20:59:00,455 - INFO - 1641 rows successfully inserted into PATIENT from PATIENT_20260507.txt.
+2026-06-11 20:59:00,885 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260507.txt despite LOAD_LOG history.
+2026-06-11 20:59:02,510 - INFO - 1641 rows successfully inserted into CONSULTATION from CONSULTATION_20260507.txt.
+2026-06-11 20:59:02,920 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260507.txt despite LOAD_LOG history.
+2026-06-11 20:59:04,459 - INFO - 3313 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260507.txt.
+2026-06-11 20:59:04,886 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260507.txt despite LOAD_LOG history.
+2026-06-11 20:59:06,411 - INFO - 1256 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260507.txt.
+2026-06-11 20:59:06,696 - INFO - --- Processing folder: BDD_HOSPITAL_20260508 ---
+2026-06-11 20:59:07,198 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 20:59:08,354 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260508.txt.
+2026-06-11 20:59:09,191 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 20:59:10,296 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260508.txt.
+2026-06-11 20:59:11,096 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 20:59:12,248 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260508.txt.
+2026-06-11 20:59:12,660 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260508.txt despite LOAD_LOG history.
+2026-06-11 20:59:14,282 - INFO - 1807 rows successfully inserted into PATIENT from PATIENT_20260508.txt.
+2026-06-11 20:59:14,711 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260508.txt despite LOAD_LOG history.
+2026-06-11 20:59:16,196 - INFO - 1807 rows successfully inserted into CONSULTATION from CONSULTATION_20260508.txt.
+2026-06-11 20:59:16,760 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260508.txt despite LOAD_LOG history.
+2026-06-11 20:59:18,382 - INFO - 3613 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260508.txt.
+2026-06-11 20:59:18,810 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260508.txt despite LOAD_LOG history.
+2026-06-11 20:59:20,232 - INFO - 1371 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260508.txt.
+2026-06-11 20:59:20,533 - INFO - --- Processing folder: BDD_HOSPITAL_20260509 ---
+2026-06-11 20:59:21,059 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 20:59:22,176 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260509.txt.
+2026-06-11 20:59:22,955 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 20:59:24,037 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260509.txt.
+2026-06-11 20:59:24,848 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 20:59:25,960 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260509.txt.
+2026-06-11 20:59:26,384 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260509.txt despite LOAD_LOG history.
+2026-06-11 20:59:28,003 - INFO - 615 rows successfully inserted into PATIENT from PATIENT_20260509.txt.
+2026-06-11 20:59:28,447 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260509.txt despite LOAD_LOG history.
+2026-06-11 20:59:29,960 - INFO - 615 rows successfully inserted into CONSULTATION from CONSULTATION_20260509.txt.
+2026-06-11 20:59:30,597 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260509.txt despite LOAD_LOG history.
+2026-06-11 20:59:32,211 - INFO - 1240 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260509.txt.
+2026-06-11 20:59:32,860 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260509.txt despite LOAD_LOG history.
+2026-06-11 20:59:34,460 - INFO - 476 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260509.txt.
+2026-06-11 20:59:34,759 - INFO - --- Processing folder: BDD_HOSPITAL_20260510 ---
+2026-06-11 20:59:35,245 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 20:59:36,283 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260510.txt.
+2026-06-11 20:59:37,184 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 20:59:38,346 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260510.txt.
+2026-06-11 20:59:39,183 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 20:59:40,298 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260510.txt.
+2026-06-11 20:59:40,746 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260510.txt despite LOAD_LOG history.
+2026-06-11 20:59:42,256 - INFO - 1789 rows successfully inserted into PATIENT from PATIENT_20260510.txt.
+2026-06-11 20:59:42,795 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260510.txt despite LOAD_LOG history.
+2026-06-11 20:59:44,489 - INFO - 1789 rows successfully inserted into CONSULTATION from CONSULTATION_20260510.txt.
+2026-06-11 20:59:44,909 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260510.txt despite LOAD_LOG history.
+2026-06-11 20:59:46,603 - INFO - 3536 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260510.txt.
+2026-06-11 20:59:47,044 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260510.txt despite LOAD_LOG history.
+2026-06-11 20:59:48,694 - INFO - 1389 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260510.txt.
+2026-06-11 20:59:49,064 - INFO - Connection closed.
+2026-06-11 20:59:49,064 - INFO - --- STG ingestion completed ---
+2026-06-11 21:13:27,606 - INFO - --- Start of STG ingestion ---
+2026-06-11 21:13:27,606 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-11 21:13:27,622 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.11.15, Platform: Windows-10-10.0.26200-SP0
+2026-06-11 21:13:27,622 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-11 21:13:32,044 - INFO - Connection established successfully.
+2026-06-11 21:13:32,312 - INFO - --- Processing folder: BDD_HOSPITAL_20260429 ---
+2026-06-11 21:13:33,045 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:13:38,622 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260429.txt.
+2026-06-11 21:13:39,375 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:13:40,337 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260429.txt.
+2026-06-11 21:13:41,127 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:13:42,092 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260429.txt.
+2026-06-11 21:13:42,498 - INFO - Fichier PATIENT_20260429.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:13:42,625 - INFO - Fichier CONSULTATION_20260429.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:13:42,692 - INFO - Fichier TRAITEMENT_20260429.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:13:42,771 - INFO - Fichier HOSPITALISATION_20260429.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:13:42,771 - INFO - --- Processing folder: BDD_HOSPITAL_20260430 ---
+2026-06-11 21:13:43,177 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:13:44,139 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260430.txt.
+2026-06-11 21:13:44,968 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:13:45,923 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260430.txt.
+2026-06-11 21:13:46,716 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:13:47,657 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260430.txt.
+2026-06-11 21:13:48,076 - INFO - Fichier PATIENT_20260430.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:13:48,142 - INFO - Fichier CONSULTATION_20260430.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:13:48,269 - INFO - Fichier TRAITEMENT_20260430.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:13:48,343 - INFO - Fichier HOSPITALISATION_20260430.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:13:48,343 - INFO - --- Processing folder: BDD_HOSPITAL_20260501 ---
+2026-06-11 21:13:48,794 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:13:49,742 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260501.txt.
+2026-06-11 21:13:50,912 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:13:52,178 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260501.txt.
+2026-06-11 21:13:53,445 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:13:54,559 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260501.txt.
+2026-06-11 21:13:55,361 - INFO - Fichier PATIENT_20260501.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:13:55,476 - INFO - Fichier CONSULTATION_20260501.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:13:55,546 - INFO - Fichier TRAITEMENT_20260501.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:13:55,629 - INFO - Fichier HOSPITALISATION_20260501.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:13:55,629 - INFO - --- Processing folder: BDD_HOSPITAL_20260502 ---
+2026-06-11 21:13:56,076 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:13:57,109 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260502.txt.
+2026-06-11 21:13:57,939 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:13:58,898 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260502.txt.
+2026-06-11 21:13:59,661 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:14:00,702 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260502.txt.
+2026-06-11 21:14:01,120 - INFO - Fichier PATIENT_20260502.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:01,240 - INFO - Fichier CONSULTATION_20260502.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:01,308 - INFO - Fichier TRAITEMENT_20260502.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:01,373 - INFO - Fichier HOSPITALISATION_20260502.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:01,373 - INFO - --- Processing folder: BDD_HOSPITAL_20260503 ---
+2026-06-11 21:14:01,849 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:14:02,810 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260503.txt.
+2026-06-11 21:14:03,593 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:14:04,627 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260503.txt.
+2026-06-11 21:14:05,411 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:14:06,379 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260503.txt.
+2026-06-11 21:14:06,810 - INFO - Fichier PATIENT_20260503.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:06,882 - INFO - Fichier CONSULTATION_20260503.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:06,995 - INFO - Fichier TRAITEMENT_20260503.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:07,077 - INFO - Fichier HOSPITALISATION_20260503.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:07,077 - INFO - --- Processing folder: BDD_HOSPITAL_20260504 ---
+2026-06-11 21:14:07,525 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:14:08,478 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260504.txt.
+2026-06-11 21:14:09,237 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:14:10,184 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260504.txt.
+2026-06-11 21:14:10,978 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:14:11,959 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260504.txt.
+2026-06-11 21:14:12,360 - INFO - Fichier PATIENT_20260504.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:12,510 - INFO - Fichier CONSULTATION_20260504.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:12,593 - INFO - Fichier TRAITEMENT_20260504.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:12,676 - INFO - Fichier HOSPITALISATION_20260504.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:12,676 - INFO - --- Processing folder: BDD_HOSPITAL_20260505 ---
+2026-06-11 21:14:13,126 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:14:14,159 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260505.txt.
+2026-06-11 21:14:14,894 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:14:15,892 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260505.txt.
+2026-06-11 21:14:16,626 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:14:17,595 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260505.txt.
+2026-06-11 21:14:18,060 - INFO - Fichier PATIENT_20260505.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:18,144 - INFO - Fichier CONSULTATION_20260505.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:18,259 - INFO - Fichier TRAITEMENT_20260505.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:18,326 - INFO - Fichier HOSPITALISATION_20260505.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:18,326 - INFO - --- Processing folder: BDD_HOSPITAL_20260506 ---
+2026-06-11 21:14:18,727 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:14:19,677 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260506.txt.
+2026-06-11 21:14:20,460 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:14:21,376 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260506.txt.
+2026-06-11 21:14:22,109 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:14:23,046 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260506.txt.
+2026-06-11 21:14:23,463 - INFO - Fichier PATIENT_20260506.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:23,577 - INFO - Fichier CONSULTATION_20260506.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:23,659 - INFO - Fichier TRAITEMENT_20260506.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:23,743 - INFO - Fichier HOSPITALISATION_20260506.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:23,743 - INFO - --- Processing folder: BDD_HOSPITAL_20260507 ---
+2026-06-11 21:14:24,160 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:14:25,109 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260507.txt.
+2026-06-11 21:14:25,859 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:14:26,796 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260507.txt.
+2026-06-11 21:14:27,577 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:14:28,659 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260507.txt.
+2026-06-11 21:14:29,076 - INFO - Fichier PATIENT_20260507.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:29,192 - INFO - Fichier CONSULTATION_20260507.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:29,276 - INFO - Fichier TRAITEMENT_20260507.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:29,342 - INFO - Fichier HOSPITALISATION_20260507.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:29,342 - INFO - --- Processing folder: BDD_HOSPITAL_20260508 ---
+2026-06-11 21:14:29,742 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:14:30,759 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260508.txt.
+2026-06-11 21:14:31,542 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:14:32,442 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260508.txt.
+2026-06-11 21:14:33,276 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:14:34,225 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260508.txt.
+2026-06-11 21:14:34,626 - INFO - Fichier PATIENT_20260508.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:34,709 - INFO - Fichier CONSULTATION_20260508.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:34,829 - INFO - Fichier TRAITEMENT_20260508.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:34,908 - INFO - Fichier HOSPITALISATION_20260508.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:34,909 - INFO - --- Processing folder: BDD_HOSPITAL_20260509 ---
+2026-06-11 21:14:35,409 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:14:36,342 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260509.txt.
+2026-06-11 21:14:37,159 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:14:38,143 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260509.txt.
+2026-06-11 21:14:38,876 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:14:39,912 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260509.txt.
+2026-06-11 21:14:40,342 - INFO - Fichier PATIENT_20260509.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:40,427 - INFO - Fichier CONSULTATION_20260509.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:40,559 - INFO - Fichier TRAITEMENT_20260509.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:40,642 - INFO - Fichier HOSPITALISATION_20260509.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:40,642 - INFO - --- Processing folder: BDD_HOSPITAL_20260510 ---
+2026-06-11 21:14:41,125 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:14:42,091 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260510.txt.
+2026-06-11 21:14:42,893 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:14:43,847 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260510.txt.
+2026-06-11 21:14:44,700 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:14:45,692 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260510.txt.
+2026-06-11 21:14:46,126 - INFO - Fichier PATIENT_20260510.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:46,262 - INFO - Fichier CONSULTATION_20260510.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:46,327 - INFO - Fichier TRAITEMENT_20260510.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:46,395 - INFO - Fichier HOSPITALISATION_20260510.txt déjà chargé avec succès. Chargement ignoré pour garantir l'idempotence.
+2026-06-11 21:14:46,462 - INFO - Connection closed.
+2026-06-11 21:14:46,462 - INFO - --- STG ingestion completed ---
+2026-06-11 21:52:05,320 - INFO - --- Start of STG ingestion ---
+2026-06-11 21:52:05,326 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-11 21:52:05,326 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.11.15, Platform: Windows-10-10.0.26200-SP0
+2026-06-11 21:52:05,326 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-11 21:52:09,022 - INFO - Connection established successfully.
+2026-06-11 21:52:09,285 - INFO - Delta tables empty at run start; force reload enabled for: ['CONSULTATION', 'HOSPITALISATION', 'PATIENT', 'TRAITEMENT']
+2026-06-11 21:52:09,285 - INFO - --- Processing folder: BDD_HOSPITAL_20260429 ---
+2026-06-11 21:52:10,122 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:52:11,470 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260429.txt.
+2026-06-11 21:52:12,316 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:52:13,321 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260429.txt.
+2026-06-11 21:52:14,037 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:52:14,989 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260429.txt.
+2026-06-11 21:52:15,386 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260429.txt despite LOAD_LOG history.
+2026-06-11 21:52:16,586 - INFO - 642 rows successfully inserted into PATIENT from PATIENT_20260429.txt.
+2026-06-11 21:52:16,973 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260429.txt despite LOAD_LOG history.
+2026-06-11 21:52:18,168 - INFO - 642 rows successfully inserted into CONSULTATION from CONSULTATION_20260429.txt.
+2026-06-11 21:52:18,554 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260429.txt despite LOAD_LOG history.
+2026-06-11 21:52:19,803 - INFO - 1312 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260429.txt.
+2026-06-11 21:52:20,224 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260429.txt despite LOAD_LOG history.
+2026-06-11 21:52:21,447 - INFO - 498 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260429.txt.
+2026-06-11 21:52:21,723 - INFO - --- Processing folder: BDD_HOSPITAL_20260430 ---
+2026-06-11 21:52:22,171 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:52:23,086 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260430.txt.
+2026-06-11 21:52:23,893 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:52:24,776 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260430.txt.
+2026-06-11 21:52:25,500 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:52:26,375 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260430.txt.
+2026-06-11 21:52:26,733 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260430.txt despite LOAD_LOG history.
+2026-06-11 21:52:28,057 - INFO - 1056 rows successfully inserted into PATIENT from PATIENT_20260430.txt.
+2026-06-11 21:52:28,467 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260430.txt despite LOAD_LOG history.
+2026-06-11 21:52:29,723 - INFO - 1056 rows successfully inserted into CONSULTATION from CONSULTATION_20260430.txt.
+2026-06-11 21:52:30,120 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260430.txt despite LOAD_LOG history.
+2026-06-11 21:52:31,387 - INFO - 2147 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260430.txt.
+2026-06-11 21:52:31,804 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260430.txt despite LOAD_LOG history.
+2026-06-11 21:52:33,022 - INFO - 818 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260430.txt.
+2026-06-11 21:52:33,311 - INFO - --- Processing folder: BDD_HOSPITAL_20260501 ---
+2026-06-11 21:52:33,785 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:52:34,768 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260501.txt.
+2026-06-11 21:52:35,528 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:52:36,420 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260501.txt.
+2026-06-11 21:52:37,227 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:52:38,104 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260501.txt.
+2026-06-11 21:52:38,540 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260501.txt despite LOAD_LOG history.
+2026-06-11 21:52:39,785 - INFO - 603 rows successfully inserted into PATIENT from PATIENT_20260501.txt.
+2026-06-11 21:52:40,167 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260501.txt despite LOAD_LOG history.
+2026-06-11 21:52:41,352 - INFO - 603 rows successfully inserted into CONSULTATION from CONSULTATION_20260501.txt.
+2026-06-11 21:52:41,754 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260501.txt despite LOAD_LOG history.
+2026-06-11 21:52:42,859 - INFO - 1193 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260501.txt.
+2026-06-11 21:52:43,280 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260501.txt despite LOAD_LOG history.
+2026-06-11 21:52:44,573 - INFO - 472 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260501.txt.
+2026-06-11 21:52:44,845 - INFO - --- Processing folder: BDD_HOSPITAL_20260502 ---
+2026-06-11 21:52:45,314 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:52:46,276 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260502.txt.
+2026-06-11 21:52:47,061 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:52:47,938 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260502.txt.
+2026-06-11 21:52:48,671 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:52:49,567 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260502.txt.
+2026-06-11 21:52:49,988 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260502.txt despite LOAD_LOG history.
+2026-06-11 21:52:51,256 - INFO - 565 rows successfully inserted into PATIENT from PATIENT_20260502.txt.
+2026-06-11 21:52:51,669 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260502.txt despite LOAD_LOG history.
+2026-06-11 21:52:53,062 - INFO - 565 rows successfully inserted into CONSULTATION from CONSULTATION_20260502.txt.
+2026-06-11 21:52:53,482 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260502.txt despite LOAD_LOG history.
+2026-06-11 21:52:54,832 - INFO - 1124 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260502.txt.
+2026-06-11 21:52:55,234 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260502.txt despite LOAD_LOG history.
+2026-06-11 21:52:56,538 - INFO - 450 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260502.txt.
+2026-06-11 21:52:56,812 - INFO - --- Processing folder: BDD_HOSPITAL_20260503 ---
+2026-06-11 21:52:57,254 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:52:58,305 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260503.txt.
+2026-06-11 21:52:59,232 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:53:00,153 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260503.txt.
+2026-06-11 21:53:00,968 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:53:02,077 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260503.txt.
+2026-06-11 21:53:02,488 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260503.txt despite LOAD_LOG history.
+2026-06-11 21:53:03,866 - INFO - 1683 rows successfully inserted into PATIENT from PATIENT_20260503.txt.
+2026-06-11 21:53:04,299 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260503.txt despite LOAD_LOG history.
+2026-06-11 21:53:05,589 - INFO - 1683 rows successfully inserted into CONSULTATION from CONSULTATION_20260503.txt.
+2026-06-11 21:53:05,957 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260503.txt despite LOAD_LOG history.
+2026-06-11 21:53:07,221 - INFO - 3333 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260503.txt.
+2026-06-11 21:53:07,636 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260503.txt despite LOAD_LOG history.
+2026-06-11 21:53:08,886 - INFO - 1289 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260503.txt.
+2026-06-11 21:53:09,170 - INFO - --- Processing folder: BDD_HOSPITAL_20260504 ---
+2026-06-11 21:53:09,618 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:53:10,546 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260504.txt.
+2026-06-11 21:53:11,384 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:53:12,347 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260504.txt.
+2026-06-11 21:53:13,199 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:53:14,151 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260504.txt.
+2026-06-11 21:53:14,570 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260504.txt despite LOAD_LOG history.
+2026-06-11 21:53:15,802 - INFO - 575 rows successfully inserted into PATIENT from PATIENT_20260504.txt.
+2026-06-11 21:53:16,227 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260504.txt despite LOAD_LOG history.
+2026-06-11 21:53:17,583 - INFO - 575 rows successfully inserted into CONSULTATION from CONSULTATION_20260504.txt.
+2026-06-11 21:53:17,987 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260504.txt despite LOAD_LOG history.
+2026-06-11 21:53:19,327 - INFO - 1116 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260504.txt.
+2026-06-11 21:53:19,721 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260504.txt despite LOAD_LOG history.
+2026-06-11 21:53:20,848 - INFO - 445 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260504.txt.
+2026-06-11 21:53:21,120 - INFO - --- Processing folder: BDD_HOSPITAL_20260505 ---
+2026-06-11 21:53:21,615 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:53:22,482 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260505.txt.
+2026-06-11 21:53:23,249 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:53:24,170 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260505.txt.
+2026-06-11 21:53:24,951 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:53:25,885 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260505.txt.
+2026-06-11 21:53:26,348 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260505.txt despite LOAD_LOG history.
+2026-06-11 21:53:27,701 - INFO - 1446 rows successfully inserted into PATIENT from PATIENT_20260505.txt.
+2026-06-11 21:53:28,104 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260505.txt despite LOAD_LOG history.
+2026-06-11 21:53:29,407 - INFO - 1446 rows successfully inserted into CONSULTATION from CONSULTATION_20260505.txt.
+2026-06-11 21:53:29,805 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260505.txt despite LOAD_LOG history.
+2026-06-11 21:53:31,017 - INFO - 2880 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260505.txt.
+2026-06-11 21:53:31,437 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260505.txt despite LOAD_LOG history.
+2026-06-11 21:53:32,768 - INFO - 1128 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260505.txt.
+2026-06-11 21:53:33,073 - INFO - --- Processing folder: BDD_HOSPITAL_20260506 ---
+2026-06-11 21:53:33,538 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:53:34,536 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260506.txt.
+2026-06-11 21:53:35,345 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:53:36,410 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260506.txt.
+2026-06-11 21:53:37,229 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:53:38,196 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260506.txt.
+2026-06-11 21:53:38,620 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260506.txt despite LOAD_LOG history.
+2026-06-11 21:53:39,965 - INFO - 1506 rows successfully inserted into PATIENT from PATIENT_20260506.txt.
+2026-06-11 21:53:40,352 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260506.txt despite LOAD_LOG history.
+2026-06-11 21:53:41,554 - INFO - 1506 rows successfully inserted into CONSULTATION from CONSULTATION_20260506.txt.
+2026-06-11 21:53:41,982 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260506.txt despite LOAD_LOG history.
+2026-06-11 21:53:43,338 - INFO - 2971 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260506.txt.
+2026-06-11 21:53:43,740 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260506.txt despite LOAD_LOG history.
+2026-06-11 21:53:45,330 - INFO - 1170 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260506.txt.
+2026-06-11 21:53:45,599 - INFO - --- Processing folder: BDD_HOSPITAL_20260507 ---
+2026-06-11 21:53:46,068 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:53:46,987 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260507.txt.
+2026-06-11 21:53:47,755 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:53:48,706 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260507.txt.
+2026-06-11 21:53:49,567 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:53:50,519 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260507.txt.
+2026-06-11 21:53:50,944 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260507.txt despite LOAD_LOG history.
+2026-06-11 21:53:52,284 - INFO - 1641 rows successfully inserted into PATIENT from PATIENT_20260507.txt.
+2026-06-11 21:53:52,737 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260507.txt despite LOAD_LOG history.
+2026-06-11 21:53:53,986 - INFO - 1641 rows successfully inserted into CONSULTATION from CONSULTATION_20260507.txt.
+2026-06-11 21:53:54,386 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260507.txt despite LOAD_LOG history.
+2026-06-11 21:53:55,651 - INFO - 3313 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260507.txt.
+2026-06-11 21:53:56,037 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260507.txt despite LOAD_LOG history.
+2026-06-11 21:53:57,248 - INFO - 1256 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260507.txt.
+2026-06-11 21:53:57,528 - INFO - --- Processing folder: BDD_HOSPITAL_20260508 ---
+2026-06-11 21:53:57,989 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:53:58,984 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260508.txt.
+2026-06-11 21:53:59,786 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:54:00,704 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260508.txt.
+2026-06-11 21:54:01,584 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:54:02,494 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260508.txt.
+2026-06-11 21:54:02,886 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260508.txt despite LOAD_LOG history.
+2026-06-11 21:54:04,254 - INFO - 1807 rows successfully inserted into PATIENT from PATIENT_20260508.txt.
+2026-06-11 21:54:04,664 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260508.txt despite LOAD_LOG history.
+2026-06-11 21:54:06,040 - INFO - 1807 rows successfully inserted into CONSULTATION from CONSULTATION_20260508.txt.
+2026-06-11 21:54:06,451 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260508.txt despite LOAD_LOG history.
+2026-06-11 21:54:07,834 - INFO - 3613 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260508.txt.
+2026-06-11 21:54:08,239 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260508.txt despite LOAD_LOG history.
+2026-06-11 21:54:09,514 - INFO - 1371 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260508.txt.
+2026-06-11 21:54:09,784 - INFO - --- Processing folder: BDD_HOSPITAL_20260509 ---
+2026-06-11 21:54:10,279 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:54:11,202 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260509.txt.
+2026-06-11 21:54:11,955 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:54:12,875 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260509.txt.
+2026-06-11 21:54:13,629 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:54:14,562 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260509.txt.
+2026-06-11 21:54:15,003 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260509.txt despite LOAD_LOG history.
+2026-06-11 21:54:16,298 - INFO - 615 rows successfully inserted into PATIENT from PATIENT_20260509.txt.
+2026-06-11 21:54:16,720 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260509.txt despite LOAD_LOG history.
+2026-06-11 21:54:17,917 - INFO - 615 rows successfully inserted into CONSULTATION from CONSULTATION_20260509.txt.
+2026-06-11 21:54:18,317 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260509.txt despite LOAD_LOG history.
+2026-06-11 21:54:19,572 - INFO - 1240 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260509.txt.
+2026-06-11 21:54:19,951 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260509.txt despite LOAD_LOG history.
+2026-06-11 21:54:21,104 - INFO - 476 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260509.txt.
+2026-06-11 21:54:21,375 - INFO - --- Processing folder: BDD_HOSPITAL_20260510 ---
+2026-06-11 21:54:21,844 - INFO - Table CHAMBRE truncated (full load).
+2026-06-11 21:54:22,746 - INFO - 787 rows successfully inserted into CHAMBRE from CHAMBRE_20260510.txt.
+2026-06-11 21:54:23,516 - INFO - Table PERSONNEL truncated (full load).
+2026-06-11 21:54:24,437 - INFO - 200 rows successfully inserted into PERSONNEL from PERSONNEL_20260510.txt.
+2026-06-11 21:54:25,336 - INFO - Table MEDICAMENT truncated (full load).
+2026-06-11 21:54:26,218 - INFO - 2000 rows successfully inserted into MEDICAMENT from MEDICAMENT_20260510.txt.
+2026-06-11 21:54:26,631 - INFO - Table PATIENT was empty at run start. Force reloading PATIENT_20260510.txt despite LOAD_LOG history.
+2026-06-11 21:54:28,005 - INFO - 1789 rows successfully inserted into PATIENT from PATIENT_20260510.txt.
+2026-06-11 21:54:28,405 - INFO - Table CONSULTATION was empty at run start. Force reloading CONSULTATION_20260510.txt despite LOAD_LOG history.
+2026-06-11 21:54:29,749 - INFO - 1789 rows successfully inserted into CONSULTATION from CONSULTATION_20260510.txt.
+2026-06-11 21:54:30,154 - INFO - Table TRAITEMENT was empty at run start. Force reloading TRAITEMENT_20260510.txt despite LOAD_LOG history.
+2026-06-11 21:54:31,416 - INFO - 3536 rows successfully inserted into TRAITEMENT from TRAITEMENT_20260510.txt.
+2026-06-11 21:54:31,836 - INFO - Table HOSPITALISATION was empty at run start. Force reloading HOSPITALISATION_20260510.txt despite LOAD_LOG history.
+2026-06-11 21:54:33,071 - INFO - 1389 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260510.txt.
+2026-06-11 21:54:33,400 - INFO - Connection closed.
+2026-06-11 21:54:33,400 - INFO - --- STG ingestion completed ---
