@@ -236,3 +236,12 @@ where r.CRTN_DT < dateadd(day, 1, p.end_date)
         )
   );
 ```
+
+
+
+## dashboard 1:
+show the age distribution (bar-plot) of people diagnosed with a certain pathology during a certain time
+
+
+
+

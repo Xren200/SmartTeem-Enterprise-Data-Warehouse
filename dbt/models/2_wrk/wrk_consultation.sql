@@ -15,11 +15,12 @@ with source_consultation as (
         ID_TRAITEMENT,
         INDIC_HOSPI
     from {{ source('stg', 'consultation') }}
+
 )
 select
     ID_CONSULT as CONS_ID,
     ID_PERSONNEL as STFF_ID,
-    ID_PATIENT as PATN_ID,
+    ID_PATIENT,
     TS_DEBUT_CONSULT as CONS_STRT_DTTM,
     TS_FIN_CONSULT as CONS_END_DTTM,
     POIDS_PATIENT as PATN_WEGH,

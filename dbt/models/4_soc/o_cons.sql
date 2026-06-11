@@ -11,20 +11,25 @@
 
 with wrk_consultation as (
     select
-        CONS_ID,
-        STFF_ID,
-        PATN_ID,
-        CONS_STRT_DTTM,
-        CONS_END_DTTM,
-        PATN_WEGH,
-        PATN_TEMP,
-        TEMP_UNIT,
-        BLD_PRSS,
-        PATH_DSC,
-        DIBT_IND,
-        TRET_ID,
-        HOSP_IND
-    from {{ ref('wrk_consultation') }}
+        W.CONS_ID,
+        W.STFF_ID,
+        W.ID_PATIENT,
+        R.src_id AS PATN_ID,
+        W.CONS_STRT_DTTM,
+        W.CONS_END_DTTM,
+        W.PATN_WEGH,
+        W.PATN_TEMP,
+        W.TEMP_UNIT,
+        W.BLD_PRSS,
+        W.PATH_DSC,
+        W.DIBT_IND,
+        W.TRET_ID,
+        W.HOSP_IND
+    from {{ ref('wrk_consultation') }} as W
+
+    left join {{ ref('r_part') }} as R
+        where R.SRC_ID = W.ID_PATIENT
+        and R.SRC_TYP = 'Patient'
 )
 
 select
