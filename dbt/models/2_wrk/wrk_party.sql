@@ -37,11 +37,9 @@ unified_party as (
 )
 
 select
-    md5(coalesce(cast(SRC_TYP as varchar), '') || '-' || coalesce(cast(SRC_ID as varchar), '')) as PART_ID
-
+    md5(coalesce(cast(SRC_TYP as varchar), '') || '-' || coalesce(cast(SRC_ID as varchar), '')) as PART_ID,
     SRC_ID,
     SRC_TYP,
-
     current_timestamp() as WRK_INSERTED_AT
 
 from unified_party

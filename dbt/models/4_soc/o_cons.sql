@@ -12,9 +12,8 @@
 with wrk_consultation as (
     select
         W.CONS_ID,
-        W.STFF_ID,
-        W.ID_PATIENT,
-        R.src_id AS PATN_ID,
+        staff.PART_ID as STFF_ID,
+        patient.PART_ID as PATN_ID,
         W.CONS_STRT_DTTM,
         W.CONS_END_DTTM,
         W.PATN_WEGH,
@@ -27,9 +26,13 @@ with wrk_consultation as (
         W.HOSP_IND
     from {{ ref('wrk_consultation') }} as W
 
-    left join {{ ref('r_part') }} as R
-        where R.SRC_ID = W.ID_PATIENT
-        and R.SRC_TYP = 'Patient'
+    left join {{ ref('r_part') }} as patient
+        on patient.SRC_ID = W.ID_PATIENT
+        and patient.SRC_TYP = 'Patient'
+
+    left join {{ ref('r_part') }} as staff
+        on staff.SRC_ID = W.STFF_ID
+        and staff.SRC_TYP <> 'Patient'
 )
 
 select

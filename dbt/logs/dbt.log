@@ -28082,3 +28082,61 @@ parsing.
 [0m12:03:49.188059 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FEE7FE4310>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FEE4EFC0D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FE83F57FD0>]}
 [0m12:03:49.189354 [debug] [MainThread]: Flushing usage events
 [0m12:03:49.615808 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m19:09:17.837597 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023C3F1921D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023C3F192A90>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023C3F191A50>]}
+
+
+============================== 19:09:17.848593 | 3eca2382-8cf9-4c6b-8bef-c8a88f0d7dae ==============================
+[0m19:09:17.848593 [info ] [MainThread]: Running with dbt=1.11.11
+[0m19:09:17.849563 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt compile --profiles-dir . --select o_cons', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\ntich\\OneDrive\\Desktop\\school shit\\NF26\\smart_teem_proj\\projet-smart-teem\\dbt\\logs'}
+[0m19:09:17.857558 [error] [MainThread]: Encountered an error:
+Parsing Error
+  Env var required but not provided: 'SNOWFLAKE_ACCOUNT'
+[0m19:09:17.859558 [debug] [MainThread]: Command `dbt compile` failed at 19:09:17.859558 after 0.52 seconds
+[0m19:09:17.860558 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023C3F191E10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023C3F191810>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023C3E1B3C10>]}
+[0m19:09:17.861559 [debug] [MainThread]: Flushing usage events
+[0m19:09:18.874563 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m19:09:50.726365 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022409BC2590>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022409BC0CD0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022409BC2090>]}
+
+
+============================== 19:09:50.751234 | d136a0cd-99a8-457b-8262-55e1f8c8d5a3 ==============================
+[0m19:09:50.751234 [info ] [MainThread]: Running with dbt=1.11.11
+[0m19:09:50.755640 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt parse --profiles-dir .', 'use_experimental_parser': 'False', 'log_path': 'C:\\Users\\ntich\\OneDrive\\Desktop\\school shit\\NF26\\smart_teem_proj\\projet-smart-teem\\dbt\\logs'}
+[0m19:09:56.338066 [debug] [MainThread]: Snowflake adapter: Setting snowflake.connector to ERROR (file logging only)
+[0m19:09:56.339064 [debug] [MainThread]: Snowflake adapter: Setting botocore to ERROR (file logging only)
+[0m19:09:56.341001 [debug] [MainThread]: Snowflake adapter: Setting boto3 to ERROR (file logging only)
+[0m19:09:57.024473 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'd136a0cd-99a8-457b-8262-55e1f8c8d5a3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002242B3D1590>]}
+[0m19:09:57.157018 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'd136a0cd-99a8-457b-8262-55e1f8c8d5a3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022409C0C0D0>]}
+[0m19:09:57.166105 [info ] [MainThread]: Registered adapter: snowflake=1.11.5
+[0m19:09:59.393461 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m19:09:59.764170 [info ] [MainThread]: Unable to do partial parsing because profile has changed
+[0m19:09:59.767151 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'd136a0cd-99a8-457b-8262-55e1f8c8d5a3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022407BD2550>]}
+[0m19:10:01.270424 [warn ] [MainThread]: [[33mWARNING[0m][PropertyMovedToConfigDeprecation]: Deprecated functionality
+Found `materialized` as a top-level property of `models[0]` in file
+`models\3_tch\v_recent_runs.yml`. The `materialized` top-level property should
+be moved into the `config` of `models[0]`.
+[0m19:10:01.271419 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': 'd136a0cd-99a8-457b-8262-55e1f8c8d5a3', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002242B8C9010>]}
+[0m19:10:05.497627 [warn ] [MainThread]: [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test `accepted_values` defined on 'v_suivi_run' in
+package 'smart_teem_dbt' (models\3_tch\v_suivi_run.yml). Arguments to generic
+tests should be nested under the `arguments` property.
+[0m19:10:05.500682 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': 'd136a0cd-99a8-457b-8262-55e1f8c8d5a3', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002242B9D9710>]}
+[0m19:10:05.869000 [warn ] [MainThread]: [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.smart_teem_dbt.1_stg
+[0m19:10:05.898042 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'd136a0cd-99a8-457b-8262-55e1f8c8d5a3', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002242B383A90>]}
+[0m19:10:05.908036 [info ] [MainThread]: Performance info: C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\dbt\target\perf_info.json
+[0m19:10:06.140570 [debug] [MainThread]: Wrote artifact WritableManifest to C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\dbt\target\manifest.json
+[0m19:10:06.155560 [debug] [MainThread]: Wrote artifact SemanticManifest to C:\Users\ntich\OneDrive\Desktop\school shit\NF26\smart_teem_proj\projet-smart-teem\dbt\target\semantic_manifest.json
+[0m19:10:06.156562 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- PropertyMovedToConfigDeprecation: 1 occurrence
+- MissingArgumentsPropertyInGenericTestDeprecation: 5 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m19:10:06.158561 [debug] [MainThread]: Command `dbt parse` succeeded at 19:10:06.158561 after 15.69 seconds
+[0m19:10:06.159561 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022409C2B190>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022409C2CC50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000022409C2D550>]}
+[0m19:10:06.160563 [debug] [MainThread]: Flushing usage events
+[0m19:10:06.917303 [debug] [MainThread]: An error was encountered while trying to flush usage events
