@@ -1,0 +1,62 @@
+-- KPI 1 : Âge moyen des patients par pathologie
+SELECT
+    c.PATH_DSC AS pathologie,
+    ROUND(AVG(DATEDIFF('year', i.BIRT_DT, CURRENT_DATE())), 1) AS age_moyen,
+    COUNT(DISTINCT c.PATN_ID) AS nb_patients
+FROM SOC.PUBLIC.O_CONS c
+JOIN SOC.PUBLIC.O_INDV i ON c.PATN_ID = i.PART_ID
+WHERE c.CONS_STRT_DTTM BETWEEN '2026-04-29' AND '2026-05-10'
+GROUP BY c.PATH_DSC
+ORDER BY nb_patients DESC;
+
+-- KPI 2 : Médicament le plus prescrit par pathologie
+SELECT
+    c.PATH_DSC AS pathologie,
+    m.MEDC_NAME AS medicament,
+    SUM(t.MEDC_QTY) AS quantite_totale
+FROM SOC.PUBLIC.O_CONS c
+JOIN SOC.PUBLIC.O_TRET t ON c.TRET_ID = t.TRET_ID
+JOIN SOC.PUBLIC.R_MEDC m ON t.MEDC_ID = m.MEDC_ID
+WHERE c.CONS_STRT_DTTM BETWEEN '2026-04-29' AND '2026-05-10'
+GROUP BY c.PATH_DSC, m.MEDC_NAME
+QUALIFY ROW_NUMBER() OVER (PARTITION BY c.PATH_DSC ORDER BY SUM(t.MEDC_QTY) DESC) = 1;
+
+-- KPI 3 : Nombre de chambres par pathologie
+SELECT
+    c.PATH_DSC AS pathologie,
+    COUNT(DISTINCT h.ROOM_NUM) AS nb_chambres
+FROM SOC.PUBLIC.O_CONS c
+JOIN SOC.PUBLIC.O_HOSP h ON c.CONS_ID = h.CONS_ID
+WHERE c.CONS_STRT_DTTM BETWEEN '2026-04-29' AND '2026-05-10'
+GROUP BY c.PATH_DSC
+ORDER BY nb_chambres DESC;
+
+-- KPI 4 : Proportion de médecins par spécialité par pathologie
+SELECT
+    c.PATH_DSC AS pathologie,
+    rp.SRC_TYP AS specialite,
+    COUNT(DISTINCT c.STFF_ID) AS nb_medecins,
+    ROUND(COUNT(DISTINCT c.STFF_ID) * 100.0 /
+        SUM(COUNT(DISTINCT c.STFF_ID)) OVER (PARTITION BY c.PATH_DSC), 1) AS pourcentage
+FROM SOC.PUBLIC.O_CONS c
+JOIN SOC.PUBLIC.R_PART rp ON c.STFF_ID = rp.PART_ID AND rp.SRC_TYP != 'Patient'
+WHERE c.CONS_STRT_DTTM BETWEEN '2026-04-29' AND '2026-05-10'
+GROUP BY c.PATH_DSC, rp.SRC_TYP
+ORDER BY c.PATH_DSC, pourcentage DESC;
+
+-- KPI 5 : Proportion hospitalisés au moins une nuit
+SELECT
+    COUNT(CASE WHEN DATEDIFF('hour', HOSP_STRT_DTTM, HOSP_END_DTTM) >= 24 THEN 1 END) AS au_moins_une_nuit,
+    COUNT(*) AS total_hospitalisations,
+    ROUND(COUNT(CASE WHEN DATEDIFF('hour', HOSP_STRT_DTTM, HOSP_END_DTTM) >= 24 THEN 1 END) * 100.0 / COUNT(*), 1) AS pourcentage
+FROM SOC.PUBLIC.O_HOSP
+WHERE HOSP_STRT_DTTM BETWEEN '2026-04-29' AND '2026-05-10';
+
+-- KPI 6 : Chambres non occupées sur la période
+SELECT COUNT(*) AS chambres_non_occupees
+FROM SOC.PUBLIC.R_ROOM r
+WHERE r.ROOM_NUM NOT IN (
+    SELECT DISTINCT h.ROOM_NUM
+    FROM SOC.PUBLIC.O_HOSP h
+    WHERE h.HOSP_STRT_DTTM BETWEEN '2026-04-29' AND '2026-05-10'
+);
