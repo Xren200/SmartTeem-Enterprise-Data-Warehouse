@@ -27,9 +27,7 @@ deduplicated_medicament as (
 )
 
 select
-    dense_rank() over (
-        order by CD_MEDICAMENT, CATG_MEDICAMENT, MARQUE_FABRI
-    ) as MEDC_ID,
+    md5(coalesce(cast(CD_MEDICAMENT as varchar), '') || '-' || coalesce(cast(CATG_MEDICAMENT as varchar), '') || '-' || coalesce(cast(MARQUE_FABRI as varchar), '')) as MEDC_ID,
 
     CD_MEDICAMENT as MEDC_CD,
     NOM_MEDICAMENT as MEDC_NAME,

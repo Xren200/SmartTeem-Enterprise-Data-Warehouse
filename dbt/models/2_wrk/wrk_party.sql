@@ -37,9 +37,7 @@ unified_party as (
 )
 
 select
-    dense_rank() over (
-        order by SRC_TYP, SRC_ID
-    ) as PART_ID,
+    md5(coalesce(cast(SRC_TYP as varchar), '') || '-' || coalesce(cast(SRC_ID as varchar), '')) as PART_ID
 
     SRC_ID,
     SRC_TYP,
