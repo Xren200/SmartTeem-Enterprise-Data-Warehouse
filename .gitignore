@@ -45,3 +45,5 @@ lot3/airflow/dags/dag_install_sid.py
 lot3/airflow/dags/dag_install_sid.py
 lot3/airflow/dags/dag_install_sid.py
 lot3/airflow/dags/dag_install_sid.py
+lot3/airflow/airflow.db-wal
+.gitignore

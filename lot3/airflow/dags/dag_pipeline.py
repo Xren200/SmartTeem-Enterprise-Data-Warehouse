@@ -35,7 +35,7 @@ with DAG(
         bash_command=f"""
             set -e
             echo "=== Chargement des variables d'environnement ==="
-            export $(grep -v '^#' {ENV_FILE} | xargs)
+            export $(grep -v '^#' {ENV_FILE} | sed 's/\r//' | xargs)
 
             echo "=== Lancement de ingest_stg.py ==="
             cd {LOT2_DIR}
@@ -50,7 +50,7 @@ with DAG(
         bash_command=f"""
             set -e
             echo "=== Chargement des variables d'environnement ==="
-            export $(grep -v '^#' {ENV_FILE} | xargs)
+            export $(grep -v '^#' {ENV_FILE} | sed 's/\r//' | xargs)
 
             echo "=== Lancement de dbt build ==="
             cd {DBT_DIR}

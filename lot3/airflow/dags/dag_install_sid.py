@@ -94,7 +94,7 @@ with DAG(
         task_id='install_sid',
         bash_command=f"""
             set -e
-            export $(grep -v '^#' {ENV_FILE} | xargs)
+            export $(grep -v '^#' {ENV_FILE} | sed 's/\r//' | xargs) 
             cd {LOT2_DIR}
             {PYTHON_BIN} install_sid.py
         """,
