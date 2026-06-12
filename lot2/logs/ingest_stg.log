@@ -1118,3 +1118,285 @@
 2026-06-11 21:54:33,071 - INFO - 1389 rows successfully inserted into HOSPITALISATION from HOSPITALISATION_20260510.txt.
 2026-06-11 21:54:33,400 - INFO - Connection closed.
 2026-06-11 21:54:33,400 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:00,837 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:00,838 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:00,932 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:00,934 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:00,934 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:00,936 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:00,936 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:00,938 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:01,065 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:01,068 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:01,072 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:01,076 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:10,581 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:10,581 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:10,658 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:10,661 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:10,662 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:10,664 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:10,665 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:10,666 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:10,758 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:10,760 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:10,760 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:10,761 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:15,312 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:15,312 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:15,380 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:15,382 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:15,383 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:15,386 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:15,389 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:15,392 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:15,525 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:15,526 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:15,527 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:15,529 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:18,192 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:18,308 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:18,355 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:18,357 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:18,360 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:18,450 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:18,454 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:18,458 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:18,509 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:18,513 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:18,605 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:18,608 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:20,651 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:20,808 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:20,810 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:20,813 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:20,917 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:20,918 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:25,269 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:25,269 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:25,328 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:25,331 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:25,332 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:25,333 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:25,333 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:25,335 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:25,433 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:25,436 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:25,437 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:25,440 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:26,943 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:27,088 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:27,089 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:27,091 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:27,178 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:27,179 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:29,655 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:29,805 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:29,807 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:29,810 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:29,914 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:29,915 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:33,804 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:33,961 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:33,962 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:33,964 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:34,064 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:34,066 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:34,804 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:34,960 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:34,962 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:34,964 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:35,068 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:35,070 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:37,432 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:37,576 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:37,579 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:37,580 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:37,698 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:37,699 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:57,256 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:57,387 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:40:57,406 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:57,413 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:57,420 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:57,555 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:40:57,558 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:40:57,560 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:40:57,589 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:57,591 - INFO - --- STG ingestion completed ---
+2026-06-13 00:40:57,672 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:40:57,675 - INFO - --- STG ingestion completed ---
+2026-06-13 00:41:09,516 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:41:09,746 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:41:09,748 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:41:09,751 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:41:09,898 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:41:09,901 - INFO - --- STG ingestion completed ---
+2026-06-13 00:41:11,726 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:41:11,976 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:41:11,980 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:41:11,982 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:41:12,141 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:41:12,144 - INFO - --- STG ingestion completed ---
+2026-06-13 00:41:15,114 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:41:15,329 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:41:15,332 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:41:15,336 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:41:15,488 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:41:15,494 - INFO - --- STG ingestion completed ---
+2026-06-13 00:41:16,058 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:41:16,296 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:41:16,301 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:41:16,306 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:41:16,476 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:41:16,477 - INFO - --- STG ingestion completed ---
+2026-06-13 00:41:21,832 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:41:22,045 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:41:22,049 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:41:22,054 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:41:22,210 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:41:22,214 - INFO - --- STG ingestion completed ---
+2026-06-13 00:41:24,391 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:41:24,593 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:41:24,595 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:41:24,598 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:41:24,751 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:41:24,754 - INFO - --- STG ingestion completed ---
+2026-06-13 00:41:25,195 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:41:25,425 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:41:25,427 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:41:25,430 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:41:25,558 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:41:25,560 - INFO - --- STG ingestion completed ---
+2026-06-13 00:41:25,919 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:41:26,148 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:41:26,152 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:41:26,154 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:41:26,249 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:41:26,256 - INFO - --- STG ingestion completed ---
+2026-06-13 00:41:29,958 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:41:30,132 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:41:30,135 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:41:30,136 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:41:30,233 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:41:30,234 - INFO - --- STG ingestion completed ---
+2026-06-13 00:41:30,832 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:41:31,033 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:41:31,035 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:41:31,038 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:41:31,134 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:41:31,137 - INFO - --- STG ingestion completed ---
+2026-06-13 00:41:33,440 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:41:33,636 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:41:33,639 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:41:33,642 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:41:33,780 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:41:33,783 - INFO - --- STG ingestion completed ---
+2026-06-13 00:41:36,620 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:41:36,814 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:41:36,817 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:41:36,819 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:41:36,969 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:41:36,971 - INFO - --- STG ingestion completed ---
+2026-06-13 00:41:38,995 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:41:39,151 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:41:39,153 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:41:39,155 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:41:39,256 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:41:39,258 - INFO - --- STG ingestion completed ---
+2026-06-13 00:41:42,140 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:41:42,339 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:41:42,341 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:41:42,344 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:41:42,474 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:41:42,476 - INFO - --- STG ingestion completed ---
+2026-06-13 00:41:52,761 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:41:52,762 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:41:52,837 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:41:52,839 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:41:52,841 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:41:52,842 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:41:52,844 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:41:52,847 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:41:52,978 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:41:52,978 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:41:52,979 - INFO - --- STG ingestion completed ---
+2026-06-13 00:41:52,980 - INFO - --- STG ingestion completed ---
+2026-06-13 00:42:08,407 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:42:08,575 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:42:08,577 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:42:08,579 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:42:08,677 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:42:08,679 - INFO - --- STG ingestion completed ---
+2026-06-13 00:42:08,799 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:42:09,016 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:42:09,022 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:42:09,025 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:42:09,147 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:42:09,149 - INFO - --- STG ingestion completed ---
+2026-06-13 00:42:11,277 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:42:11,486 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:42:11,488 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:42:11,491 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:42:11,605 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:42:11,606 - INFO - --- STG ingestion completed ---
+2026-06-13 00:42:15,494 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:42:15,683 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:42:15,684 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:42:15,685 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:42:15,772 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:42:15,775 - INFO - --- STG ingestion completed ---
+2026-06-13 00:42:18,754 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:42:18,907 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:42:18,909 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:42:18,911 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:42:19,039 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:42:19,042 - INFO - --- STG ingestion completed ---
+2026-06-13 00:42:21,289 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:42:21,441 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:42:21,443 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:42:21,448 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:42:21,522 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:42:21,523 - INFO - --- STG ingestion completed ---
+2026-06-13 00:42:23,480 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:42:23,592 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:42:23,593 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:42:23,595 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:42:23,663 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:42:23,664 - INFO - --- STG ingestion completed ---
+2026-06-13 00:42:26,169 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:42:26,294 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:42:26,295 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:42:26,299 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:42:26,375 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:42:26,377 - INFO - --- STG ingestion completed ---
+2026-06-13 00:42:27,678 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:42:27,803 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:42:27,804 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:42:27,805 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:42:27,892 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:42:27,893 - INFO - --- STG ingestion completed ---
+2026-06-13 00:42:28,480 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:42:28,607 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:42:28,609 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:42:28,614 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:42:28,677 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:42:28,679 - INFO - --- STG ingestion completed ---
+2026-06-13 00:42:28,943 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:42:29,074 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:42:29,075 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:42:29,077 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:42:29,163 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:42:29,165 - INFO - --- STG ingestion completed ---
+2026-06-13 00:42:31,170 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:42:31,206 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:42:31,207 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:42:31,207 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:42:31,232 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:42:31,233 - INFO - --- STG ingestion completed ---
+2026-06-13 00:42:32,640 - INFO - --- Start of STG ingestion ---
+2026-06-13 00:42:32,690 - INFO - 12 folder(s) to process: ['BDD_HOSPITAL_20260429', 'BDD_HOSPITAL_20260430', 'BDD_HOSPITAL_20260501', 'BDD_HOSPITAL_20260502', 'BDD_HOSPITAL_20260503', 'BDD_HOSPITAL_20260504', 'BDD_HOSPITAL_20260505', 'BDD_HOSPITAL_20260506', 'BDD_HOSPITAL_20260507', 'BDD_HOSPITAL_20260508', 'BDD_HOSPITAL_20260509', 'BDD_HOSPITAL_20260510']
+2026-06-13 00:42:32,690 - INFO - Snowflake Connector for Python Version: 4.6.0, Python Version: 3.12.13, Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+2026-06-13 00:42:32,691 - INFO - Connecting to GLOBAL Snowflake domain
+2026-06-13 00:42:32,722 - CRITICAL - Critical error: 251001: 251001: Invalid account identifier: only letters, digits, '_' and '-' allowed; no dots or slashes
+2026-06-13 00:42:32,722 - INFO - --- STG ingestion completed ---

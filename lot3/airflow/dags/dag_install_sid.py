@@ -11,10 +11,10 @@ import subprocess
 from datetime import datetime
 
 from airflow import DAG
-from airflow.operators.bash import BashOperator
-from airflow.operators.empty import EmptyOperator
-from airflow.operators.python import BranchPythonOperator
-from airflow.operators.trigger_dagrun import TriggerDagRunOperator
+from airflow.providers.standard.operators.bash import BashOperator
+from airflow.providers.standard.operators.empty import EmptyOperator
+from airflow.providers.standard.operators.python import BranchPythonOperator
+from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator
 
 # Chemins (adaptés automatiquement à la machine de chacun)
 PROJECT_ROOT = os.environ.get(
@@ -77,7 +77,7 @@ else:
 with DAG(
     dag_id='smart_teem_install',
     description='Vérifie les bases Snowflake, installe si besoin, puis déclenche le pipeline',
-    schedule_interval=None,   # Déclenchement manuel uniquement
+    schedule=None,   # Déclenchement manuel uniquement # schedule_interval pour airflow 2.9
     start_date=datetime(2026, 1, 1),
     catchup=False,
     tags=['smart_teem', 'installation'],

@@ -37,3 +37,11 @@ dbt/.user.yml
 dbt/logs/
 dbt/target/
 dbt/dbt_packages/
+.gitignore
+Inputs_Projets_NF26_AI07/~$Hopital CI VF.xlsx
+Inputs_Projets_NF26_AI07/~$Hopital_Mapping_VF2026.xlsx
+lot2/logs/ingest_stg.log
+lot3/airflow/dags/dag_install_sid.py
+lot3/airflow/dags/dag_install_sid.py
+lot3/airflow/dags/dag_install_sid.py
+lot3/airflow/dags/dag_install_sid.py

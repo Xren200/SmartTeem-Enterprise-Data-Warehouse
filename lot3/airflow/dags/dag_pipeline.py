@@ -24,7 +24,7 @@ ENV_FILE    = os.path.join(DBT_DIR, '.env')
 with DAG(
     dag_id='smart_teem_pipeline',
     description='Ingestion STG + alimentation WRK/SOC via dbt',
-    schedule_interval='@daily',
+    schedule='@daily',
     start_date=datetime(2026, 4, 29),
     catchup=True,
     tags=['smart_teem', 'pipeline'],
