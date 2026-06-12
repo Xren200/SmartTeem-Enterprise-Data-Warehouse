@@ -26,7 +26,7 @@ with DAG(
     description='Ingestion STG + alimentation WRK/SOC via dbt',
     schedule='@daily',
     start_date=datetime(2026, 4, 29),
-    catchup=True,
+    catchup=False,
     tags=['smart_teem', 'pipeline'],
 ) as dag:
 
