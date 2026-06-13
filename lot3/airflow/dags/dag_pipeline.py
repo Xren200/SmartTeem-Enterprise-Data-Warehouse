@@ -24,18 +24,18 @@ ENV_FILE    = os.path.join(DBT_DIR, '.env')
 with DAG(
     dag_id='smart_teem_pipeline',
     description='Ingestion STG + alimentation WRK/SOC via dbt',
-    schedule='@daily',
+    schedule_interval='@daily',
     start_date=datetime(2026, 4, 29),
-    catchup=False,
+    catchup=False, # DEBUG : catchup=True exécute les runs du 29/04 à current_date() alors que les données source vont jusqu'au 10/05 (tout run au delà est invalide ; échoue ou s'exécute sans charger de données)
     tags=['smart_teem', 'pipeline'],
 ) as dag:
-
+    # DEBUG : supprimer les retours chariot \r (échappés)
     ingest_stg = BashOperator(
         task_id='ingest_stg',
         bash_command=f"""
             set -e
             echo "=== Chargement des variables d'environnement ==="
-            export $(grep -v '^#' {ENV_FILE} | sed 's/\r//' | xargs)
+            export $(grep -v '^#' {ENV_FILE} | sed 's/\\r//' | xargs)
 
             echo "=== Lancement de ingest_stg.py ==="
             cd {LOT2_DIR}
@@ -50,7 +50,7 @@ with DAG(
         bash_command=f"""
             set -e
             echo "=== Chargement des variables d'environnement ==="
-            export $(grep -v '^#' {ENV_FILE} | sed 's/\r//' | xargs)
+            export $(grep -v '^#' {ENV_FILE} | sed 's/\\r//' | xargs)
 
             echo "=== Lancement de dbt build ==="
             cd {DBT_DIR}
