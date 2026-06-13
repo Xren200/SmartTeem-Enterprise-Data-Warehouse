@@ -29,13 +29,13 @@ with DAG(
     catchup=False, # DEBUG : catchup=True exécute les runs du 29/04 à current_date() alors que les données source vont jusqu'au 10/05 (tout run au delà est invalide ; échoue ou s'exécute sans charger de données)
     tags=['smart_teem', 'pipeline'],
 ) as dag:
-
+    # DEBUG : supprimer les retours chariot \r (échappés)
     ingest_stg = BashOperator(
         task_id='ingest_stg',
         bash_command=f"""
             set -e
             echo "=== Chargement des variables d'environnement ==="
-            export $(grep -v '^#' {ENV_FILE} | xargs)
+            export $(grep -v '^#' {ENV_FILE} | sed 's/\\r//' | xargs)
 
             echo "=== Lancement de ingest_stg.py ==="
             cd {LOT2_DIR}
