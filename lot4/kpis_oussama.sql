@@ -12,17 +12,36 @@ GROUP BY c.PATH_DSC
 ORDER BY nb_patients DESC;
 
 -- KPI 2 : Médicament le plus prescrit par pathologie
+/*
+DEBUG de la requête ci-dessous : 
+- La jointure sur O_TRET suppose qu'un médicament est associé à un traitement (1::1) or une consultation peut être associé
+à plusieurs prescriptions (1::*)
+
 SELECT
     c.PATH_DSC AS pathologie,
     m.MEDC_NAME AS medicament,
     SUM(t.MEDC_QTY) AS quantite_totale
 FROM SOC.PUBLIC.O_CONS c
-JOIN SOC.PUBLIC.O_TRET t ON c.TRET_ID = t.TRET_ID
+JOIN SOC.PUBLIC.O_TRET t ON c.TRET_ID = t.TRET_ID # DEBUG
 JOIN SOC.PUBLIC.R_MEDC m ON t.MEDC_ID = m.MEDC_ID
 WHERE c.CONS_STRT_DTTM >= TIMESTAMP '2026-04-29 00:00:00'
   AND c.CONS_STRT_DTTM <  TIMESTAMP '2026-05-11 00:00:00'
 GROUP BY c.PATH_DSC, m.MEDC_NAME
-QUALIFY ROW_NUMBER() OVER (PARTITION BY c.PATH_DSC ORDER BY SUM(t.MEDC_QTY) DESC) = 1;
+QUALIFY ROW_NUMBER() OVER (PARTITION BY c.PATH_DSC ORDER BY SUM(t.MEDC_QTY) DESC) = 1
+ORDER BY quantite_totale DESC;
+*/
+SELECT
+    c.PATH_DSC AS pathologie,
+    m.MEDC_NAME AS medicament,
+    SUM(t.MEDC_QTY) AS quantite_totale
+FROM SOC.PUBLIC.O_CONS c
+JOIN SOC.PUBLIC.O_TRET t ON t.CONS_ID = c.CONS_ID
+JOIN SOC.PUBLIC.R_MEDC m ON t.MEDC_ID = m.MEDC_ID
+WHERE c.CONS_STRT_DTTM >= TIMESTAMP '2026-04-29 00:00:00'
+  AND c.CONS_STRT_DTTM <  TIMESTAMP '2026-05-11 00:00:00'
+GROUP BY c.PATH_DSC, m.MEDC_NAME
+QUALIFY ROW_NUMBER() OVER (PARTITION BY c.PATH_DSC ORDER BY SUM(t.MEDC_QTY) DESC) = 1
+ORDER BY quantite_totale DESC;
 
 -- KPI 3 : Nombre de chambres par pathologie
 SELECT
@@ -65,6 +84,12 @@ WHERE c.CONS_STRT_DTTM >= TIMESTAMP '2026-04-29 00:00:00'
   AND c.CONS_STRT_DTTM <  TIMESTAMP '2026-05-11 00:00:00'
 */
 -- KPI 5 : Proportion de patients hospitalisés restés au moins une nuit calendaire
+/*
+DEBUG :
+- Le filtre utilise la logique "démarré pendant la période" (HOSP_STRT_DTTM dans la plage),
+  plus exacte que le chevauchement (overlap) qui inclurait des hospitalisations
+  commencées avant la période.
+*/
 WITH hospitalisations_periode AS (
     SELECT
         c.PATN_ID,
@@ -75,8 +100,9 @@ WITH hospitalisations_periode AS (
     FROM SOC.PUBLIC.O_HOSP h
     JOIN SOC.PUBLIC.O_CONS c
         ON h.CONS_ID = c.CONS_ID
-    WHERE h.HOSP_STRT_DTTM <  TIMESTAMP '2026-05-11 00:00:00'
-      AND h.HOSP_END_DTTM   >= TIMESTAMP '2026-04-29 00:00:00'
+    -- Logique "démarré pendant la période" : plus exacte que le chevauchement (overlap)
+    WHERE h.HOSP_STRT_DTTM >= TIMESTAMP '2026-04-29 00:00:00'
+      AND h.HOSP_STRT_DTTM <  TIMESTAMP '2026-05-11 00:00:00'
 )
 
 SELECT

@@ -11,9 +11,9 @@ first consultation for the specified pathology during the period.
 ```sql
 with params as (
     select
-        'Flu'::varchar as pathology,
-        '2026-01-01'::date as start_date,
-        '2026-12-31'::date as end_date
+        'Pathology1'::varchar as pathology,
+        '2026-04-29'::date as start_date,
+        '2026-05-10'::date as end_date
 ),
 diagnosed_patients as (
     select
@@ -32,13 +32,10 @@ select
         2
     ) as AVERAGE_AGE
 from diagnosed_patients d
-join SOC.PUBLIC.R_PART rp
-  on rp.SRC_ID = d.PATN_ID
- and rp.SRC_TYP = 'Patient'
+-- DEBUG: O_CONS.PATN_ID est directement le PART_ID de O_INDV — R_PART.SRC_ID ne matche pas PATN_ID (retourne 0 lignes)
 join SOC.PUBLIC.O_INDV i
-  on i.PART_ID = rp.PART_ID
+  on i.PART_ID = d.PATN_ID
 where i.BIRT_DT is not null;
-
 ```
 
 ## 2. Most Prescribed Medication by Quantity for a Pathology
@@ -48,9 +45,9 @@ where i.BIRT_DT is not null;
 ```sql
 with params as (
     select
-        'Flu'::varchar as pathology,
-        '2026-01-01'::date as start_date,
-        '2026-12-31'::date as end_date
+        'Pathology66'::varchar as pathology,
+        '2026-04-29'::date as start_date,
+        '2026-05-10'::date as end_date
 ),
 quantities as (
     select
@@ -80,7 +77,7 @@ select *
 from quantities
 qualify dense_rank() over (order by TOTAL_QUANTITY desc) = 1;
 ```
-
+Returns 155.
 ## 3. Number of Rooms That Hosted Diagnosed Patients
 
 The period is applied to the consultation date during which the pathology was
@@ -89,9 +86,9 @@ diagnosed.
 ```sql
 with params as (
     select
-        'Flu'::varchar as pathology,
-        '2026-01-01'::date as start_date,
-        '2026-12-31'::date as end_date
+        'Pathology85'::varchar as pathology,
+        '2026-04-29'::date as start_date,
+        '2026-05-10'::date as end_date
 )
 select
     count(distinct h.ROOM_NUM) as NUMBER_OF_ROOMS
@@ -103,7 +100,7 @@ where lower(trim(c.PATH_DSC)) = lower(trim(p.pathology))
   and c.CONS_STRT_DTTM >= p.start_date
   and c.CONS_STRT_DTTM < dateadd(day, 1, p.end_date);
 ```
-
+Returns 150.
 ## 4. Proportion of Physicians by Specialty Who Diagnosed a Pathology
 
 In the current model, `R_PART.SRC_TYP` contains the role/specialty coming from
@@ -113,9 +110,9 @@ specialty who were active during at least part of the period.
 ```sql
 with params as (
     select
-        'Flu'::varchar as pathology,
-        '2026-01-01'::date as start_date,
-        '2026-12-31'::date as end_date
+        'Pathology1'::varchar as pathology,
+        '2026-04-29'::date as start_date,
+        '2026-05-10'::date as end_date
 ),
 active_physicians as (
     select distinct
@@ -172,8 +169,8 @@ period. A night is counted whenever the calendar start and end dates differ.
 ```sql
 with params as (
     select
-        '2026-01-01'::date as start_date,
-        '2026-12-31'::date as end_date
+        '2026-04-29'::date as start_date,
+        '2026-05-10'::date as end_date
 ),
 hospitalized_patients as (
     select
@@ -217,8 +214,8 @@ requested period. Hospitalizations without an end date are considered ongoing.
 ```sql
 with params as (
     select
-        '2026-01-01'::date as start_date,
-        '2026-12-31'::date as end_date
+        '2026-04-29'::date as start_date,
+        '2026-05-10'::date as end_date
 )
 select
     count(*) as NUMBER_OF_UNOCCUPIED_ROOMS
