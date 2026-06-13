@@ -26,7 +26,7 @@ with DAG(
     description='Ingestion STG + alimentation WRK/SOC via dbt',
     schedule_interval='@daily',
     start_date=datetime(2026, 4, 29),
-    catchup=True,
+    catchup=False, # DEBUG : catchup=True exécute les runs du 29/04 à current_date() alors que les données source vont jusqu'au 10/05 (tout run au delà est invalide ; échoue ou s'exécute sans charger de données)
     tags=['smart_teem', 'pipeline'],
 ) as dag:
 
