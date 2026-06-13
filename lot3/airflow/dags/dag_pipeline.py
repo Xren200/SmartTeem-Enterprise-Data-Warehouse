@@ -24,7 +24,7 @@ ENV_FILE    = os.path.join(DBT_DIR, '.env')
 with DAG(
     dag_id='smart_teem_pipeline',
     description='Ingestion STG + alimentation WRK/SOC via dbt',
-    schedule='@daily',
+    schedule_interval='@daily',
     start_date=datetime(2026, 4, 29),
     catchup=True,
     tags=['smart_teem', 'pipeline'],
@@ -50,7 +50,7 @@ with DAG(
         bash_command=f"""
             set -e
             echo "=== Chargement des variables d'environnement ==="
-            export $(grep -v '^#' {ENV_FILE} | xargs)
+            export $(grep -v '^#' {ENV_FILE} | sed 's/\\r//' | xargs)
 
             echo "=== Lancement de dbt build ==="
             cd {DBT_DIR}
