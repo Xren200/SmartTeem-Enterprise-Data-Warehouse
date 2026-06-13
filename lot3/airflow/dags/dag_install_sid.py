@@ -10,11 +10,11 @@ import os
 import subprocess
 from datetime import datetime
 
-from airflow import DAG
-from airflow.providers.standard.operators.bash import BashOperator
-from airflow.providers.standard.operators.empty import EmptyOperator
-from airflow.providers.standard.operators.python import BranchPythonOperator
-from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator
+
+from airflow.operators.bash import BashOperator
+from airflow.operators.empty import EmptyOperator
+from airflow.operators.python import BranchPythonOperator
+from airflow.operators.trigger_dagrun import TriggerDagRunOperator
 
 # Chemins (adaptés automatiquement à la machine de chacun)
 PROJECT_ROOT = os.environ.get(
