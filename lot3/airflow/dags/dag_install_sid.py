@@ -77,9 +77,9 @@ else:
 with DAG(
     dag_id='smart_teem_install',
     description='Vérifie les bases Snowflake, installe si besoin, puis déclenche le pipeline',
-    schedule=None,   # Déclenchement manuel uniquement # schedule_interval pour airflow 2.9
+    schedule_interval=None,   # Déclenchement manuel uniquement # schedule pour airflow 3.*
     start_date=datetime(2026, 1, 1),
-    catchup=False,
+    catchup=False, 
     tags=['smart_teem', 'installation'],
 ) as dag:
 
@@ -90,11 +90,12 @@ with DAG(
     )
 
     # Branche 1 : bases absentes → lancer l'installation
+    # DEBUG : éliminer les retour chariot \r (échappé) susceptibles d'être présents implicitement dans .env
     install = BashOperator(
         task_id='install_sid',
         bash_command=f"""
             set -e
-            export $(grep -v '^#' {ENV_FILE} | xargs)
+            export $(grep -v '^#' {ENV_FILE} | sed 's/\\r//' | xargs) 
             cd {LOT2_DIR}
             {PYTHON_BIN} install_sid.py
         """,
