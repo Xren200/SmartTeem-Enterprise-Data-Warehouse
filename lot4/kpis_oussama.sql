@@ -139,13 +139,16 @@ WHERE r.ROOM_NUM NOT IN (
 );
 */
 -- KPI 6 : Chambres non occupées sur la période
-SELECT 
-    COUNT(*) AS chambres_non_occupees
+SELECT COUNT(*) AS chambres_non_occupees
 FROM SOC.PUBLIC.R_ROOM r
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM SOC.PUBLIC.O_HOSP h
-    WHERE h.ROOM_NUM = r.ROOM_NUM
-      AND h.HOSP_STRT_DTTM <  TIMESTAMP '2026-05-11 00:00:00'
-      AND COALESCE(h.HOSP_END_DTTM, CURRENT_TIMESTAMP()) >= TIMESTAMP '2026-04-29 00:00:00'
-);
+WHERE r.CRTN_DT < TIMESTAMP '2026-05-11 00:00:00'
+  AND NOT EXISTS (
+      SELECT 1
+      FROM SOC.PUBLIC.O_HOSP h
+      WHERE h.ROOM_NUM = r.ROOM_NUM
+        AND h.HOSP_STRT_DTTM <  TIMESTAMP '2026-05-11 00:00:00'
+        AND (
+            h.HOSP_END_DTTM IS NULL
+            OR h.HOSP_END_DTTM >= TIMESTAMP '2026-04-29 00:00:00'
+        )
+  );
