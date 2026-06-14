@@ -10,7 +10,7 @@ import os
 import subprocess
 from datetime import datetime
 
-
+from airflow import DAG
 from airflow.operators.bash import BashOperator
 from airflow.operators.empty import EmptyOperator
 from airflow.operators.python import BranchPythonOperator
@@ -23,9 +23,9 @@ PROJECT_ROOT = os.environ.get(
 )
 
 LOT2_DIR    = os.path.join(PROJECT_ROOT, 'lot2')
-DBT_DIR     = os.path.join(PROJECT_ROOT, 'dbt')
+DBT_DIR     = os.path.join(PROJECT_ROOT, 'lot3', 'dbt')
 PYTHON_BIN  = os.environ.get('SMART_TEEM_PYTHON_BIN', 'python')
-ENV_FILE    = os.path.join(DBT_DIR, '.env')
+ENV_FILE    = os.path.join(PROJECT_ROOT, '.env')
 REQUIRED_DBS = ['STG', 'WRK', 'SOC', 'TCH', 'REJ']
 
 
@@ -77,7 +77,7 @@ else:
 with DAG(
     dag_id='smart_teem_install',
     description='Vérifie les bases Snowflake, installe si besoin, puis déclenche le pipeline',
-    schedule_interval=None,   # Déclenchement manuel uniquement # schedule pour airflow 3.*
+    schedule=None,   # Déclenchement manuel uniquement # schedule pour airflow 3.*
     start_date=datetime(2026, 1, 1),
     catchup=False, 
     tags=['smart_teem', 'installation'],
@@ -95,7 +95,9 @@ with DAG(
         task_id='install_sid',
         bash_command=f"""
             set -e
-            export $(grep -v '^#' {ENV_FILE} | sed 's/\\r//' | xargs) 
+            set -a
+            eval "$(sed 's/\\r//' {ENV_FILE})"
+            set +a
             cd {LOT2_DIR}
             {PYTHON_BIN} install_sid.py
         """,

@@ -1,9 +1,3 @@
--- ============================================================
--- Base STG : creation des tables
--- ============================================================
-
-CREATE DATABASE IF NOT EXISTS STG;
-USE DATABASE STG;
 USE SCHEMA PUBLIC;
 
 CREATE OR REPLACE TABLE STG.PUBLIC.CHAMBRE (

@@ -9,7 +9,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 # Load environment variables from .env file (looking at project root or lot2/)
 load_dotenv(os.path.join(SCRIPT_DIR, '..', '.env'))
 load_dotenv(os.path.join(SCRIPT_DIR, '.env'))
-load_dotenv(os.path.join(SCRIPT_DIR, '..', 'dbt', '.env'))
+load_dotenv(os.path.join(SCRIPT_DIR, '..', 'lot3', 'dbt', '.env'))
 
 # Ensure the log directory exists
 LOG_DIR = os.path.join(SCRIPT_DIR, 'logs')
