@@ -2,7 +2,7 @@
 -- Build the intermediate WRK treatment table from STG.PUBLIC.TRAITEMENT.
 
 with source_treatment as (
-    select
+    select distinct
         ID_TRAITEMENT,
         CD_MEDICAMENT,
         CATG_MEDICAMENT,

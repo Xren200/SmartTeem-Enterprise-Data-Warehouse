@@ -164,3 +164,14 @@ pip install "cryptography>=46.0.5" "protobuf<7.0,>=6.0" "click>=8.3.0" \
             "certifi>=2024.7.4" "idna>=3.7" "pyjwt>=2.10.1" \
             "requests>=2.32.4" --upgrade
 ```
+
+---
+
+## Recent Updates (06/14)
+
+To ensure the pipeline runs reliably and matches the project delivery requirements, the following fixes were applied:
+
+* **Folder Structure**: Moved the `dbt` project into `lot3/dbt` to match Lot 3 requirements. Collected all database creation statements into a single script (`lot2/sql/00_create_databases.sql`).
+* **Environment Variables**: Fixed the Airflow DAGs (`dag_pipeline.py`, `dag_install_sid.py`) to load `.env` variables using `source` instead of `grep | xargs`. This resolves the missing `SNOWFLAKE_ACCOUNT` error during dbt execution.
+* **Data Deduplication**: Added `SELECT DISTINCT` to WRK layer models and SOC layer joins (e.g., `o_cons`). This prevents the `42P18: Duplicate row detected` database error when dbt performs incremental merges in Snowflake.
+* **Repository Cleanup**: Removed compiled dbt artifacts (`dbt/target/`), Python cache files, and Airflow SQLite logs from Git tracking to keep the repository clean.

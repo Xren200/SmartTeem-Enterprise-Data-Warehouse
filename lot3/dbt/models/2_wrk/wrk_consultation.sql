@@ -1,6 +1,6 @@
 -- dbt/models/2_wrk/wrk_consultation.sql
 with source_consultation as (
-    select
+    select distinct
         ID_CONSULT,
         ID_PERSONNEL,
         ID_PATIENT,

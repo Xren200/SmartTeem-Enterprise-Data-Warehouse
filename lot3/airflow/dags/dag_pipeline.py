@@ -16,15 +16,15 @@ PROJECT_ROOT = os.environ.get(
 )
 
 LOT2_DIR    = os.path.join(PROJECT_ROOT, 'lot2')
-DBT_DIR     = os.path.join(PROJECT_ROOT, 'dbt')
+DBT_DIR     = os.path.join(PROJECT_ROOT, 'lot3', 'dbt')
 PYTHON_BIN  = os.environ.get('SMART_TEEM_PYTHON_BIN', 'python')
 DBT_BIN     = os.environ.get('SMART_TEEM_DBT_BIN', 'dbt')
-ENV_FILE    = os.path.join(DBT_DIR, '.env')
+ENV_FILE    = os.path.join(PROJECT_ROOT, '.env')
 
 with DAG(
     dag_id='smart_teem_pipeline',
     description='Ingestion STG + alimentation WRK/SOC via dbt',
-    schedule_interval='@daily',
+    schedule='@daily',
     start_date=datetime(2026, 4, 29),
     catchup=False, # DEBUG : catchup=True exécute les runs du 29/04 à current_date() alors que les données source vont jusqu'au 10/05 (tout run au delà est invalide ; échoue ou s'exécute sans charger de données)
     tags=['smart_teem', 'pipeline'],
@@ -35,7 +35,9 @@ with DAG(
         bash_command=f"""
             set -e
             echo "=== Chargement des variables d'environnement ==="
-            export $(grep -v '^#' {ENV_FILE} | sed 's/\\r//' | xargs)
+            set -a
+            eval "$(sed 's/\\r//' {ENV_FILE})"
+            set +a
 
             echo "=== Lancement de ingest_stg.py ==="
             cd {LOT2_DIR}
@@ -50,7 +52,9 @@ with DAG(
         bash_command=f"""
             set -e
             echo "=== Chargement des variables d'environnement ==="
-            export $(grep -v '^#' {ENV_FILE} | sed 's/\\r//' | xargs)
+            set -a
+            eval "$(sed 's/\\r//' {ENV_FILE})"
+            set +a
 
             echo "=== Lancement de dbt build ==="
             cd {DBT_DIR}

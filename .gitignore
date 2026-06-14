@@ -33,10 +33,9 @@ SMART TEEM - Présentation TD 1 (Lot 1).pdf
 Docs/SMART TEEM - UTC -  Présentation de projets - 2026.pdf
 
 # dbt local/runtime files
-dbt/.user.yml
-dbt/logs/
-dbt/target/
-dbt/dbt_packages/
+lot3/dbt/.user.yml
+lot3/dbt/target/
+lot3/dbt/dbt_packages/
 .gitignore
 Inputs_Projets_NF26_AI07/~$Hopital CI VF.xlsx
 Inputs_Projets_NF26_AI07/~$Hopital_Mapping_VF2026.xlsx
@@ -46,4 +45,5 @@ lot3/airflow/dags/dag_install_sid.py
 lot3/airflow/dags/dag_install_sid.py
 lot3/airflow/dags/dag_install_sid.py
 lot3/airflow/airflow.db-wal
+lot3/airflow/airflow.db-shm
 .gitignore

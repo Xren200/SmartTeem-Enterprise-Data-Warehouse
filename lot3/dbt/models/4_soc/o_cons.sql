@@ -10,7 +10,7 @@
 ) }}
 
 with wrk_consultation as (
-    select
+    select distinct
         W.CONS_ID,
         staff.PART_ID as STFF_ID,
         patient.PART_ID as PATN_ID,

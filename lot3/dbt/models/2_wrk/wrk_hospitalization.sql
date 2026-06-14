@@ -2,7 +2,7 @@
 -- Build the intermediate WRK hospitalization table from STG.PUBLIC.HOSPITALISATION.
 
 with source_hospitalisation as (
-    select
+    select distinct
         ID_HOSPI,
         ID_CONSULT,
         NO_CHAMBRE,
