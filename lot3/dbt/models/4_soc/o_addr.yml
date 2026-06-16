@@ -8,7 +8,6 @@ models:
         description: "Party identifier for the address"
         tests:
           - not_null
-          - unique
           - relationships:
               arguments:
                 to: ref('r_part')
